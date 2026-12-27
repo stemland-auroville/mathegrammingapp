@@ -78,6 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -391,7 +392,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="19.1" class="anchored" data-anchor-id="fill-bar"><span class="header-section-number">19.1</span> fill bar</h2>
 <p><img src="images/blocks/fb-bar-script.png" class="img-fluid" alt="A script that adds 50%, 5% and 1% to a bar" width="554"></p>
 <p><img src="images/blocks/fb-bar.png" class="img-fluid" alt="A bar of 398, filled up to 59%" width="448"></p>
-<p><code>fill bar</code> adds one percent at a time and shows the sum so far. The picture is the script with 1% added four times.</p>
+<p><img src="images/blocks/block-fill-bar.png" class="block-name img-fluid" width="53" alt="fill bar"> adds one percent at a time and shows the sum so far. The picture is the script with 1% added four times.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -456,8 +457,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>The bar remembers.</strong> The block draws the bar and also reports it. Keep it in a variable and give it back the next time:</p>
 <ol type="1">
 <li>Make a variable called <code>bar</code>.</li>
-<li><code>set bar to</code> a <code>fill bar</code> with an <strong>empty</strong> first input.</li>
-<li>After that, <code>set bar to</code> a <code>fill bar</code> with <code>bar</code> in the first input.</li>
+<li><img src="images/blocks/block-set-bar-to.png" class="block-name img-fluid" width="106" alt="set bar to"> a <img src="images/blocks/block-fill-bar.png" class="block-name img-fluid" width="53" alt="fill bar"> with an <strong>empty</strong> first input.</li>
+<li>After that, <img src="images/blocks/block-set-bar-to.png" class="block-name img-fluid" width="106" alt="set bar to"> a <img src="images/blocks/block-fill-bar.png" class="block-name img-fluid" width="53" alt="fill bar"> with <code>bar</code> in the first input.</li>
 </ol>
 <p>The first call fixes the denominator, the look, the place and the height.</p>
 <p><strong>Message:</strong> the bar cannot go above 100%. If you add too much, nothing changes.</p>
@@ -520,7 +521,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="bar-value" class="level2" data-number="19.3">
 <h2 data-number="19.3" class="anchored" data-anchor-id="bar-value"><span class="header-section-number">19.3</span> bar value</h2>
 <p><img src="images/blocks/fb-value-script.png" class="img-fluid" alt="bar value of the variable bar" width="107"></p>
-<p><code>bar value</code> reports a list with two numbers: the amount and the percent. With 50%, 10% and 1% of 398 it reports 242.78 and 61. Use it to check if a player has reached the right number.</p>
+<p><img src="images/blocks/block-bar-value.png" class="block-name img-fluid" width="69" alt="bar value"> reports a list with two numbers: the amount and the percent. With 50%, 10% and 1% of 398 it reports 242.78 and 61. Use it to check if a player has reached the right number.</p>
 
 
 </section>

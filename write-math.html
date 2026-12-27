@@ -78,6 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -410,7 +411,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="8.1" class="anchored" data-anchor-id="write-math"><span class="header-section-number">8.1</span> write math</h2>
 <p><img src="images/blocks/wm-fractions-script.png" class="img-fluid" alt="write math with 3/4 + 2 3/4 = 3 1/2" width="338"></p>
 <p><img src="images/blocks/wm-fractions.png" class="img-fluid" alt="3/4 + 2 3/4 = 3 1/2, with the fractions written one over the other" width="206"></p>
-<p><code>write math</code> writes text and mathematics on the stage, the way you write it on paper.</p>
+<p><img src="images/blocks/block-write-math.png" class="block-name img-fluid" width="77" alt="write math"> writes text and mathematics on the stage, the way you write it on paper.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -447,7 +448,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The sprite stops after the last thing it wrote. So the next <code>write math</code> goes on from there.</p>
+<p>The sprite stops after the last thing it wrote. So the next <img src="images/blocks/block-write-math.png" class="block-name img-fluid" width="77" alt="write math"> goes on from there.</p>
 <p>Three rules explain most of it:</p>
 <ol type="1">
 <li><strong>Everything is plain text</strong>, until you put it between two <code>$</code> signs. Between <code>$</code> signs, letters are variables and look like <em>x</em> and <em>y</em>.</li>
@@ -459,65 +460,76 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sec-marks" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-marks"><span class="header-section-number">8.2</span> What you can type</h2>
-<p>The column <em>Where</em> says if a mark works between <code>$</code> signs, outside them, or in both places.</p>
+<p>The column <em>You see</em> shows what the app draws. The column <em>Where</em> says if a mark works between <code>$</code> signs, outside them, or in both places.</p>
 <section id="fractions-and-brackets" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="fractions-and-brackets"><span class="header-section-number">8.2.1</span> Fractions and brackets</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>3/4</code></td>
+<td><img src="images/blocks/write-3-over-4.png" class="block-name img-fluid" width="30" alt="result of 3/4"></td>
 <td>a fraction, 3 over 4 (no spaces around /)</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>2 3/4</code></td>
+<td><img src="images/blocks/write-2-3-over-4.png" class="block-name img-fluid" width="53" alt="result of 2 3/4"></td>
 <td>a mixed number</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>3/4 / 4/5</code></td>
+<td><img src="images/blocks/write-3-divided-by-4-divided-by-4-divided-by-5.png" class="block-name img-fluid" width="90" alt="result of 3/4 / 4/5"></td>
 <td>3/4 ÷ 4/5 (spaces around /)</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>{3+4}/7</code></td>
+<td><img src="images/blocks/write-3-4-over-7.png" class="block-name img-fluid" width="54" alt="result of {3+4}/7"></td>
 <td>3+4 over 7; braces group and are never written</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>{(3+4)}/7</code></td>
+<td><img src="images/blocks/write-3-4-over-7-2.png" class="block-name img-fluid" width="78" alt="result of {(3+4)}/7"></td>
 <td>(3+4) over 7, brackets shown</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>km/h</code></td>
+<td><img src="images/blocks/write-km-over-h.png" class="block-name img-fluid" width="50" alt="result of km/h"></td>
 <td>km/h: a slash between words stays a slash (<code>{km}/h</code> stacks)</td>
-<td>outside <code>$ $</code></td>
+<td>outside <code>$</code></td>
 </tr>
 <tr class="odd">
 <td><code>(1/2 + 3/4) * 4</code></td>
+<td><img src="images/blocks/write-1-over-2-3-over-4-times-4.png" class="block-name img-fluid" width="153" alt="result of (1/2 + 3/4) * 4"></td>
 <td>round brackets that grow to fit what is inside</td>
 <td>both</td>
 </tr>
 <tr class="even">
-<td><code>\[1/2 + 1\]</code> <code>\{x\}</code></td>
+<td><code>\[1/2 + 1\]</code><br><code>\{x\}</code></td>
+<td><img src="images/blocks/write-1-over-2-1.png" class="block-name img-fluid" width="92" alt="result of \[1/2 + 1\]"><br><img src="images/blocks/write-x.png" class="block-name img-fluid" width="38" alt="result of \{x\}"></td>
 <td>square and curly brackets that grow to fit</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\matrix{1, 2; 3, 4}</code></td>
+<td><img src="images/blocks/write-matrix-1-2-3-4.png" class="block-name img-fluid" width="76" alt="result of \matrix{1, 2; 3, 4}"></td>
 <td>a matrix in tall square brackets: commas between items, <code>;</code> between rows</td>
 <td>both</td>
 </tr>
@@ -528,80 +540,95 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="powers-roots-and-signs"><span class="header-section-number">8.2.2</span> Powers, roots and signs</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>2^3</code> <code>10^12</code></td>
+<td><code>2^3</code><br><code>10^12</code></td>
+<td><img src="images/blocks/write-2-to-3.png" class="block-name img-fluid" width="24" alt="result of 2^3"><br><img src="images/blocks/write-10-to-12.png" class="block-name img-fluid" width="42" alt="result of 10^12"></td>
 <td>2³, 10¹²: <code>^</code> raises the whole next number or word</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>2^{n+1}</code></td>
+<td><img src="images/blocks/write-2-to-n-1.png" class="block-name img-fluid" width="38" alt="result of 2^{n+1}"></td>
 <td>2 to the n+1: <code>{ }</code> for more than one piece</td>
 <td>both</td>
 </tr>
 <tr class="odd">
-<td><code>x_1</code> <code>101_2</code></td>
+<td><code>x_1</code><br><code>101_2</code></td>
+<td><img src="images/blocks/write-x-1.png" class="block-name img-fluid" width="24" alt="result of x_1"><br><img src="images/blocks/write-101-2.png" class="block-name img-fluid" width="46" alt="result of 101_2"></td>
 <td>x₁, 101₂: <code>_</code> writes below</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>3 * 4</code></td>
+<td><img src="images/blocks/write-3-times-4.png" class="block-name img-fluid" width="64" alt="result of 3 * 4"></td>
 <td>3 × 4</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>5 - 2</code></td>
+<td><img src="images/blocks/write-5-2.png" class="block-name img-fluid" width="63" alt="result of 5 - 2"></td>
 <td>5 − 2 (a real minus sign)</td>
 <td>both</td>
 </tr>
 <tr class="even">
-<td><code>\sqrt 16</code> <code>\sqrt {x^2}</code></td>
+<td><code>\sqrt 16</code><br><code>\sqrt {x^2}</code></td>
+<td><img src="images/blocks/write-sqrt-16.png" class="block-name img-fluid" width="44" alt="result of \sqrt 16"><br><img src="images/blocks/write-sqrt-x-to-2.png" class="block-name img-fluid" width="39" alt="result of \sqrt {x^2}"></td>
 <td>√16: a root over the next number or <code>{ }</code></td>
 <td>both</td>
 </tr>
 <tr class="odd">
-<td><code>\cbrt 27</code> <code>\sqrt[4]{16}</code></td>
+<td><code>\cbrt 27</code><br><code>\sqrt[4]{16}</code></td>
+<td><img src="images/blocks/write-cbrt-27.png" class="block-name img-fluid" width="46" alt="result of \cbrt 27"><br><img src="images/blocks/write-sqrt-4-16.png" class="block-name img-fluid" width="46" alt="result of \sqrt[4]{16}"></td>
 <td>∛27, and a root with any index</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>0.\bar 3</code></td>
+<td><img src="images/blocks/write-0-bar-3.png" class="block-name img-fluid" width="42" alt="result of 0.\bar 3"></td>
 <td>0.3 with a bar over the 3</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>0.\dot 3</code></td>
+<td><img src="images/blocks/write-0-dot-3.png" class="block-name img-fluid" width="40" alt="result of 0.\dot 3"></td>
 <td>0.3 with a dot over the 3 (recurring)</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>&gt;= &lt;= != =&gt;</code></td>
+<td><img src="images/blocks/write-signs.png" class="block-name img-fluid" width="95" alt="result of >= <= != =>"></td>
 <td>≥ ≤ ≠ ⇒ (typed shortcuts; <code>\gte</code> <code>\lte</code> <code>\becomes</code> also work)</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\pm \approx \pi \infinity \deg \to \iff</code></td>
+<td><img src="images/blocks/write-pm-approx-pi-infinity-deg-to-iff.png" class="block-name img-fluid" width="173" alt="result of \pm \approx \pi \infinity \deg \to \iff"></td>
 <td>± ≈ π ∞ ° → ⇔</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>\abs{-3}</code></td>
+<td><img src="images/blocks/write-abs-3.png" class="block-name img-fluid" width="40" alt="result of \abs{-3}"></td>
 <td>|−3|, bars that grow</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\d{3.14159}{2}</code></td>
+<td><img src="images/blocks/write-d-3-14159-2.png" class="block-name img-fluid" width="52" alt="result of \d{3.14159}{2}"></td>
 <td>3.14: rounded to that many decimals; zeros at the end are dropped (<code>\d{2.5}{2}</code> is 2.5)</td>
 <td>both</td>
 </tr>
@@ -612,32 +639,37 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="place-colours"><span class="header-section-number">8.2.3</span> Place colours</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>[605]</code> <code>[4.56]</code></td>
+<td><code>[605]</code><br><code>[4.56]</code></td>
+<td><img src="images/blocks/write-605.png" class="block-name img-fluid" width="39" alt="result of [605]"><br><img src="images/blocks/write-4-56.png" class="block-name img-fluid" width="52" alt="result of [4.56]"></td>
 <td>each digit in its place colour</td>
-<td>outside <code>$ $</code></td>
+<td>outside <code>$</code></td>
 </tr>
 <tr class="even">
-<td><code>[615]{10}</code> <code>[12]{H}</code></td>
+<td><code>[615]{10}</code><br><code>[12]{H}</code></td>
+<td><img src="images/blocks/write-615-10.png" class="block-name img-fluid" width="40" alt="result of [615]{10}"><br><img src="images/blocks/write-12-h.png" class="block-name img-fluid" width="26" alt="result of [12]{H}"></td>
 <td>the whole number in that place’s colour: 615 tens, 12 hundreds (<code>{1}</code>, <code>{10}</code>, <code>{100}</code>, <code>{1000}</code>, <code>{0.1}</code>… or O, T, H, Th, t, h, th)</td>
-<td>outside <code>$ $</code></td>
+<td>outside <code>$</code></td>
 </tr>
 <tr class="odd">
-<td><code>[12 hundreds]</code> <code>[1 ten]</code></td>
+<td><code>[12 hundreds]</code><br><code>[1 ten]</code></td>
+<td><img src="images/blocks/write-12-hundreds.png" class="block-name img-fluid" width="134" alt="result of [12 hundreds]"><br><img src="images/blocks/write-1-ten.png" class="block-name img-fluid" width="62" alt="result of [1 ten]"></td>
 <td>the number and the word in that place’s colour</td>
-<td>outside <code>$ $</code></td>
+<td>outside <code>$</code></td>
 </tr>
 </tbody>
 </table>
@@ -646,46 +678,54 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="8.2.4" class="anchored" data-anchor-id="equations-and-algebra"><span class="header-section-number">8.2.4</span> Equations and algebra</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>$2x + 3y = 7$</code></td>
+<td><img src="images/blocks/write-2x-3y-7.png" class="block-name img-fluid" width="138" alt="result of $2x + 3y = 7$"></td>
 <td>2𝑥 + 3𝑦 = 7: between <code>$</code> signs letters are variables, in a maths font</td>
 <td>starts and ends maths</td>
 </tr>
 <tr class="even">
 <td><code>$A = \t{length} * \t{width}$</code></td>
+<td><img src="images/blocks/write-a-t-length-times-t-width.png" class="block-name img-fluid" width="224" alt="result of $A = \t{length} * \t{width}$"></td>
 <td>𝐴 = length × width: <code>\t{ }</code> writes words</td>
-<td>inside <code>$ $</code></td>
+<td>inside <code>$</code></td>
 </tr>
 <tr class="odd">
-<td><code>$x/2$</code> <code>${a+b}/c$</code></td>
+<td><code>$x/2$</code><br><code>${a+b}/c$</code></td>
+<td><img src="images/blocks/write-x-over-2.png" class="block-name img-fluid" width="32" alt="result of $x/2$"><br><img src="images/blocks/write-a-b-over-c.png" class="block-name img-fluid" width="58" alt="result of ${a+b}/c$"></td>
 <td>𝑥 over 2, 𝑎+𝑏 over 𝑐</td>
-<td>inside <code>$ $</code></td>
+<td>inside <code>$</code></td>
 </tr>
 <tr class="even">
 <td><code>$[a + b] * 2$</code></td>
+<td><img src="images/blocks/write-a-b-times-2.png" class="block-name img-fluid" width="136" alt="result of $[a + b] * 2$"></td>
 <td>[𝑎 + 𝑏] × 2: plain square brackets</td>
-<td>inside <code>$ $</code></td>
+<td>inside <code>$</code></td>
 </tr>
 <tr class="odd">
-<td><code>\f{sin}{x}</code> <code>\f{HCF}{12, 18}</code></td>
+<td><code>\f{sin}{x}</code><br><code>\f{HCF}{12, 18}</code></td>
+<td><img src="images/blocks/write-f-sin-x.png" class="block-name img-fluid" width="72" alt="result of \f{sin}{x}"><br><img src="images/blocks/write-f-hcf-12-18.png" class="block-name img-fluid" width="133" alt="result of \f{HCF}{12, 18}"></td>
 <td>sin(x), HCF(12, 18): any name upright, the rest in brackets that grow</td>
 <td>both</td>
 </tr>
 <tr class="even">
 <td><code>2:3 :: 4:6</code></td>
-<td>2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in <code>$ $</code>)</td>
+<td><img src="images/blocks/write-2-3-4-6.png" class="block-name img-fluid" width="172" alt="result of 2:3 :: 4:6"></td>
+<td>2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or between <code>$</code> signs)</td>
 <td>both</td>
 </tr>
 </tbody>
@@ -695,40 +735,47 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="8.2.5" class="anchored" data-anchor-id="marks-and-colours"><span class="header-section-number">8.2.5</span> Marks and colours</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>~12</code> <code>~{12 hundreds}</code></td>
+<td><code>~12</code><br><code>~{12 hundreds}</code></td>
+<td><img src="images/blocks/write-12.png" class="block-name img-fluid" width="34" alt="result of ~12"><br><img src="images/blocks/write-12-hundreds-2.png" class="block-name img-fluid" width="142" alt="result of ~{12 hundreds}"></td>
 <td>12 struck out with a red line</td>
 <td>both</td>
 </tr>
 <tr class="even">
-<td><code>\color{red}{5}</code> <code>\color{tens}{30}</code></td>
+<td><code>\color{red}{5}</code><br><code>\color{tens}{30}</code></td>
+<td><img src="images/blocks/write-color-red-5.png" class="block-name img-fluid" width="15" alt="result of \color{red}{5}"><br><img src="images/blocks/write-color-tens-30.png" class="block-name img-fluid" width="28" alt="result of \color{tens}{30}"></td>
 <td>in that colour: red, blue, green, orange, purple, grey, black, or a place name</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\box{x = 7}</code></td>
+<td><img src="images/blocks/write-box-x-7.png" class="block-name img-fluid" width="74" alt="result of \box{x = 7}"></td>
 <td>the expression in a box</td>
 <td>both</td>
 </tr>
 <tr class="even">
-<td><code>4\carry{1}7</code> <code>6\borrow{1}2</code></td>
+<td><code>4\carry{1}7</code><br><code>6\borrow{1}2</code></td>
+<td><img src="images/blocks/write-4-carry-1-7.png" class="block-name img-fluid" width="34" alt="result of 4\carry{1}7"><br><img src="images/blocks/write-6-borrow-1-2.png" class="block-name img-fluid" width="34" alt="result of 6\borrow{1}2"></td>
 <td>a small red carried digit, a small blue borrowed digit</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\cancel{2}</code></td>
+<td><img src="images/blocks/write-cancel-2.png" class="block-name img-fluid" width="20" alt="result of \cancel{2}"></td>
 <td>2 with a red diagonal stroke, for cancelling</td>
 <td>both</td>
 </tr>
@@ -738,37 +785,55 @@ ul.task-list li input[type="checkbox"] {
 <section id="sets-and-symbols" class="level3" data-number="8.2.6">
 <h3 data-number="8.2.6" class="anchored" data-anchor-id="sets-and-symbols"><span class="header-section-number">8.2.6</span> Sets and symbols</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>\union \intersection \symmetric</code></td>
-<td>∪ ∩ △</td>
+<td><img src="images/blocks/write-union-intersection-symmetric.png" class="block-name img-fluid" width="69" alt="result of \union \intersection \symmetric"></td>
+<td>union, intersection, symmetric difference</td>
 <td>both</td>
 </tr>
 <tr class="even">
-<td><code>\in \notin \subset \empty</code></td>
-<td>∈ ∉ ⊂ ∅</td>
+<td><code>\in \subset \empty</code></td>
+<td><img src="images/blocks/write-in-subset-empty.png" class="block-name img-fluid" width="68" alt="result of \in \subset \empty"></td>
+<td>is in, is a part of, the empty set</td>
 <td>both</td>
 </tr>
 <tr class="odd">
-<td><code>\N \Z \Q \R</code></td>
-<td>ℕ ℤ ℚ ℝ</td>
+<td><code>\Z \Q \R</code></td>
+<td><img src="images/blocks/write-z-q-r.png" class="block-name img-fluid" width="70" alt="result of \Z \Q \R"></td>
+<td>integers, rational numbers, real numbers</td>
 <td>both</td>
 </tr>
 <tr class="even">
+<td><code>3 ∉ ℕ</code></td>
+<td><img src="images/blocks/write-3.png" class="block-name img-fluid" width="64" alt="result of 3 ∉ ℕ"></td>
+<td><em>not in</em> and <em>natural numbers</em>: copy these two signs from here, because <code>\n</code> starts a new line and <code>\notin</code> and <code>\N</code> are read as that</td>
+<td>both</td>
+</tr>
+<tr class="odd">
 <td><code>\therefore \because</code></td>
-<td>∴ ∵</td>
+<td><img src="images/blocks/write-therefore-because.png" class="block-name img-fluid" width="41" alt="result of \therefore \because"></td>
+<td>therefore, because</td>
 <td>both</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>\alpha \beta \theta</code></td>
-<td>α β θ</td>
+<td><img src="images/blocks/write-alpha-beta-theta.png" class="block-name img-fluid" width="69" alt="result of \alpha \beta \theta"></td>
+<td>Greek letters alpha, beta, theta</td>
 <td>both</td>
 </tr>
 </tbody>
@@ -778,104 +843,125 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="8.2.7" class="anchored" data-anchor-id="text-and-new-lines"><span class="header-section-number">8.2.7</span> Text and new lines</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It writes</th>
+<th>You see</th>
+<th>What it does</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>the sum is 7</code></td>
+<td><img src="images/blocks/write-the-sum-is-7.png" class="block-name img-fluid" width="148" alt="result of the sum is 7"></td>
 <td>plain text</td>
-<td>outside <code>$ $</code> (the default)</td>
+<td>outside <code>$</code> (the default)</td>
 </tr>
 <tr class="even">
 <td><code>\$5 \^ \~ \/ \[</code></td>
+<td><img src="images/blocks/write-5-to-over.png" class="block-name img-fluid" width="121" alt="result of \$5 \^ \~ \/ \["></td>
 <td>the mark itself: $5, ^, ~, /, [</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>it costs $5</code></td>
+<td><img src="images/blocks/write-it-costs-5.png" class="block-name img-fluid" width="135" alt="result of it costs $5"></td>
 <td>a single <code>$</code> with no partner is written as it is</td>
-<td>outside <code>$ $</code></td>
+<td>outside <code>$</code></td>
 </tr>
 <tr class="even">
 <td><code>first\\second</code></td>
-<td>a new line</td>
+<td><img src="images/blocks/write-first-second.png" class="block-name img-fluid" width="75" alt="result of first\\second"></td>
+<td>a new line; <code>\n</code> does the same</td>
 <td>both</td>
 </tr>
 <tr class="odd">
 <td><code>\t{\sqrt}</code></td>
+<td><img src="images/blocks/write-t-sqrt.png" class="block-name img-fluid" width="63" alt="result of \t{\sqrt}"></td>
 <td>\sqrt: <code>\t{ }</code> writes anything exactly as typed</td>
 <td>both</td>
 </tr>
 </tbody>
 </table>
-<p><img src="images/blocks/wm-brackets.png" class="img-fluid" alt="Brackets that grow, and a number that is struck out" width="296"></p>
-<p><img src="images/blocks/wm-place.png" class="img-fluid" alt="605, 615 tens and 12 hundreds in place colours" width="335"></p>
-<p><img src="images/blocks/wm-extras.png" class="img-fluid" alt="A box, a matrix and the size of −3" width="239"></p>
 </section>
 </section>
 <section id="sec-sh" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="sec-sh"><span class="header-section-number">8.3</span> Worked methods with \sh</h2>
-<p><code>\sh{ }</code> inside <code>write math</code> writes a whole working, in place colours:</p>
+<p><code>\sh{ }</code> inside <img src="images/blocks/block-write-math.png" class="block-name img-fluid" width="77" alt="write math"> writes a whole working, in place colours:</p>
 <p><img src="images/blocks/sh-square-script.png" class="img-fluid" alt="write math with a worked method for the square of 47" width="295"></p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 42%">
+<col style="width: 32%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>You type</th>
-<th>It shows</th>
+<th>You see</th>
+<th>What it shows</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>\sh{47^2}</code></td>
+<td><img src="images/blocks/write-sh-47-to-2.png" class="block-name img-fluid" width="121" alt="result of \sh{47^2}"></td>
 <td>the short cut for a square, 10 to 999</td>
 </tr>
 <tr class="even">
 <td><code>\sh{47^3}</code></td>
+<td><img src="images/blocks/write-sh-47-to-3.png" class="block-name img-fluid" width="145" alt="result of \sh{47^3}"></td>
 <td>the short cut for a cube, 10 to 99</td>
 </tr>
 <tr class="odd">
 <td><code>\sh{102x32}</code></td>
+<td><img src="images/blocks/write-sh-102x32.png" class="block-name img-fluid" width="83" alt="result of \sh{102x32}"></td>
 <td>long multiplication, up to 999 × 999</td>
 </tr>
 <tr class="even">
 <td><code>\sh{1210/12}</code></td>
+<td><img src="images/blocks/write-sh-1210-over-12.png" class="block-name img-fluid" width="243" alt="result of \sh{1210/12}"></td>
 <td>long division, by a number up to 99</td>
 </tr>
 <tr class="odd">
 <td><code>\sh{inplace 1210/2}</code></td>
+<td><img src="images/blocks/write-sh-inplace-1210-over-2.png" class="block-name img-fluid" width="69" alt="result of \sh{inplace 1210/2}"></td>
 <td>short division, by one digit</td>
 </tr>
 <tr class="even">
 <td><code>\sh{int 3x(-2)}</code></td>
+<td><img src="images/blocks/write-sh-int-3x-2.png" class="block-name img-fluid" width="250" alt="result of \sh{int 3x(-2)}"></td>
 <td>multiplying integers as adding again and again</td>
 </tr>
 <tr class="odd">
 <td><code>\sh{5/12+7/18}</code></td>
+<td><img src="images/blocks/write-sh-5-over-12-7-over-18.png" class="block-name img-fluid" width="250" alt="result of \sh{5/12+7/18}"></td>
 <td>adding (or <code>-</code>, subtracting) two fractions</td>
 </tr>
 <tr class="even">
 <td><code>\sh{ruleof3 5 40 8}</code></td>
+<td><img src="images/blocks/write-sh-ruleof3-5-40-8.png" class="block-name img-fluid" width="250" alt="result of \sh{ruleof3 5 40 8}"></td>
 <td>the rule of 3</td>
 </tr>
 <tr class="odd">
 <td><code>\sh{lcm 12 18}</code></td>
+<td><img src="images/blocks/write-sh-lcm-12-18.png" class="block-name img-fluid" width="250" alt="result of \sh{lcm 12 18}"></td>
 <td>the ladder of divisions, for the HCF and LCM</td>
 </tr>
 <tr class="even">
 <td><code>\sh{roman 34}</code></td>
+<td><img src="images/blocks/write-sh-roman-34.png" class="block-name img-fluid" width="66" alt="result of \sh{roman 34}"></td>
 <td>a Roman numeral, 1 to 3999</td>
 </tr>
 <tr class="odd">
 <td><code>\sh{roman 23×45}</code></td>
+<td><img src="images/blocks/write-sh-roman-23-45.png" class="block-name img-fluid" width="250" alt="result of \sh{roman 23×45}"></td>
 <td>the old Roman way to multiply, up to 999</td>
 </tr>
 </tbody>
@@ -924,7 +1010,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Step 0 is the question. Steps 1, 2 and 3 add the working.</p>
 <p>Sometimes <em>more</em> of one thing means <em>less</em> of the other. 5 workers need 40 days; how long do 8 workers need? This is inverse proportion. Type <code>\sh{ruleof3 5 40 8 direct=false}</code>:</p>
 <p><img src="images/blocks/sh-inverse.png" class="img-fluid" alt="Inverse proportion for 5, 40 and 8: the answer is 25" width="348"></p>
-<p>To check an answer in a script, use the reporter <code>ruleof3</code> (<a href="operators.html" class="quarto-xref"><span>Chapter 23</span></a>).</p>
+<p>To check an answer in a script, use the reporter <img src="images/blocks/block-ruleof3.png" class="block-name img-fluid" width="222" alt="ruleof3"> (<a href="operators.html" class="quarto-xref"><span>Chapter 23</span></a>).</p>
 </section>
 <section id="the-lcm-ladder" class="level3" data-number="8.3.8">
 <h3 data-number="8.3.8" class="anchored" data-anchor-id="the-lcm-ladder"><span class="header-section-number">8.3.8</span> The LCM ladder</h3>
