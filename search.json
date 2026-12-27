@@ -4,589 +4,1315 @@
     "href": "index.html",
     "title": "Mathegramming App",
     "section": "",
-    "text": "Introduction\nWhen you have an environment like Polypad to play with visual manipulatives, why use Snap! for visualization? In essence, what can you do in Snap! that can’t be done in Polypad?\nOf course, programming also helps you think logically and improves problem-solving and debugging. The longer you stay with a problem meaningfully, the deeper the learning and insights you develop about the problem and about programming.\nTo make building projects easier you don’t have to start from Scratch (pun intended). The library numbers_v40.xml has many helpful blocks that you can use. This book is the guide to those blocks.",
+    "text": "Welcome\nThe Mathegramming App is a place to play with mathematics by programming. You snap blocks together, run them, and see the mathematics on the stage. It is built on Snap!, a visual programming language from Berkeley, and it adds 40 blocks of its own that draw and work out numbers, fractions, decimals, graphs and more.\nThis help explains the whole app: every button, and every one of those blocks.",
     "crumbs": [
-      "Introduction"
+      "Welcome"
     ]
   },
   {
-    "objectID": "index.html#loading-the-library",
-    "href": "index.html#loading-the-library",
+    "objectID": "index.html#start-here",
+    "href": "index.html#start-here",
     "title": "Mathegramming App",
-    "section": "Loading the library",
-    "text": "Loading the library\nnumbers_v40.xml is a library file, not a project. To use it, open Snap! 12 (a new project or one of your own), choose File ▸ Import… and pick numbers_v40.xml, or drag the file onto Snap!. (File ▸ Open would replace your project instead.) A project that uses the blocks must contain them, so import the library into it before you save.\nThe library adds five sections to the palette, beside the regular ones in Snap!:\n\n\n\n\n\n\n\nSection\nBlocks\n\n\n\n\nNumbers\nnumber example, write math, show dienes, draw number grid, show integers, show staircase, AP, show AP sum\n\n\nFactors\nshow factors, show factor circles, show divisibility, show common multiples, show HCF and LCM cuboid\n\n\nFractions\ndraw fraction and the blocks that go with it\n\n\nDecimals and percent\nshow decimal, fill bar, bar value\n\n\nGraphs and surds\nplot, plot trace, plot zoom, drawing tools, drawing point, show Yuktibhasha proof, Baudhāyana triples\n\n\n\nA few blocks sit in Snap!’s own sections: HCF of, LCM of, is and ruleof3 in Operators; ask until answer is and pick up and place in Sensing; and the angle blocks in Pen.\nThe Dienes blocks keep a variable called dienes sets. It comes with the library, like the other hidden variables, so you do not make it yourself. Blocks that are only used inside other blocks are hidden from the palette; edit a visible block to see and change them.",
+    "section": "Start here",
+    "text": "Start here\n\n\n\nYou want to\nRead\n\n\n\n\nmake something in five minutes\n1  Your first script\n\n\nknow what a button does\n2  The screen, button by button\n\n\nsave, open or share your work\n3  Saving, opening and sharing\n\n\nadd a character, a costume or a background\n4  Sprites, costumes and backgrounds\n\n\nmake a block of your own\n5  Making your own blocks\n\n\nfind the right maths block\n7  All the maths blocks\n\n\nfix something that does not work\n6  When something does not work",
     "crumbs": [
-      "Introduction"
+      "Welcome"
     ]
   },
   {
-    "objectID": "index.html#examples",
-    "href": "index.html#examples",
+    "objectID": "index.html#how-each-block-is-explained",
+    "href": "index.html#how-each-block-is-explained",
     "title": "Mathegramming App",
-    "section": "Examples",
-    "text": "Examples\nThe first block in Numbers, number example [topic] [number], runs a working example of any topic. The numbers go up to:\n\n\n\nTopic\nExamples\n\n\n\n\nnatural number\n1 to 40\n\n\nwrite math\n1 to 32\n\n\ninteger\n1 to 17\n\n\nfactors\n1 to 24\n\n\nfractions\n1 to 19\n\n\nplot\n1 to 9\n\n\nfill bar\n1 to 10\n\n\ndrawing tools\n1 to 7\n\n\n\nA number that is too big shows the range. Right-click a block an example uses and choose help, or edit number example to see the script. This gives you a chance to see each block in one context, and to copy from it when you start a project or game of your own.\nThis guide covers the higher-level blocks. If you need something a little different, edit a block and you will find lower-level blocks inside that you can change.",
+    "section": "How each block is explained",
+    "text": "How each block is explained\nEvery maths block has its own section, always in the same order:\n\na picture of the block and what it draws;\nwhat to put in it: a table with each input;\nsteps: what you see at step 0, 1, 2 and so on, if it has steps;\nwhat it reports, if it gives an answer back to your script;\nmessages it can show, and what they mean.\n\nTo try one, copy the block from the picture and click it. All the pictures were made in the app, with version 40 of the blocks.",
     "crumbs": [
-      "Introduction"
+      "Welcome"
     ]
   },
   {
-    "objectID": "index.html#how-the-blocks-behave",
-    "href": "index.html#how-the-blocks-behave",
+    "objectID": "index.html#why-program-your-pictures",
+    "href": "index.html#why-program-your-pictures",
     "title": "Mathegramming App",
-    "section": "How the blocks behave",
-    "text": "How the blocks behave\n\nWhere and how big. Drawing blocks have an at input that takes a position: a list x, y, for example from Snap!’s position block. Leave it empty to draw where the sprite is. Most also have a size input and a clear stage box.\nSteps. Blocks that work in steps have a step input. auto plays every step; 0 shows the question only and reports the number of steps and the answer; a number plays that one step, from the picture of the step before, so a script can call 1, 2, 3 in turn.\nMessages. When a block cannot do what it is asked, a message shows for 2 seconds and nothing changes. A picture too big for the stage is made smaller, with a 2-second message giving the size used.\nPlace colours. Everywhere in the library, thousands are purple, hundreds green, tens blue and ones orange; tenths and hundredths are lighter shades.",
+    "section": "Why program your pictures?",
+    "text": "Why program your pictures?\nYou may know Polypad, where you can move visual manipulatives around. Programming adds three things:\n\nVariables. In Polypad the values are fixed. Here a sum of fractions can change each time you run it. This brings up situations beyond the ones you designed, which makes it fun for you as well.\nAnimation. You can make things happen step by step, limited only by your imagination.\nInteractivity. You can make games: things to play with, and not only things to look at.\n\nProgramming also helps you think logically and get better at solving problems and finding mistakes. The longer you stay with a problem that means something to you, the more you find out about it.",
     "crumbs": [
-      "Introduction"
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "first-script.html",
+    "href": "first-script.html",
+    "title": "1  Your first script",
+    "section": "",
+    "text": "1.1 Draw a number\nYou need only a browser. Open https://mathegramming.web.app/. You do not have to install anything or sign in.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#draw-a-number",
+    "href": "first-script.html#draw-a-number",
+    "title": "1  Your first script",
+    "section": "",
+    "text": "Click Blocks on the left, if the list of blocks is not open. Then click the blue Numbers button.\nClick the block draw number grid. It jumps to the scripts area in the middle. (You can also drag it there.)\nClick the block in the middle. This runs it. The stage on the right shows 23 × 46.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#change-it",
+    "href": "first-script.html#change-it",
+    "title": "1  Your first script",
+    "section": "1.2 Change it",
+    "text": "1.2 Change it\n\nClick on 23 x 46 in the block and type 12 x 13.\nGuess what the picture will look like. How many green squares? How many orange ones?\nClick the block to check.\n\nYou have just done what this app is for: guess, run and check.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#see-ready-made-examples",
+    "href": "first-script.html#see-ready-made-examples",
+    "title": "1  Your first script",
+    "section": "1.3 See ready-made examples",
+    "text": "1.3 See ready-made examples\nThe first block in Numbers runs an example of any topic. Choose a topic from its menu, type a number and click the block.\n\nThere are 158 examples. Section 7.4 lists them all.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#put-blocks-together",
+    "href": "first-script.html#put-blocks-together",
+    "title": "1  Your first script",
+    "section": "1.4 Put blocks together",
+    "text": "1.4 Put blocks together\nBlocks with a notch at the top and a bump at the bottom are commands. They snap together under each other and run from top to bottom. Blocks with round ends are reporters: they give back an answer. You can run one by itself, or drop it into an input of another block.\n\nHere AP makes the list 2, 5, 8, 11, 14, and show AP sum draws that list.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#start-with-the-green-flag",
+    "href": "first-script.html#start-with-the-green-flag",
+    "title": "1  Your first script",
+    "section": "1.5 Start with the green flag",
+    "text": "1.5 Start with the green flag\nTo make a project that starts with the flag, take when flag clicked from Control and snap your blocks under it. If your sprite has just one script, the flag also runs it without that block.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "first-script.html#get-help-on-a-block",
+    "href": "first-script.html#get-help-on-a-block",
+    "title": "1  Your first script",
+    "section": "1.6 Get help on a block",
+    "text": "1.6 Get help on a block\nRight-click a block in the scripts area and choose Help. On a phone, press it and hold. A short explanation opens.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Your first script</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html",
+    "href": "screen.html",
+    "title": "2  The screen, button by button",
+    "section": "",
+    "text": "2.1 The bar on top\nProjects that you saved in the browser are not under Open but under More ▸ My Projects. Chapter 3 explains the difference.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#the-bar-on-top",
+    "href": "screen.html#the-bar-on-top",
+    "title": "2  The screen, button by button",
+    "section": "",
+    "text": "Button\nWhat it does\n\n\n\n\nname and Not saved\nthe name of the project, and if it is saved\n\n\nNew\nstarts an empty project\n\n\nOpen\nopens a project file from your computer\n\n\nDownload\nputs the project on your computer as a file (.xml)\n\n\nSave\nsaves the project in this browser; you can also press Ctrl + S (⌘ + S on a Mac)",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#the-bar-on-the-left",
+    "href": "screen.html#the-bar-on-the-left",
+    "title": "2  The screen, button by button",
+    "section": "2.2 The bar on the left",
+    "text": "2.2 The bar on the left\n\n\n\n\n\n\n\nButton\nWhat it does\n\n\n\n\nBlocks\nopens or closes the list of blocks\n\n\nSprites\nshows all sprites and the stage, to add, rename, copy, hide or delete them\n\n\nOutput\nshows the stage as large as the screen; click it again, or the ✕, to go back\n\n\nMore\nNew project, Import project, My Projects and About\n\n\n\nAbout has the version of the app, the privacy policy, the terms, the licences and a link to Mathegramming, Book 1.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#the-list-of-blocks",
+    "href": "screen.html#the-list-of-blocks",
+    "title": "2  The screen, button by button",
+    "section": "2.3 The list of blocks",
+    "text": "2.3 The list of blocks\nClick a coloured button to see the blocks of that group. The first eight groups come from Snap!: Motion, Control, Looks, Sound, Pen, Sensing, Operators and Variables. The other five are the maths blocks of this app:\n\n\n\n\n\n\n\n\nGroup\nWhat it is for\nChapters\n\n\n\n\nNumbers\nwriting maths, place value, multiplying, integers, progressions\nChapter 8 to Chapter 12\n\n\nFactors\nfactors, divisibility, HCF and LCM\nChapter 13 to Chapter 15\n\n\nFractions\ndrawing, comparing and simplifying fractions\nChapter 16, Chapter 17\n\n\nDecimals and percent\nrulers, graph paper, percent bars\nChapter 18, Chapter 19\n\n\nGraphs and surds\ngraphs, constructions, the Yuktibhasha proof\nChapter 20 to Chapter 22\n\n\n\n\nClick a block to put it in the scripts area, or drag it to the place you want.\nDrag the purple handle to make the list wider or narrower. The button with two arrows does the same in one click.\nThe ✕ closes the list, so you have more room for your scripts.\n\nIn Variables you also find Make a variable, Delete a variable and Make a block, and the blocks for lists.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#the-scripts",
+    "href": "screen.html#the-scripts",
+    "title": "2  The screen, button by button",
+    "section": "2.4 The scripts",
+    "text": "2.4 The scripts\n\nClick a script to run it.\nDrag a block to move it. The blocks under it move along.\nRight-click a block for its menu. On a phone, press it and hold.\nRight-click an empty place for Tidy up the blocks, Add a comment, Save all as a picture and Make a block. After a change you also find Undo here.\nThe buttons at the bottom make the scripts smaller (−) or larger (+). The last one shows all scripts at once.\n\n\n2.4.1 The menu of a block\n\n\n\n\n\n\n\n\nChoice\nWhat it does\n\n\n\n\nDuplicate\nmakes a copy of the block and the blocks under it\n\n\nComment\nadds a note to the block\n\n\nChange\nputs another block of the same kind in its place\n\n\nDelete\ntakes the block away\n\n\nHelp\nexplains the block\n\n\nSave as a picture\nsaves a picture of the script\n\n\nSave a picture with the result\nsaves the script and its answer in one picture (reporters only)\n\n\nExport this script\nsaves the script as a file\n\n\nEdit this block\nopens a maths block, or one of your own, to see how it is made\n\n\nMore\nchoices from Snap! for experienced programmers",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#the-stage",
+    "href": "screen.html#the-stage",
+    "title": "2  The screen, button by button",
+    "section": "2.5 The stage",
+    "text": "2.5 The stage\n\n\n\nButton\nWhat it does\n\n\n\n\ngreen flag\nstarts the project\n\n\nred stop sign\nstops everything\n\n\nStopped / Running\nshows if a script is still busy\n\n\nfour corners\nmakes the stage as large as the screen\n\n\n\nThe middle of the stage is x = 0, y = 0. It is 480 steps wide (x from −240 to 240) and 360 steps high (y from −180 to 180).\nRight-click an empty place on the stage and choose Pic to save the stage as a picture. Pen trails makes a costume of everything that is drawn. Show all brings back sprites that are hidden or have left the stage.\nRight-click a sprite to duplicate, clone, move, rotate, edit, export or delete it.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "screen.html#on-a-phone-or-tablet",
+    "href": "screen.html#on-a-phone-or-tablet",
+    "title": "2  The screen, button by button",
+    "section": "2.6 On a phone or tablet",
+    "text": "2.6 On a phone or tablet\nThe website also works on a small screen. The buttons are the same, with a few differences:\n\n\nThe stage has no room beside the scripts. Tap the green flag to run the project and see it on the whole screen, or tap Output.\nSave and Export are above the scripts. Export takes the project out of the app as a file.\nNew project, Import project and My Projects are under More.\nTap a block in the list to add it. Tap a script to run it.\nPress and hold a block to pick it up. Move it, or let go without moving to open its menu.\nWhile you hold a block, a bin appears. Drop the block on it to delete it. Undo stays on the screen for a few seconds.\nDrag an empty place to move around, and use two fingers to zoom.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The screen, button by button</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "3  Saving, opening and sharing",
+    "section": "",
+    "text": "3.1 Two ways to keep your work\nThe first time you save, the app asks for a name. After that, Save saves under the same name. The words under the name tell you if there are changes that are not saved.\nIf the page closes before you save, the app tries to bring your work back the next time you open it. Do not count on this: save.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#two-ways-to-keep-your-work",
+    "href": "projects.html#two-ways-to-keep-your-work",
+    "title": "3  Saving, opening and sharing",
+    "section": "",
+    "text": "Save\nDownload (computer) / Export (phone)\n\n\n\n\nWhere it goes\ninto this browser, on this device\ninto a file (.xml)\n\n\nWhere you find it\nMore ▸ My Projects\namong your downloads\n\n\nGood for\ngoing on with your work\na safe copy, another device, a friend\n\n\n\n\n\n\n\n\n\nImportantSaved in this browser only\n\n\n\nThere is no account, and nothing is sent to a server. If you clear the data of your browser, use another browser or sit at another computer, your saved projects are not there. Download a copy of work you care about.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#my-projects",
+    "href": "projects.html#my-projects",
+    "title": "3  Saving, opening and sharing",
+    "section": "3.2 My Projects",
+    "text": "3.2 My Projects\n\nClick a project to open it. The three dots beside its name give:\n\n\n\nChoice\nWhat it does\n\n\n\n\nOpen\nopens the project\n\n\nSave a copy…\nsaves it as a file\n\n\nRename\ngives it another name\n\n\nDelete\nremoves it from this browser; this cannot be undone\n\n\n\nFrog on the number line is a game that comes with the app. Open it, press the green flag and play. Then look at its scripts, change something and see what happens.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#opening-a-file",
+    "href": "projects.html#opening-a-file",
+    "title": "3  Saving, opening and sharing",
+    "section": "3.3 Opening a file",
+    "text": "3.3 Opening a file\nClick Open (or More ▸ Import project) and choose the file. You can open files from the Mathegramming App and projects made in Snap!.\nIf you have changes that are not saved, the app asks what to do with them before it opens something else.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#sharing-with-a-friend",
+    "href": "projects.html#sharing-with-a-friend",
+    "title": "3  Saving, opening and sharing",
+    "section": "3.4 Sharing with a friend",
+    "text": "3.4 Sharing with a friend\n\nClick Download (on a phone: Export).\nSend the file, for example by e-mail.\nYour friend opens the app, clicks Open and chooses the file.\n\nOnly what you made goes into the file, and not the maths blocks. So it is small. This also means that your friend should open it in this app, where the maths blocks are built in.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#examples-from-the-book",
+    "href": "projects.html#examples-from-the-book",
+    "title": "3  Saving, opening and sharing",
+    "section": "3.5 Examples from the book",
+    "text": "3.5 Examples from the book\nIn Mathegramming, Book 1, the pictures of scripts are links. Click one and it opens here, ready to run with the green flag. The words Example from the book are then under the name.\nYou can change the example as much as you like. Save it to keep your own version.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "projects.html#using-the-maths-blocks-in-snap",
+    "href": "projects.html#using-the-maths-blocks-in-snap",
+    "title": "3  Saving, opening and sharing",
+    "section": "3.6 Using the maths blocks in Snap!",
+    "text": "3.6 Using the maths blocks in Snap!\nYou can also use the blocks in Snap! itself. They are in the library file numbers_v40.xml. Open Snap!, choose Import… in the file menu and pick the file, or drag it onto the page. (Open would replace your project.)\nYou have to import the library into each new project, and Snap! saves the whole library (about 2 MB) with it. In this app you do not need any of that.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Saving, opening and sharing</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html",
+    "href": "sprites.html",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "",
+    "text": "4.1 Adding a sprite\nA sprite is a character on the stage. Each sprite has its own scripts and costumes, which are its pictures. The stage has backgrounds. A new project has one sprite that looks like an arrow.\nClick Sprites on the left to see them all.\nClick Add sprite, or the + under the stage.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#adding-a-sprite",
+    "href": "sprites.html#adding-a-sprite",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "",
+    "text": "Choice\nWhat you get\n\n\n\n\nArrow\nthe arrow of Snap!\n\n\nDraw\nan empty page to draw your own\n\n\nPhotos\na picture from your device\n\n\nCamera\na photo you take now; the browser asks if the app may use the camera",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#whose-script-is-it",
+    "href": "sprites.html#whose-script-is-it",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "4.2 Whose script is it?",
+    "text": "4.2 Whose script is it?\nA script belongs to one sprite. Click a sprite under the stage to see its scripts. If your script seems to be gone, you are probably looking at another sprite.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#the-menu-of-a-sprite",
+    "href": "sprites.html#the-menu-of-a-sprite",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "4.3 The menu of a sprite",
+    "text": "4.3 The menu of a sprite\nOn the Sprites screen, click the three dots beside a name:\n\n\n\n\n\n\n\nChoice\nWhat it does\n\n\n\n\nCostumes\nshows its costumes\n\n\nRename\ngives it another name\n\n\nMake a copy\nmakes a second one with the same scripts and costumes\n\n\nHide / Show\ntakes it off the stage, or brings it back\n\n\nDelete\nremoves it",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#costumes-and-backgrounds",
+    "href": "sprites.html#costumes-and-backgrounds",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "4.4 Costumes and backgrounds",
+    "text": "4.4 Costumes and backgrounds\nOn the Costumes screen, click a costume to put it on, or Add costume to draw one, choose a picture or take a photo. In a script, use switch to costume from Looks.\nFor the stage, the three dots give Backgrounds, and you add them in the same way.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#drawing",
+    "href": "sprites.html#drawing",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "4.5 Drawing",
+    "text": "4.5 Drawing\n\n\n\n\nTool\nWhat it does\n\n\n\n\nBrush\ndraws where you move\n\n\nLine\ndraws a straight line\n\n\nFill\nfills an area with the colour\n\n\nEraser\ntakes away what is under it\n\n\nthe colours and Thickness\nfor the brush and the line\n\n\nUndo\ntakes back the last thing you did\n\n\nDone\nkeeps the drawing; the ✕ leaves without it\n\n\n\nThe middle of the page is the middle of the costume. The sprite turns around that point.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "sprites.html#the-arrow-is-in-the-way",
+    "href": "sprites.html#the-arrow-is-in-the-way",
+    "title": "4  Sprites, costumes and backgrounds",
+    "section": "4.6 The arrow is in the way",
+    "text": "4.6 The arrow is in the way\nMany maths blocks draw where the sprite is, so the arrow can cover a part of the picture. Put hide from Looks at the start of your script.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Sprites, costumes and backgrounds</span>"
+    ]
+  },
+  {
+    "objectID": "own-blocks.html",
+    "href": "own-blocks.html",
+    "title": "5  Making your own blocks",
+    "section": "",
+    "text": "5.1 Make a block\nWhen you use the same few blocks again and again, make one block of them. Then you use it like any other.\nFor all sprites means that every sprite can use it. Only for this one keeps it with the sprite you are working on.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Making your own blocks</span>"
+    ]
+  },
+  {
+    "objectID": "own-blocks.html#make-a-block",
+    "href": "own-blocks.html#make-a-block",
+    "title": "5  Making your own blocks",
+    "section": "",
+    "text": "Open Variables and click Make a block. You can also right-click an empty place in the scripts.\nType a name.\nChoose the group where you want to find it, and what kind of block it is.\nClick Create.\n\n\n\n\n\nKind\nWhat it does\nExample\n\n\n\n\nCommand\ndoes something\ndraw number grid\n\n\nReporter\ngives back an answer\nHCF of\n\n\nPredicate\nanswers true or false\nis [13] [prime]\n\n\nHat block\nstarts a script\nwhen flag clicked",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Making your own blocks</span>"
+    ]
+  },
+  {
+    "objectID": "own-blocks.html#say-what-it-does",
+    "href": "own-blocks.html#say-what-it-does",
+    "title": "5  Making your own blocks",
+    "section": "5.2 Say what it does",
+    "text": "5.2 Say what it does\nA new page opens with your block on top. Snap the blocks that it should run under it. In a reporter, end with report from Control.\n\n\n\nButton\nWhat it does\n\n\n\n\nDone\nkeeps your changes and closes the page\n\n\nApply\nkeeps your changes and stays on the page\n\n\nCancel\ncloses without your changes\n\n\nthe arrow\nundoes the last change",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Making your own blocks</span>"
+    ]
+  },
+  {
+    "objectID": "own-blocks.html#add-an-input",
+    "href": "own-blocks.html#add-an-input",
+    "title": "5  Making your own blocks",
+    "section": "5.3 Add an input",
+    "text": "5.3 Add an input\nAn input is a hole where you can type a number or drop another block. Click a small + in the name of your block.\n\n\nChoose Input. (Words adds more words to the name.)\nGive it a name, such as a.\nChoose what goes in: a number, text, yes or no, a list and so on.\nStarts with is the value it has when you take it from the list.\nClick Done.\n\nThe input appears as an orange block in the name. Drag a copy of it to where you need it.\nUnder How many?, Several makes an input that can grow, and A variable gives the user a variable to use. More options lets you give the input a menu.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Making your own blocks</span>"
+    ]
+  },
+  {
+    "objectID": "own-blocks.html#look-inside-the-maths-blocks",
+    "href": "own-blocks.html#look-inside-the-maths-blocks",
+    "title": "5  Making your own blocks",
+    "section": "5.4 Look inside the maths blocks",
+    "text": "5.4 Look inside the maths blocks\nEvery maths block is made in the same way. Right-click one in your scripts and choose Edit this block to see how it works, or to change it.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Making your own blocks</span>"
+    ]
+  },
+  {
+    "objectID": "trouble.html",
+    "href": "trouble.html",
+    "title": "6  When something does not work",
+    "section": "",
+    "text": "What you see\nWhat to do\n\n\n\n\nNothing happens when I click the flag\nThe flag starts scripts with when flag clicked. Without it, it runs your script only if there is just one. Click the script itself.\n\n\nMy script is gone\nYou are probably looking at another sprite. Click the sprite it belongs to, under the stage.\n\n\nI deleted a block\nRight-click an empty place in the scripts and choose Undo.\n\n\nMy project is gone\nLook under More ▸ My Projects, in the same browser on the same device. Projects are not on a server (Chapter 3).\n\n\nThe old picture is still there\nTick clear stage in the block, or use clear from Pen.\n\n\nMy new picture wiped the old one\nUntick clear stage, and give each block its own place with at.\n\n\nPart of the picture is off the stage\nMany blocks draw where the sprite is. Use go to x: y: from Motion first, or fill in at.\n\n\nThe arrow covers the picture\nPut hide from Looks at the start of the script.\n\n\nThe Dienes pieces disappear after a few seconds\nThis happens in a project with changes that are not saved. Click Save, then run the script again.\n\n\nA message appears for 2 seconds and nothing is drawn\nThe block cannot use what you typed. The message says why. Each chapter lists the messages of its blocks.\n\n\nThe picture is smaller than I asked\nIt did not fit. The message tells you the size that was used.\n\n\nIt does not stop\nClick the red stop sign.\n\n\nSome blocks are red or missing in a project from someone else\nIt was made with other blocks or a newer version. Reload the page to get the latest version of the app.",
+    "crumbs": [
+      "Using the app",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>When something does not work</span>"
+    ]
+  },
+  {
+    "objectID": "blocks.html",
+    "href": "blocks.html",
+    "title": "7  All the maths blocks",
+    "section": "",
+    "text": "7.1 Find a block\nNumbers\nFactors\nFractions\nDecimals and percent\nGraphs and surds\nIn Snap!’s own groups",
+    "crumbs": [
+      "Finding a maths block",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>All the maths blocks</span>"
+    ]
+  },
+  {
+    "objectID": "blocks.html#find-a-block",
+    "href": "blocks.html#find-a-block",
+    "title": "7  All the maths blocks",
+    "section": "",
+    "text": "Block\nWhat it does\nRead\n\n\n\n\nnumber example\nruns a ready-made example\nSection 7.4\n\n\nwrite math\nwrites text, equations and worked methods\nChapter 8\n\n\nshow dienes\nshows place value; adds, takes away, shares and cubes\nChapter 9\n\n\ndraw number grid\nmultiplies and divides as an area\nChapter 10\n\n\nshow integers\nworks out integers with tokens or a number line\nChapter 11\n\n\nshow staircase\nmultiplies integers on a staircase\nChapter 11\n\n\nAP\nmakes an arithmetic progression\nChapter 12\n\n\nshow AP sum\nshows why the sum formula works\nChapter 12\n\n\n\n\n\n\n\n\n\n\n\n\nBlock\nWhat it does\nRead\n\n\n\n\nshow factors\nshows the factors of a number as rectangles\nChapter 13\n\n\nshow factor circles\nshows prime factors, HCF, LCM, × and ÷ as rings\nChapter 13\n\n\nshow divisibility\nshows why a divisibility rule works\nChapter 14\n\n\nshow common multiples\nshows the LCM with rows of beads\nChapter 15\n\n\nshow HCF and LCM cuboid\nshows the HCF and LCM as a box\nChapter 15\n\n\n\n\n\n\n\n\n\n\n\n\nBlock\nWhat it does\nRead\n\n\n\n\ndraw fraction\ndraws a fraction, or a sum, product or division of fractions\nChapter 16\n\n\ndraw fraction number line\ndraws a number line split into parts\nChapter 16\n\n\npiece at, move piece, turn piece\nmove the pieces of the idli plate\nSection 16.7\n\n\ndraw equivalent fractions\ndraws 3/4, 6/8, 9/12… side by side\nChapter 17\n\n\nwrite simplifying steps\nwrites 24/36 = 12/18 = 6/9 = 2/3\nChapter 17\n\n\nwrite equivalent fractions\nwrites 3/4 = 6/8 = 9/12…\nChapter 17\n\n\nsimplify once, simplest form, next equivalent fraction\nreport a fraction\nChapter 17\n\n\n\n\n\n\n\n\n\n\n\n\nBlock\nWhat it does\nRead\n\n\n\n\nshow decimal\nshows a decimal on number lines, a ruler or graph paper\nChapter 18\n\n\nfill bar\nfinds a percent by adding easy percents\nChapter 19\n\n\nbar value\nreports how full the bar is\nChapter 19\n\n\n\n\n\n\n\n\n\n\n\n\nBlock\nWhat it does\nRead\n\n\n\n\nplot\ndraws a graph\nChapter 20\n\n\nplot trace\nlets you move along the graph\nChapter 20\n\n\nplot zoom\nzooms in or out\nChapter 20\n\n\ndrawing tools\ndraws with ruler and compass, for √2, √3…\nChapter 21\n\n\ndrawing point\nreports where a point is\nChapter 21\n\n\nshow Yuktibhasha proof\nshows that c² = a² + b²\nChapter 22\n\n\nBaudhāyana triples\nlists right triangles with whole sides\nChapter 22\n\n\n\n\n\n\n\n\n\n\n\n\n\nBlock\nGroup\nWhat it does\nRead\n\n\n\n\nis\nOperators\ntells if a number is prime, a square, a cube or a recurring decimal\nChapter 23\n\n\nHCF of, LCM of\nOperators\nreport the HCF or LCM of two numbers\nChapter 23\n\n\nruleof3\nOperators\nreports the answer of a rule of 3\nChapter 23\n\n\nask until answer is\nSensing\nasks again until the answer is right\nChapter 24\n\n\npick up and place\nSensing\nlets the player move and turn a shape\nChapter 24",
+    "crumbs": [
+      "Finding a maths block",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>All the maths blocks</span>"
+    ]
+  },
+  {
+    "objectID": "blocks.html#sec-common",
+    "href": "blocks.html#sec-common",
+    "title": "7  All the maths blocks",
+    "section": "7.2 Inputs that many blocks share",
+    "text": "7.2 Inputs that many blocks share\nThese inputs work in the same way everywhere. The other chapters do not explain them again.\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nIf you leave it\n\n\n\n\nat\nwhere to draw: a list with x and y, for example list -200 100\nthe chapter of each block says where\n\n\nclear stage\non: wipes the stage first; off: draws on top\non, in most blocks\n\n\nsize, unit, scale\nhow big; a picture that does not fit is made smaller\na size that fits most pictures\n\n\nstep\nauto, or the number of one step\nauto: plays every step\n\n\npause\nhow many seconds to wait between steps, with auto\n1 or 1.5\n\n\n\nUsing steps. 0 is the start: most blocks then show the question without the answer. 1, 2, 3… shows that step only. So a script can show a step, ask a question, and then show the next step.\nUsing what a block reports. Some drawing blocks have round ends. They draw, and they also report a list with names and values. Take a value out with item from Variables: type its name, such as answer, in the first hole and drop the block or a variable in the second.",
+    "crumbs": [
+      "Finding a maths block",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>All the maths blocks</span>"
+    ]
+  },
+  {
+    "objectID": "blocks.html#place-colours",
+    "href": "blocks.html#place-colours",
+    "title": "7  All the maths blocks",
+    "section": "7.3 Place colours",
+    "text": "7.3 Place colours\nThe blocks use the same colours for the same place everywhere: thousands are purple, hundreds are green, tens are blue and ones are orange. Tenths are a lighter blue and hundredths a lighter green.",
+    "crumbs": [
+      "Finding a maths block",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>All the maths blocks</span>"
+    ]
+  },
+  {
+    "objectID": "blocks.html#sec-examples",
+    "href": "blocks.html#sec-examples",
+    "title": "7  All the maths blocks",
+    "section": "7.4 All the examples",
+    "text": "7.4 All the examples\nnumber example [topic] [number] runs one example. To see how it is made, right-click the block and choose Edit this block.\n\n\n\n\n\n\n\n\n\nTopic\nNumbers\nWhat they show\n\n\n\n\nwrite math\n1 to 3\nfractions, brackets, powers and roots\n\n\n\n4 to 5\nplace colours\n\n\n\n6\nthe primes up to 50\n\n\n\n7 to 10\nequations between $ signs\n\n\n\n11 to 15\nsigns, sets, functions, matrices, carries\n\n\n\n16\nsquares and cubes with \\sh\n\n\n\n17 to 18\nlong multiplication and long division\n\n\n\n19\nRoman numerals\n\n\n\n20 to 22, 25\nthe rule of 3\n\n\n\n23 to 24\nthe LCM ladder\n\n\n\n26 to 27\nshort division\n\n\n\n28 to 29\nmultiplying integers\n\n\n\n30 to 32\nadding and subtracting fractions\n\n\nnatural number\n1 to 9\nshow dienes: numbers, adding, taking away\n\n\n\n10 to 11\nshow dienes: one state at a time\n\n\n\n12 to 13\nshow dienes: sharing\n\n\n\n14 to 15\nshow dienes: cubes\n\n\n\n16 to 18\nshow dienes: decimals\n\n\n\n19\nzooming in on a decimal\n\n\n\n20 to 26\nshow decimal: ruler\n\n\n\n27 to 30\nshow decimal: graph paper\n\n\n\n31 to 33\ndraw number grid: multiplying\n\n\n\n34\nask until answer is\n\n\n\n35\npick up and place\n\n\n\n36\nshow Yuktibhasha proof\n\n\n\n37 to 40\ndraw number grid: decimals and division\n\n\ninteger\n1 to 8\nshow integers\n\n\n\n9 to 10\nshow staircase\n\n\n\n11 to 17\narithmetic progressions\n\n\nfactors\n1 to 3\nshow factors\n\n\n\n4 to 10\nshow factor circles\n\n\n\n11 to 15\nshow divisibility\n\n\n\n16 to 18\nshow common multiples\n\n\n\n19 to 21\nthe LCM ladder\n\n\n\n22 to 23\nshow HCF and LCM cuboid\n\n\n\n24\nHCF of and LCM of\n\n\nfractions\n1 to 3\none fraction\n\n\n\n4, 7\nequivalent fractions\n\n\n\n5 to 6, 19\nwriting and simplifying\n\n\n\n8 to 9\nadding and mixed numbers\n\n\n\n10, 12, 16\nmultiplying\n\n\n\n11\ndividing\n\n\n\n13 to 14\nbars and the number line\n\n\n\n15\nlabels on the pieces\n\n\n\n17 to 18\nthe idli plate\n\n\nplot\n1 to 6\ndrawing graphs\n\n\n\n7\nzooming\n\n\n\n8 to 9\ntracing\n\n\nfill bar\n1 to 6\nthe bar, undo, capsule, target, value, small steps\n\n\n\n7 to 10\nhundred square, strip, pie\n\n\ndrawing tools\n1 to 4\nroots with ruler and compass\n\n\n\n5\ntyped commands\n\n\n\n6\nundo\n\n\n\n7\ndrawing with the mouse",
+    "crumbs": [
+      "Finding a maths block",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>All the maths blocks</span>"
     ]
   },
   {
     "objectID": "write-math.html",
     "href": "write-math.html",
-    "title": "1  Writing mathematics",
+    "title": "8  Writing mathematics",
     "section": "",
-    "text": "1.1 write math\nwrite math [3/4 + 2 3/4 = 3 1/2] size [20] width [ ] at [ ] writes text and mathematics at at, a position (a list x, y), or, when at is empty, from where the sprite is. The sprite’s y is the line the numbers sit on, and the sprite ends after the last thing written, so the next write math carries on. width (empty: to the right edge of the stage) starts a new line at a space; \\n in the text starts a new line at the same left edge as the first.\nText is the default; put equations between $ signs. A mark works on the next number or word, and { } groups anything longer. The table lists every mark; number example [write math] 1 to 15 shows them on the stage.\nPlace colours. [605] colours each digit by its place, and [615]{10} or [12]{H} writes the whole number in one place’s colour (615 tens, 12 hundreds). Place labels are not written.",
+    "text": "8.1 write math\nwrite math writes text and mathematics on the stage, the way you write it on paper.\nThe sprite stops after the last thing it wrote. So the next write math goes on from there.\nThree rules explain most of it:",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Writing mathematics</span>"
     ]
   },
   {
     "objectID": "write-math.html#write-math",
     "href": "write-math.html#write-math",
-    "title": "1  Writing mathematics",
+    "title": "8  Writing mathematics",
     "section": "",
-    "text": "You type\nIt writes\nWhere\n\n\n\n\nthe sum is 7\nplain text\noutside $ $ (the default)\n\n\n$2x + 3y = 7$\n2𝑥 + 3𝑦 = 7: between $ signs letters are variables, in a maths font\nstarts and ends maths\n\n\n$A = \\t{length} * \\t{width}$\n𝐴 = length × width: \\t{ } writes words\ninside $ $\n\n\n3/4\na fraction, 3 over 4 (no spaces around /)\nboth\n\n\n2 3/4\na mixed number\nboth\n\n\n3/4 / 4/5\n3/4 ÷ 4/5 (spaces around /)\nboth\n\n\n{3+4}/7\n3+4 over 7; braces group and are never written\nboth\n\n\n{(3+4)}/7\n(3+4) over 7, brackets shown\nboth\n\n\n$x/2$ ${a+b}/c$\n𝑥 over 2, 𝑎+𝑏 over 𝑐\ninside $ $\n\n\nkm/h\nkm/h: a slash between words stays a slash ({km}/h stacks)\noutside $ $\n\n\n2^3 10^12\n2³, 10¹²: ^ raises the whole next number or word\nboth\n\n\n2^{n+1}\n2 to the n+1: { } for more than one piece\nboth\n\n\nx_1 101_2\nx₁, 101₂: _ writes below\nboth\n\n\n3 * 4\n3 × 4\nboth\n\n\n5 - 2\n5 − 2 (a real minus sign)\nboth\n\n\n~12 ~{12 hundreds}\n12 struck out with a red line\nboth\n\n\n(1/2 + 3/4) * 4\nround brackets that grow to fit what is inside\nboth\n\n\n\\[1/2 + 1\\] \\{x\\}\nsquare and curly brackets that grow to fit\nboth\n\n\n$[a + b] * 2$\n[𝑎 + 𝑏] × 2: plain square brackets\ninside $ $\n\n\n[605] [4.56]\neach digit in its place colour\noutside $ $\n\n\n[615]{10} [12]{H}\nthe whole number in that place’s colour: 615 tens, 12 hundreds ({1}, {10}, {100}, {1000}, {0.1}… or O, T, H, Th, t, h, th)\noutside $ $\n\n\n[12 hundreds] [1 ten]\nthe number and the word in that place’s colour\noutside $ $\n\n\n\\sqrt 16 \\sqrt {x^2}\n√16: a root over the next number or { }\nboth\n\n\n\\cbrt 27 \\sqrt[4]{16}\n∛27, and a root with any index\nboth\n\n\n0.\\bar 3\n0.3 with a bar over the 3\nboth\n\n\n0.\\dot 3\n0.3 with a dot over the 3 (recurring)\nboth\n\n\n\\$5 \\^ \\~ \\/ \\[\nthe mark itself: $5, ^, ~, /, [\nboth\n\n\nit costs $5\na single $ with no partner is written as it is\noutside $ $\n\n\n&gt;= &lt;= != =&gt;\n≥ ≤ ≠ ⇒ (typed shortcuts; \\gte \\lte \\becomes also work)\nboth\n\n\n\\union \\intersection \\symmetric\n∪ ∩ △\nboth\n\n\n\\in \\notin \\subset \\empty\n∈ ∉ ⊂ ∅\nboth\n\n\n\\N \\Z \\Q \\R\nℕ ℤ ℚ ℝ\nboth\n\n\n\\therefore \\because\n∴ ∵\nboth\n\n\n\\pm \\approx \\pi \\infinity \\deg \\to \\iff\n± ≈ π ∞ ° → ⇔\nboth\n\n\n\\alpha \\beta \\theta\nα β θ\nboth\n\n\n\\f{sin}{x} \\f{HCF}{12, 18}\nsin(x), HCF(12, 18): any name upright, the rest in brackets that grow\nboth\n\n\n\\color{red}{5} \\color{tens}{30}\nin that colour: red, blue, green, orange, purple, grey, black, or a place name\nboth\n\n\n\\box{x = 7}\nthe expression in a box\nboth\n\n\n\\abs{-3}\n|−3|, bars that grow\nboth\n\n\n\\matrix{1, 2; 3, 4}\na matrix in tall square brackets: commas between items, ; between rows\nboth\n\n\n\\d{3.14159}{2}\n3.14: rounded to that many decimals; zeros at the end are dropped (\\d{2.5}{2} is 2.5)\nboth\n\n\n2:3 :: 4:6\n2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in $ $)\nboth\n\n\n4\\carry{1}7 6\\borrow{1}2\na small red carried digit, a small blue borrowed digit\nboth\n\n\n\\cancel{2}\n2 with a red diagonal stroke, for cancelling\nboth\n\n\nfirst\\\\second\na new line\nboth\n\n\n\\t{\\sqrt}\n\\sqrt: \\t{ } writes anything exactly as typed\nboth\n\n\n\\sh{…}\nworked methods: see Worked methods with \\sh\nboth",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe text\nwhat to write; the marks are in the tables below\n3/4 + 2 3/4 = 3 1/2\n\n\nsize\nthe size of the letters\n20\n\n\nwidth\nhow wide the lines may be; longer text goes on to a new line\nempty: up to the right edge of the stage\n\n\nat\nwhere to start, a list x, y; y is the line the numbers sit on\nempty: where the sprite is\n\n\n\n\n\n\nEverything is plain text, until you put it between two $ signs. Between $ signs, letters are variables and look like x and y.\nA mark works on the next number or word. 2^3 writes 2³.\nBraces { } keep things together and are not written. 2^{n+1} puts all of n + 1 on top.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Writing mathematics</span>"
+    ]
+  },
+  {
+    "objectID": "write-math.html#sec-marks",
+    "href": "write-math.html#sec-marks",
+    "title": "8  Writing mathematics",
+    "section": "8.2 What you can type",
+    "text": "8.2 What you can type\nThe column Where says if a mark works between $ signs, outside them, or in both places.\n\n8.2.1 Fractions and brackets\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n3/4\na fraction, 3 over 4 (no spaces around /)\nboth\n\n\n2 3/4\na mixed number\nboth\n\n\n3/4 / 4/5\n3/4 ÷ 4/5 (spaces around /)\nboth\n\n\n{3+4}/7\n3+4 over 7; braces group and are never written\nboth\n\n\n{(3+4)}/7\n(3+4) over 7, brackets shown\nboth\n\n\nkm/h\nkm/h: a slash between words stays a slash ({km}/h stacks)\noutside $ $\n\n\n(1/2 + 3/4) * 4\nround brackets that grow to fit what is inside\nboth\n\n\n\\[1/2 + 1\\] \\{x\\}\nsquare and curly brackets that grow to fit\nboth\n\n\n\\matrix{1, 2; 3, 4}\na matrix in tall square brackets: commas between items, ; between rows\nboth\n\n\n\n\n\n8.2.2 Powers, roots and signs\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n2^3 10^12\n2³, 10¹²: ^ raises the whole next number or word\nboth\n\n\n2^{n+1}\n2 to the n+1: { } for more than one piece\nboth\n\n\nx_1 101_2\nx₁, 101₂: _ writes below\nboth\n\n\n3 * 4\n3 × 4\nboth\n\n\n5 - 2\n5 − 2 (a real minus sign)\nboth\n\n\n\\sqrt 16 \\sqrt {x^2}\n√16: a root over the next number or { }\nboth\n\n\n\\cbrt 27 \\sqrt[4]{16}\n∛27, and a root with any index\nboth\n\n\n0.\\bar 3\n0.3 with a bar over the 3\nboth\n\n\n0.\\dot 3\n0.3 with a dot over the 3 (recurring)\nboth\n\n\n&gt;= &lt;= != =&gt;\n≥ ≤ ≠ ⇒ (typed shortcuts; \\gte \\lte \\becomes also work)\nboth\n\n\n\\pm \\approx \\pi \\infinity \\deg \\to \\iff\n± ≈ π ∞ ° → ⇔\nboth\n\n\n\\abs{-3}\n|−3|, bars that grow\nboth\n\n\n\\d{3.14159}{2}\n3.14: rounded to that many decimals; zeros at the end are dropped (\\d{2.5}{2} is 2.5)\nboth\n\n\n\n\n\n8.2.3 Place colours\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n[605] [4.56]\neach digit in its place colour\noutside $ $\n\n\n[615]{10} [12]{H}\nthe whole number in that place’s colour: 615 tens, 12 hundreds ({1}, {10}, {100}, {1000}, {0.1}… or O, T, H, Th, t, h, th)\noutside $ $\n\n\n[12 hundreds] [1 ten]\nthe number and the word in that place’s colour\noutside $ $\n\n\n\n\n\n8.2.4 Equations and algebra\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n$2x + 3y = 7$\n2𝑥 + 3𝑦 = 7: between $ signs letters are variables, in a maths font\nstarts and ends maths\n\n\n$A = \\t{length} * \\t{width}$\n𝐴 = length × width: \\t{ } writes words\ninside $ $\n\n\n$x/2$ ${a+b}/c$\n𝑥 over 2, 𝑎+𝑏 over 𝑐\ninside $ $\n\n\n$[a + b] * 2$\n[𝑎 + 𝑏] × 2: plain square brackets\ninside $ $\n\n\n\\f{sin}{x} \\f{HCF}{12, 18}\nsin(x), HCF(12, 18): any name upright, the rest in brackets that grow\nboth\n\n\n2:3 :: 4:6\n2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in $ $)\nboth\n\n\n\n\n\n8.2.5 Marks and colours\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n~12 ~{12 hundreds}\n12 struck out with a red line\nboth\n\n\n\\color{red}{5} \\color{tens}{30}\nin that colour: red, blue, green, orange, purple, grey, black, or a place name\nboth\n\n\n\\box{x = 7}\nthe expression in a box\nboth\n\n\n4\\carry{1}7 6\\borrow{1}2\na small red carried digit, a small blue borrowed digit\nboth\n\n\n\\cancel{2}\n2 with a red diagonal stroke, for cancelling\nboth\n\n\n\n\n\n8.2.6 Sets and symbols\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\n\\union \\intersection \\symmetric\n∪ ∩ △\nboth\n\n\n\\in \\notin \\subset \\empty\n∈ ∉ ⊂ ∅\nboth\n\n\n\\N \\Z \\Q \\R\nℕ ℤ ℚ ℝ\nboth\n\n\n\\therefore \\because\n∴ ∵\nboth\n\n\n\\alpha \\beta \\theta\nα β θ\nboth\n\n\n\n\n\n8.2.7 Text and new lines\n\n\n\n\n\n\n\n\nYou type\nIt writes\nWhere\n\n\n\n\nthe sum is 7\nplain text\noutside $ $ (the default)\n\n\n\\$5 \\^ \\~ \\/ \\[\nthe mark itself: $5, ^, ~, /, [\nboth\n\n\nit costs $5\na single $ with no partner is written as it is\noutside $ $\n\n\nfirst\\\\second\na new line\nboth\n\n\n\\t{\\sqrt}\n\\sqrt: \\t{ } writes anything exactly as typed\nboth",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Writing mathematics</span>"
     ]
   },
   {
     "objectID": "write-math.html#sec-sh",
     "href": "write-math.html#sec-sh",
-    "title": "1  Writing mathematics",
-    "section": "1.2 Worked methods with \\sh",
-    "text": "1.2 Worked methods with \\sh\n\\sh{ } inside write math draws a worked method, coloured by place. Add a star, \\sh*{ }, for grey notes beside each row. Add a second bracket to draw only up to a step: \\sh{1210/2}{2}, \\sh{47^2}{1}. Without it everything is drawn. number example [write math] 16 to 32 show these forms.\n\n\n1.2.1 Squares and cubes\n\\sh{47^2} draws the short cut for a square (10 to 999) and \\sh{47^3} the short cut for a cube (10 to 99), in rows under the line with the answer.\nHow the square works. For 47, the first row is the squares of the digits as pairs: 16 | 49 (4² = 16 hundreds, green; 7² = 49 ones, orange). Under it comes 2 × 4 × 7 = 56, shifted one place, so it is 56 tens (blue). Adding the columns from the right, the carries are written small on top of the first row, and the answer 2209 is coloured digit by digit. For three digits, 123: 01 | 04 | 09, then 2bc = 12 shifted one place, 2ac = 6 shifted two and 2ab = 4 shifted three: 15129. Each part keeps the colour of its place until it is added up.\nHow the cube works. For 10a + b the first row is a³ and then b³ as three digits (64 | 343 for 47), then 3ab² shifted one place (588) and 3a²b shifted two (336), added with the carries on top: 103823. The answer keeps its zeros, so 42³ is 74088.\n\\sh*{42^2} writes the notes 4² | 2² and 2 × 4 × 2; \\sh*{42^3} writes 4³ | 2³, 3 × 4 × 2² and 3 × 4² × 2. In a square or a cube each row is a step and the answer is the last.\n\nYou can make a project out of these that lets people practise squares and cubes, and shows the working when they get one wrong.\n\n\n1.2.2 Multiplication and long division\n\\sh{102x32} writes 102 over × 32 and one row for each digit of 32 that is not 0: 204 (102 × 2) and + 3060 (102 × 30), then the answer 3264. The carries of each row are written small on top of the first number, the first row’s nearest; once a later row is written, the earlier carries are crossed out. The carries of the adding go on top of the first row. Numbers up to 999 × 999. Each row is a step.\n\\sh{1210/12} writes a long division: the divisor, the bracket and the dividend, with the quotient on top, each digit over its place. A place too small to share is turned into the next place (1 thousand becomes 10 hundreds: a small 1 before the next digit). Each place then has two rows: what is shared (12) and what is taken away (− 12), with a line under them; what is left is carried into the next place. The last row is the remainder, and the final line is 1210 ÷ 12 = 100 r 10. The divisor can be up to 99. Each place is a step, so \\sh{1210/2}{1} turns the thousand into hundreds, {2} shares the hundreds and {3} the tens.\n\\sh*{1210/12} writes 1 Th = 10 H, 1 × 12, 1 T = 10 O, 0 × 12 and remainder 10 beside the rows.\n\n\n\n\n1.2.3 Short division, integers and fractions\n\\sh{inplace 1210/2} divides on the digits: the quotient digits are written above the digits they come from, in place colours. The carry is a small digit at the top left of the digit it moves to, in that digit’s place colour; a carried digit is struck off, and at the end the divisor is struck and a 1 written beside it. The divisor has one digit (a larger one shows the long division).\n\\sh{int 3x(-2)} multiplies integers as repeated addition: 0 + (−2) + (−2) + (−2) = −6, with negative terms in red.\n\\sh{5/12+7/18} (and minus) finds the largest common factor up to 11 with the LCM ladder, then the big X (numerators, green) and the small x (denominators, blue). Steps 1 to 6 are the ladder, the denominator, the numerators, the sum, the result and the simplest form. With a common factor, 5 is joined to 3 and 7 to 2 (green), and the 12 to the 3 by a dashed blue line.\n\n\n\n1.2.4 Rule of 3 and the LCM ladder\nThe rule of 3 from Indian mathematics has three known numbers and finds the fourth: if 5 mangoes cost Rs 25, how much do 7 cost? It is written (5, 25, 7, ?) and solved as 25 × 7 / 5 = 35.\n\\sh{ruleof3 5 40 8 direct=true} writes the rule of 3. The question is in two colours (1st and 3rd numbers blue, 2nd and the answer orange). Step 0 is the question, steps 1, 2 and 3 add the working one stage at a time, and auto (the default) writes the whole working; the cancelled numbers keep their colour. direct=false is inverse proportion. To check an answer in a script, use the ruleof3 reporter in Operators (Chapter 16).\n\n\\sh{lcm 12 18 24 factors=2,3} draws the ladder of divisions: all the numbers are divided by a factor they share, row by row. factors is optional; without it the ladder divides by 100 or 10 first when all the numbers end in zeros, otherwise by the largest common factor up to 11. The HCF is the factors on the left multiplied; when no two numbers on the bottom row share a factor, the LCM is the left side times the bottom row.\n\n\n1.2.5 Roman numerals\n\\sh{roman 34} writes XXXIV, and \\sh{roman 23×45} draws the old Roman way of multiplying: halve the left number and double the right one, row by row, and strike out the rows whose left number is even; the rows not struck out add up to the answer. The numerals are not coloured, because they have no place value. A single number can be from 1 to 3999; the multiplication takes numbers up to 999.",
+    "title": "8  Writing mathematics",
+    "section": "8.3 Worked methods with \\sh",
+    "text": "8.3 Worked methods with \\sh\n\\sh{ } inside write math writes a whole working, in place colours:\n\n\n\n\nYou type\nIt shows\n\n\n\n\n\\sh{47^2}\nthe short cut for a square, 10 to 999\n\n\n\\sh{47^3}\nthe short cut for a cube, 10 to 99\n\n\n\\sh{102x32}\nlong multiplication, up to 999 × 999\n\n\n\\sh{1210/12}\nlong division, by a number up to 99\n\n\n\\sh{inplace 1210/2}\nshort division, by one digit\n\n\n\\sh{int 3x(-2)}\nmultiplying integers as adding again and again\n\n\n\\sh{5/12+7/18}\nadding (or -, subtracting) two fractions\n\n\n\\sh{ruleof3 5 40 8}\nthe rule of 3\n\n\n\\sh{lcm 12 18}\nthe ladder of divisions, for the HCF and LCM\n\n\n\\sh{roman 34}\na Roman numeral, 1 to 3999\n\n\n\\sh{roman 23×45}\nthe old Roman way to multiply, up to 999\n\n\n\n\nAdd a star for notes. \\sh*{47^2} writes in grey what each row is.\nAdd a number to stop at a step. \\sh{1210/2}{2} shows the working up to step 2. {0} shows only the question. Without a number you see everything.\n\n\n8.3.1 Squares and cubes\n\nThe square. The first row has the squares of the digits: 4² = 16 and 7² = 49. The second row is 2 × 4 × 7 = 56, moved one place to the left, because it is 56 tens. Add the rows: 2209.\nFor three digits, such as 123, the first row is 01 | 04 | 09. Under it come 2bc = 12 moved one place, 2ac = 6 moved two places and 2ab = 4 moved three places. The answer is 15129.\n\nThe cube. The first row has 4³ = 64 and 7³ = 343. Then come 3 × 4 × 7² = 588, moved one place, and 3 × 4² × 7 = 336, moved two places. Add the rows: 103823.\nEach row is a step, and the answer is the last step.\n\n\n8.3.2 Long multiplication\n\nThere is one row for each digit of 32: 102 × 2 = 204 and 102 × 30 = 3060. A digit 0 gets no row. The small numbers on top are the carries. When a new row starts, the old carries are crossed out. Each row is a step.\n\n\n8.3.3 Long division\n\nEach place is a step. When a place is too small to share, it is turned into the next place: 1 thousand becomes 10 hundreds. Then you see what is shared (12), what is taken away (− 12) and what is left. The last line is the answer with its remainder.\n\n\n8.3.4 Short division\n\nThe answer is written above the digits. What is left over is a small digit in front of the next one. The divisor has one digit; a larger one shows the long division.\n\n\n8.3.5 Multiplying integers\n\n\n\n8.3.6 Adding fractions\n\nFirst the ladder divides 12 and 18 by 6, a factor they share. Then the lines show which numbers to multiply: 5 × 3 and 7 × 2 on top, 12 × 3 below. The steps are: 1 the ladder, 2 the denominator, 3 the numerators, 4 the sum, 5 the result, 6 the simplest form. The working is wide, so use a size of about 16.\n\n\n8.3.7 The rule of 3\nIf 5 mangoes cost Rs 40, how much do 8 cost? In Indian mathematics this is the rule of 3: you know three numbers and find the fourth.\n\nStep 0 is the question. Steps 1, 2 and 3 add the working.\nSometimes more of one thing means less of the other. 5 workers need 40 days; how long do 8 workers need? This is inverse proportion. Type \\sh{ruleof3 5 40 8 direct=false}:\n\nTo check an answer in a script, use the reporter ruleof3 (Chapter 23).\n\n\n8.3.8 The LCM ladder\n\nAll the numbers are divided by a factor they share. The numbers on the left, multiplied, are the HCF. When no two numbers at the bottom share a factor, the left side times the bottom row is the LCM: 6 × 2 × 3 = 36.\nYou can choose the factors yourself: \\sh{lcm 12 18 24 factors=2,3}. If you do not, it first divides by 100 or 10 when all numbers end in zeros, and otherwise by the largest shared factor up to 11.\n\n\n8.3.9 Roman numerals\n\nHalve the left number and double the right one, row by row. Strike out the rows with an even number on the left. Add up what remains on the right: 45 + 90 + 180 + 720 = 1035. Roman numerals have no places, so they have no place colours.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Writing mathematics</span>"
     ]
   },
   {
     "objectID": "dienes.html",
     "href": "dienes.html",
-    "title": "2  Dienes blocks",
+    "title": "9  Place value with Dienes blocks",
     "section": "",
-    "text": "2.1 Showing a number\nshow dienes [444] step [auto] unit [20] at [ ] clear stage [ ] shows a number as Dienes pieces, drawn all to one scale: a thousand is a purple cube, a hundred is a green flat layer of that cube, a ten is a blue rod lying flat and a one is an orange cube. The groups stand in one row in the order the number is written, and each digit is written under its group in the same colour. Hundreds stack up as layers and light grid lines show every cube, so the pieces can be counted.\nThe pieces are clones, so they are objects that a script can move, count or delete. The inputs are unit (the size of one cube; 0 makes the picture as big as fits), at (the left end of the first floor line, as a list x, y; empty means where the sprite is) and clear stage. If the picture does not fit, it is made smaller and a message gives the unit used for 2 seconds.\nWhat it reports. A list of pairs. item [result] of it is the number (or, for an expression, the number in the answer row so far); item [thousands], [hundreds], [tens] or [ones] of it is the list of those blocks, so a script can count, check or move them.",
+    "text": "9.1 show dienes\nshow dienes shows a number as pieces, all drawn to one scale: a thousand is a purple cube, a hundred a green layer, a ten a blue rod and a one an orange cube. It also adds, takes away, shares and cubes.\nIt reports a list. item answer is the answer, item result is the answer so far, and item number of steps is the number of steps. item thousands, hundreds, tens and ones are the pieces themselves. They are clones, so a script can count, move or delete them. For a cube it reports only the answer.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#show-dienes",
+    "href": "dienes.html#show-dienes",
+    "title": "9  Place value with Dienes blocks",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe number or sum\nsee the table below\n444 - 253\n\n\nstep\nauto, or one step\nauto\n\n\nunit\nthe size of one small cube; 0 makes it as big as fits\n20\n\n\nat\nthe left end of the first row, a list x, y\nempty: where the sprite is for a number, the top left for a sum\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n\n\n\n\nYou type\nYou see\n\n\n\n\n1444\na number, up to 9999\n\n\n264 + 178 or 444 - 253\nadding or taking away in columns\n\n\n264 + 178 = {14}2\none state of the adding, which you type yourself\n\n\n1210/12\nsharing among 12 people\n\n\n47^3\na cube, opened up\n\n\n2.35, 2.35 + 1.78\ndecimals\n\n\n\n\n\n\n\n\n\n\nTipSave first\n\n\n\nIn a project with changes that are not saved, the pieces of the answer can disappear after a few seconds. Click Save, then run the block again.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
     "objectID": "dienes.html#adding-and-taking-away",
     "href": "dienes.html#adding-and-taking-away",
-    "title": "2  Dienes blocks",
-    "section": "2.2 Adding and taking away",
-    "text": "2.2 Adding and taking away\nType two whole numbers into show dienes: a + b, or a − b where the first is the bigger one (up to 9999). The working is shown in three rows, as on paper: the first number, the second number and the answer. The written working stands on the right in the same colours.\nColumn by column. The answer is built from the ones. In taking away, when a column has too few pieces, a piece of the next column lifts off, moves over and becomes ten (cascading through zeros, as in 3000 − 444); the old digits are struck through in red and the new ones written above. The pieces left after taking away move down into the answer row. In adding, the pieces of both rows move down; ten of a kind bundle into one of the next size, which waits on top of the next column as a carry (+1). Pieces already used stay as faint outlines, so the working can be read.\nSteps. Step 0 shows the question: the two numbers, with the answer row empty; it reports the number of steps (columns) and the answer. auto does every column. Step 1, 2, 3 or 4 does that column only, ones first: calling it again with the same two numbers and the next step carries on from where it was, so a script can step through (444 − 253 has three steps). A column whose earlier columns are not on the stage yet is drawn up to the column before first. The sets are kept in the global variable dienes sets; a set whose blocks were deleted, for example by the red stop sign, is dropped, so show dienes starts again cleanly.\n\nThe estimate way. Take away the parts yourself, each time from the answer: 444 − 200 gives 244, then 244 − 50, then 194 − 3.\nSeveral sets and reuse. Each call draws at its own position, so two numbers can stand side by side. clear stage clears drawings and old blocks, except a set whose answer is the first number of the new expression: that set is reused, and its answer moves up to become the first row. 191 + 20 after 444 − 253 carries on with the same blocks.\n\nMessages: two numbers only, with + or −; whole numbers from 0 to 9999; the first number must be the bigger one to take away; the answer must be 9999 or less.",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.2 Adding and taking away",
+    "text": "9.2 Adding and taking away\n\nType two whole numbers with + or -. Put the bigger number first when you take away. There are three rows, as on paper: the first number, the second number and the answer.\nSteps. 0 shows the question. 1 does the ones, 2 the tens, 3 the hundreds and 4 the thousands. auto does them all. If you skip a step, it is done for you first.\n\nWhen there are too few pieces (as with the tens here), a hundred moves over and becomes 10 tens. The old digits are struck out and the new ones written above.\nWhen there are ten or more, ten pieces become one of the next size. It waits on top of the next column as +1.\nPieces that are used leave a grey outline, so you can still read what happened.\n\nGo on with the answer. After 444 − 253 = 191, type 191 + 20. The pieces of 191 move up and become the first number. This works when the new sum starts with the old answer.\nTake away in parts. 444 − 200 = 244, then 244 − 50 = 194, then 194 − 3 = 191.\nTwo numbers side by side. Untick clear stage and give each number its own at.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
-    "objectID": "dienes.html#typing-the-states-after",
-    "href": "dienes.html#typing-the-states-after",
-    "title": "2  Dienes blocks",
-    "section": "2.3 Typing the states after =",
-    "text": "2.3 Typing the states after =\nChildren can show an addition one move at a time by typing what the blocks look like after each move. A brace round a single digit is a bundled piece arriving; a brace of 10 or more is an overfull count.\n\nOnes first, for 264 + 178: = {12}, = {1}2, = {14}2, = {1}42, = 442.\nHundreds first (an estimate): = 300, = 3{13}0, = {3+1}30, = 43{12}, = 4{3+1}2.\nUnbundling and bundling: 1234 = 11{13}4, 123{14} = 12{3+1}4.\n\nThe picture shows the three rows; a bundled piece (+1) stands on top of the first number, in the place colour of the column it moves to. The block checks that the value matches a partial sum; if not, a message shows for 2 seconds and nothing is drawn (264 + 178 = 8). If a state is skipped, the missing ones are played, one picture a second. The moves are successive pictures, not gliding pieces. 264 + 178 with step auto still goes one column at a time.",
+    "objectID": "dienes.html#one-state-at-a-time",
+    "href": "dienes.html#one-state-at-a-time",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.3 One state at a time",
+    "text": "9.3 One state at a time\n\nYou can type what the pieces look like after each move. A number of 10 or more in one place goes in braces: {12} is 12 ones that are not bundled yet. A bundled piece that arrives is {1}.\n\nOnes first, for 264 + 178: = {12}, = {1}2, = {14}2, = {1}42, = 442.\nHundreds first: = 300, = 3{13}0, = {3+1}30, = 43{12}, = 4{3+1}2.\n\nThe block checks that what you typed is possible. If it is not, as in 264 + 178 = 8, a message tells you. If you leave out a state, it plays the missing ones.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
-    "objectID": "dienes.html#sharing-division",
-    "href": "dienes.html#sharing-division",
-    "title": "2  Dienes blocks",
-    "section": "2.4 Sharing: division",
-    "text": "2.4 Sharing: division\nType a / b (or a ÷ b) into show dienes: a is a whole number up to 9999 and b is the number of people, from 1 to 99. The blocks of a are shared place by place from the largest. A place that cannot be shared by b is unbundled into the next smaller place (1 thousand becomes 10 hundreds). Each person gets the same number of blocks; what is left is unbundled again, and the last leftover stays as the remainder. Only one person’s share is drawn, in the box below, with a row of dots for the people.\nThe written side on the right is \\sh{a/b}{step}, the same long division as in write math (Section 1.2); its rows build up, nothing is hidden. Step 0 shows the question; 1, 2, 3 and 4 show that step (one for each digit of a); auto goes through them with a 1-second pause. The stage is cleared before each step; at is the top left of the picture. It reports the answer, the remainder and the number of steps.",
+    "objectID": "dienes.html#sharing",
+    "href": "dienes.html#sharing",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.4 Sharing",
+    "text": "9.4 Sharing\n\nType / or ÷: a number up to 9999 shared by 1 to 99 people. The largest pieces are shared first. Pieces that are too few to share are turned into the next smaller size: 1 thousand becomes 10 hundreds. The box shows what one person gets. The long division is written beside it (Section 8.3).\nSteps. 0 is the question. After that there is one step for each digit of the number. It reports answer, remainder and number of steps.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
     "objectID": "dienes.html#cubes",
     "href": "dienes.html#cubes",
-    "title": "2  Dienes blocks",
-    "section": "2.5 Cubes",
-    "text": "2.5 Cubes\nshow dienes [47^3] opens the cube of a two-digit number from 11 to 99 whose ones digit is not 0, as the cube of a + b with a = tens and b = ones:\n\nthe a × a × a cube (purple, at the back corner);\nthree slabs of a × a × b (green, in front of its faces);\nthree bars of a × b × b (blue);\nthe b × b × b corner (orange, nearest to you), all pulled apart;\nthe pieces slide together and the working is written term by term.\n\nauto plays all five. Small cubes show every unit line; big ones show lines at every ten. The working is always written at the bottom.",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.5 Cubes",
+    "text": "9.5 Cubes\n\n47^3 shows (40 + 7)³. Any number from 11 to 99 works, if it does not end in 0. With a = 40 and b = 7, the steps are:\n\nthe cube a × a × a, purple;\nthree slabs a × a × b, green;\nthree bars a × b × b, blue;\nthe small cube b × b × b, orange;\neverything slides together, and the working is written.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
     "objectID": "dienes.html#decimals",
     "href": "dienes.html#decimals",
-    "title": "2  Dienes blocks",
-    "section": "2.6 Decimals",
-    "text": "2.6 Decimals\nshow dienes also takes decimals to 2 places and up to 99.99: [2.35], [2.35 + 1.78] and [4.2 - 1.75], zoomed in. The ones are orange cubes, a tenth is a thin slice (lighter blue) and a hundredth a bar (lighter green). Steps: 1 the first number; 2 the pieces of both numbers (or the first number unbundled for taking away); 3 the bundled answer. Typed states after = and multiplication or division of decimals are not available.",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.6 Decimals",
+    "text": "9.6 Decimals\n\nNumbers up to 99.99, with one or two places. A one is an orange cube, a tenth a thin blue slice and a hundredth a green bar.\nSteps. 1 shows the first number. 2 shows the pieces of both numbers, or the first number unbundled when you take away. 3 shows the answer. You cannot multiply, share or type states with decimals here.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#messages",
+    "href": "dienes.html#messages",
+    "title": "9  Place value with Dienes blocks",
+    "section": "9.7 Messages",
+    "text": "9.7 Messages\n\n\n\n\n\n\n\nMessage is about\nWhat to do\n\n\n\n\ntwo numbers only\ntype one + or -\n\n\nwhole numbers from 0 to 9999\nuse smaller numbers; the answer must also be 9999 or less\n\n\nthe first number must be the bigger one\nswap them, or use show integers",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Place value with Dienes blocks</span>"
     ]
   },
   {
     "objectID": "number-grid.html",
     "href": "number-grid.html",
-    "title": "3  Number grids",
+    "title": "10  Multiplying on a grid",
     "section": "",
-    "text": "3.1 Multiplying two numbers\ndraw number grid [23 x 46] labels [✓] step [all ▾] scale [1] at [ ] clear stage [✓] multiplies two numbers from 1 to 99, typed as one expression: 23 x 46, 23 × 46, 23*46 or 7 x 46 all work. It draws the number grid with 23 across and 46 down: the hundreds green, the two strips of tens blue and the ones orange, with white lines every 10. Arrows along the top and the left side show the tens and ones of each number (20 and 3, 40 and 6).\nstep builds the picture up:\nEvery digit is coloured by its place. A count of tens stays blue until it is added up: 120 is 12 tens, so 12 is blue and the 0 orange; 18 is 18 ones, all orange. With one-digit numbers there is less to show: 7 x 46 has no hundreds, and its working is 7 × (40 + 6) = 280 + 42.\nlabels unticked leaves the grid without labels. scale makes the grid bigger or smaller (1 fits it beside the working). at is the top left corner of the grid, a list x, y; empty is the top left of the stage. Other input gives the message type two numbers from 1 to 99, like 23 x 46. number example [natural number] 11 shows it.",
+    "text": "10.1 draw number grid\ndraw number grid shows a multiplication as an area: 23 across and 46 down. Hundreds are green, tens blue and ones orange.\nSteps.\nEach digit has the colour of its place. In 120, the 12 is blue because it is 12 tens.\nMessage: type two numbers from 1 to 99, like 23 x 46. It could not read what you typed.\nOnly the grid. If you fill in at, the grid is drawn at that place, without the working beside it. With decimals and divisions, scale and at change nothing: the picture always has the same size and place.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multiplying on a grid</span>"
     ]
   },
   {
-    "objectID": "number-grid.html#multiplying-two-numbers",
-    "href": "number-grid.html#multiplying-two-numbers",
-    "title": "3  Number grids",
+    "objectID": "number-grid.html#draw-number-grid",
+    "href": "number-grid.html#draw-number-grid",
+    "title": "10  Multiplying on a grid",
     "section": "",
-    "text": "0 draws the grid and its arrows;\nh labels the hundreds (800);\nht adds the tens (120 and 120);\nhto adds the ones (18);\nlong writes the working in long form at the top left: 23 × 46 = (20 + 3) × (40 + 6), then the four products 20 × 40 + 3 × 40 + 20 × 6 + 3 × 6, under each its value, and then 920 + 138;\nall adds the column multiplication: 23 over × 46 with the carried 1, the rows 138 (= 23 × 6) and + 920 (= 23 × 40) and the answer 1058. Brackets under 920 and 138 point to their rows, and dashed arrows run from each label on the grid to the row it is added into.",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe multiplication\n23 x 46; × and * also work; numbers from 1 to 99\n23 x 46\n\n\nlabels\non: writes how much is in each part\non\n\n\nstep\nhow much of the working to show; see below\nall\n\n\nscale\nmakes the grid bigger or smaller; 1 fits it beside the working\n1\n\n\nat\nthe top left corner of the grid, a list x, y\nempty: beside the working\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n\n\n\n\n\nStep\nWhat it adds\n\n\n\n\n0\nthe grid, with arrows for 20 and 3, and for 40 and 6\n\n\nh\nthe hundreds: 800\n\n\nht\nthe tens: 120 and 120\n\n\nhto\nthe ones: 18\n\n\nlong\nthe working in one line: (20 + 3) × (40 + 6) and its four parts\n\n\nall\nthe working in columns, with arrows from each part to its row",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multiplying on a grid</span>"
     ]
   },
   {
-    "objectID": "number-grid.html#decimals-and-division",
-    "href": "number-grid.html#decimals-and-division",
-    "title": "3  Number grids",
-    "section": "3.2 Decimals and division",
-    "text": "3.2 Decimals and division\ndraw number grid [1.6 x 1.4] splits each side by place (1 and 0.6, 1 and 0.4), colours each cell by the place of its product and labels it (0.6 × 0.4 = 0.24); cells too small to label are listed on the right.\nFor division, draw number grid [1210/12 digits 3] makes the width the divisor and fills the length with strips 100, 0.8, 0.03, 0.003 (digits is the number of decimal places, 2 if left out). Decimal divisors work too: [12.1/0.5]. The width is also split by place (1.3 into 1 and 0.3; 13 into 10 and 3), cells take the colour of the product of their two places, double arrows show the width and the answer, and the totals are written in place-value colours.",
+    "objectID": "number-grid.html#decimals",
+    "href": "number-grid.html#decimals",
+    "title": "10  Multiplying on a grid",
+    "section": "10.2 Decimals",
+    "text": "10.2 Decimals\n\nType 1.6 x 1.4. Each side is split into ones and tenths, and each part has the colour of its place. Parts that are too small for a label are listed on the right.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multiplying on a grid</span>"
+    ]
+  },
+  {
+    "objectID": "number-grid.html#division",
+    "href": "number-grid.html#division",
+    "title": "10  Multiplying on a grid",
+    "section": "10.3 Division",
+    "text": "10.3 Division\n\nType 1210/12. Now you know the area (1210) and one side (12), and you look for the other side. The grid fills up with strips of 12 × 100, 12 × 0.8, 12 × 0.03 and so on. What is left over is written in grey.\nAdd digits 3 for 3 decimal places. Without it you get 2. You can also divide by a decimal: 12.1/0.5.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multiplying on a grid</span>"
     ]
   },
   {
     "objectID": "integers.html",
     "href": "integers.html",
-    "title": "4  Integers",
+    "title": "11  Integers",
     "section": "",
-    "text": "4.1 Integers step by step\nshow integers [2 - (3 - 5)] step [auto] pause [1.5] secs subtract by [take away] show [tokens] size [24] at [ ] clear stage [✓] shows an integer expression as red tokens (+) and black tokens (−), as arrows on a number line, or both, and works it out one step at a time. The tokens look like Othello pieces: red with + for positive, black with − for negative, and a faded red-on-black pair with 0 for a zero pair.\nBrackets are worked out first, innermost first. A bracket around a single number, such as (−2), is just that number; other brackets are drawn as a brown box. The whole expression stays on the stage; tokens that go fade first, then vanish. Whole numbers up to 50.\nsubtract by. take away reads every minus as remove. When there are not enough tokens to remove, zero pairs are added first: a red and a black, worth 0, drawn faded with 0 on them. Then the tokens are removed; each zero pair that was used leaves its other colour behind. flip turns the tokens after a minus over, red to black and black to red, and the minus becomes a plus; then red and black tokens pair off as zero pairs and go.\nshow. tokens, number line or both. On the number line a red arrow walks right and a black arrow walks back; a new row starts when the direction changes, and a thin line joins the rows. Remove walks back along what it removes, so a box marked remove is walked turned round and the walk always ends at the answer, the dot: red for an answer of 0 or more, black for a negative answer. The question puts the dot at 0. Zero pairs are not drawn on the line, so the line changes only when the expression does. Below: the start, step 2 and step 4 of 2 − (3 − 5).\nstep and what it reports. Step 0 shows the question: the expression as tokens, nothing worked out. auto plays every step, waiting pause seconds between them; 1, 2, 3… plays that step only, from the picture of the step before. The block reports a list of pairs: item steps of it is the list of step captions, item number of steps of it is how many there are, and item result of it is the answer. A script can loop over the steps and show one at a time. A step number past the end shows the answer and says how many steps there are.",
+    "text": "11.1 show integers\nshow integers works out a sum with positive and negative numbers, one step at a time. Red tokens (+) are positive and black tokens (−) are negative. One red and one black together are a zero pair: they are worth 0.\nSteps. 0 shows the question. The number of steps depends on the sum. Brackets come first, starting with the innermost. A bracket around one number, such as (−2), is just that number.\nIt reports a list. item result is the answer, item number of steps is how many steps there are, and item steps is what each step says.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Integers</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Integers</span>"
     ]
   },
   {
-    "objectID": "integers.html#multiplying-integers-the-staircase",
-    "href": "integers.html#multiplying-integers-the-staircase",
-    "title": "4  Integers",
-    "section": "4.2 Multiplying integers: the staircase",
-    "text": "4.2 Multiplying integers: the staircase\nMultiplying integers can be shown on the number line, but a more interesting picture is a staircase going up or down, for the first number, and walking forward or back on it, for the second.\nshow staircase [3 * 5] on stair [0] at [ ] clear stage [✓] draws a wooden staircase in 3D for a product. The first number is the step: 3 goes up 3 on every stair going forward; −4 goes down 4 going forward, so going backward it goes up. The second number says how many stairs there are at least on each side of the centre, stair 0, a broad landing; each stair shows its value.\non stair puts the sprite that runs the block on a stair, in its own costume: 0 the centre, 1, 2, 3 forward, −1, −2 backward. The value there is the stair times the step (stair 5 of 3 * 5 is 15), and the block reports it. With clear stage off and the same product it only moves the sprite, so a game can call it again and again, for example with the arrow keys changing the stair.",
+    "objectID": "integers.html#show-integers",
+    "href": "integers.html#show-integers",
+    "title": "11  Integers",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe sum\nwhole numbers up to 50 with +, - and brackets\n2 - (3 - 5)\n\n\nstep\nauto, or one step\nauto\n\n\npause\nseconds between the steps\n1.5\n\n\nsubtract by\ntake away or flip\ntake away\n\n\nshow\ntokens, number line or both\ntokens\n\n\nsize\nthe size of a token\n24\n\n\nat\nthe top left of the picture, a list x, y\nempty\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n11.1.1 Two ways to subtract\ntake away removes tokens. For 3 − 5 there are not 5 red tokens to remove. So 2 zero pairs are added, which changes nothing. Now 5 red tokens can go, and 2 black ones are left: −2.\nflip turns the tokens after a minus over, and the minus becomes a plus. 3 − 5 is then 3 + (−5). Then the zero pairs go.\n\n\n\n11.1.2 On the number line\n\nA red arrow goes to the right and a black arrow to the left. The dot is where you are now. At the last step it is the answer. With both, you see the tokens and the number line together.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Integers</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Integers</span>"
+    ]
+  },
+  {
+    "objectID": "integers.html#show-staircase",
+    "href": "integers.html#show-staircase",
+    "title": "11  Integers",
+    "section": "11.2 show staircase",
+    "text": "11.2 show staircase\n\n\nThe staircase shows what multiplying with negative numbers means. In 3 * 5, the first number says how high a stair is. The second says how many stairs there are on each side of 0.\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nAt first\n\n\n\n\nthe product\ntwo whole numbers, such as 3 * 5 or -4 * 3\n3 * 5\n\n\non stair\nwhere the sprite stands: 0 is the middle, 1, 2, 3 go forward and −1, −2 go back\n0\n\n\nat\nwhere to draw, a list x, y\nempty\n\n\nclear stage\noff: with the same product, only the sprite moves\non\n\n\n\nIt reports the value of the stair: stair 5 of 3 * 5 is 15.\nWith -4 * 3 the stairs go down when you walk forward. So they go up when you walk back: stair −2 is at +8. That is −4 × −2.\n\nMake a game of it. Keep the number of the stair in a variable, change it with the arrow keys, and run the block again with clear stage off.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Integers</span>"
     ]
   },
   {
     "objectID": "ap.html",
     "href": "ap.html",
-    "title": "5  Arithmetic progressions",
+    "title": "12  Arithmetic progressions",
     "section": "",
-    "text": "5.1 Making an AP\nAn arithmetic progression (AP) starts at a number and adds the same difference each time: 2, 5, 8, 11, 14 starts at 2 with difference 3. Drawn as bars side by side it is a ladder, each step one difference higher. A copy of the ladder turned upside down fits on top of it, and the two together make a rectangle: as wide as the number of terms, n, and as high as first + last. The ladder is half of that rectangle, so the sum is n × (first + last) ÷ 2.\nAP first [3] difference [1] terms [19] of [whole numbers] reports the AP as a list of its terms. of is whole numbers, integers or fractions; a fraction is typed as 1/2 and its terms come back as text such as 3/2. Leave first, difference or terms empty and that one is chosen at random for the kind asked (terms from 5 to 12), so a class can practise with new ones. Up to 100 terms.",
+    "text": "12.1 AP\nIn an arithmetic progression (AP) you add the same number each time: 2, 5, 8, 11, 14 starts at 2 and adds 3.\nAP reports the progression as a list. It draws nothing.\nLeave first, difference or terms empty, and the block chooses a number by chance. So you get a new progression each time.",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Arithmetic progressions</span>"
     ]
   },
   {
-    "objectID": "ap.html#the-ladder-and-its-sum",
-    "href": "ap.html#the-ladder-and-its-sum",
-    "title": "5  Arithmetic progressions",
-    "section": "5.2 The ladder and its sum",
-    "text": "5.2 The ladder and its sum\nshow AP sum [list] step [auto] pause [1.5] secs at [ ] clear stage [✓] draws the list as a ladder of bars on a floor line, each bar labelled with its term and the first step marked with the difference (+3), then works out the sum:\n\nthe question: the ladder;\na copy turned upside down beside it;\nthe copy on top of the ladder makes the rectangle, with measurement arrows for its width (n = 5) and its height (2 + 14 = 16);\nSum = n × (first + last) ÷ 2;\nthe numbers put in, over 2;\nthe 2 cancels against n or first + last, struck through in red;\nthe result.\n\nauto shows the steps one after another, waiting pause seconds between them; 1 to 6 shows that step only. Negative terms hang below the floor, to scale. at is the top left of the picture as a list x, y; empty means the top left of the stage. The block reports item number of steps of it (6) and item sum of it. (The pictures below use an older numbering that counts the question as step 1.)\n\n\nLong and big APs. With more than 12 terms the ladder shows the first 5 terms, three dots and the last 5; n still counts all of them. Strips are at most 30 pixels wide, so a short AP is not stretched. When the terms are big compared with the difference (100, 103, …, 136) the bars are cut near the floor with a white zigzag, so the steps can still be seen and the working fits below.\nNegative terms and fractions. With negative terms the copy hangs from the top of the rectangle; where a positive and a negative part overlap they cancel, and those parts are hatched. For fractions the working keeps the denominator: 6 × 7/2 over 2 becomes 3 × 7/2 = 21/2.\n \nMessages: an AP needs 2 to 100 terms; a list whose differences are not all the same is not an AP; step is 0 to 6; terms must be a whole number; whole numbers or integers that a fraction or negative difference would break say which kind to use instead.",
+    "objectID": "ap.html#ap",
+    "href": "ap.html#ap",
+    "title": "12  Arithmetic progressions",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nfirst\nthe first number; a fraction such as 1/2 also works\n3\n\n\ndifference\nwhat to add each time\n1\n\n\nterms\nhow many numbers, up to 100\n19\n\n\nof\nwhole numbers, integers or fractions\nwhole numbers",
     "crumbs": [
       "Numbers",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+    ]
+  },
+  {
+    "objectID": "ap.html#show-ap-sum",
+    "href": "ap.html#show-ap-sum",
+    "title": "12  Arithmetic progressions",
+    "section": "12.2 show AP sum",
+    "text": "12.2 show AP sum\n\n\nshow AP sum shows how to add up all the numbers without adding them one by one.\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nAt first\n\n\n\n\nthe list\nan AP block, or a list of 2 to 100 numbers\nempty\n\n\nstep\nauto, or 0 to 6\nauto\n\n\npause\nseconds between the steps\n1.5\n\n\nat\nthe top left of the picture, a list x, y\nempty: the top left of the stage\n\n\nclear stage\nwipe the stage first\non\n\n\n\nSteps.\n\n\n\nStep\nWhat you see\n\n\n\n\n0\nthe question: the numbers as a staircase of bars\n\n\n1\na copy of it, turned upside down\n\n\n2\nboth together make a rectangle, 5 wide and 2 + 14 = 16 high\n\n\n3\nthe sum is half of the rectangle: n × (first + last) ÷ 2\n\n\n4\nthe numbers filled in\n\n\n5\nthe 2 cancels\n\n\n6\nthe answer: 40\n\n\n\nIt reports a list: item sum and item number of steps.\nLong lists. With more than 12 numbers you see the first 5 and the last 5. When the numbers are big, the bars are cut at the bottom, so you can still see the steps.\n\nNegative numbers. They hang below the line. Where a positive and a negative part lie over each other they cancel, and are drawn with stripes.\n\nFractions work in the same way.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+    ]
+  },
+  {
+    "objectID": "ap.html#messages",
+    "href": "ap.html#messages",
+    "title": "12  Arithmetic progressions",
+    "section": "12.3 Messages",
+    "text": "12.3 Messages\n\n\n\nMessage is about\nWhat to do\n\n\n\n\n2 to 100 terms\nmake the list longer or shorter\n\n\nnot an AP\nthe numbers do not go up by the same amount each time\n\n\nstep is 0 to 6\nchoose another step\n\n\nwhich kind to use\nchoose integers or fractions in of",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Arithmetic progressions</span>"
     ]
   },
   {
     "objectID": "factors.html",
     "href": "factors.html",
-    "title": "6  Factors",
+    "title": "13  Factors",
     "section": "",
-    "text": "6.1 Factors as rectangles\nshow factors [12] unique [✓] labels [ ] as [rectangles] size [12] at [ ] clear stage [✓] draws the factors of a whole number from 1 to 100 as tokens in rectangles of rows and columns, one rectangle for each way of making the number: 12 gives 1 × 12, 2 × 6 and 3 × 4. Tick unique to show each pair once; untick it to also show 4 × 3, 6 × 2 and 12 × 1. It reports the list of pairs, rows then columns.\nSmall gaps between the tokens show the prime factors, and a coloured bracket under the columns and beside the rows shows the first split (2 orange, 3 blue, 5 green, 7 purple, larger primes red); a side that is a prime has one bracket. Each rectangle has its rows × columns written under it. Tick labels to write how each side is made (6 = 3 groups of 2). A side longer than 20 tokens shows the first 8 tokens, three dots and the last 8.\nsize is the size of a token (12); if the rectangles do not fit, they are made smaller and a message gives the size used for 2 seconds. at is the top left of the picture; empty means the top left of the stage. Other numbers give the message give a whole number from 1 to 100. The sprite is hidden after drawing.\nAs prime circles. as chooses rectangles (the pictures above) or prime circles: the number and each pair of factors are drawn as prime factor circles (below), so you can see that the parts of the two circles of a pair together are the parts of the number. labels is not used for circles; size 12 gives circles about 60 wide.",
+    "text": "13.1 show factors\nshow factors shows every way to put a number of tokens in a rectangle. The sides of the rectangles are the factors.\nIt reports the pairs of factors as a list.\nThe brackets show how a side is split into groups. Their colours are the colours of the primes below. A side longer than 20 shows only the first 8 and the last 8 tokens.\nWith labels on:\nWith as set to prime circles each number is a ring, as explained in the next section. (labels does nothing here.)\nMessage: give a whole number from 1 to 100.",
     "crumbs": [
       "Factors",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Factors</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Factors</span>"
     ]
   },
   {
-    "objectID": "factors.html#prime-factor-circles",
-    "href": "factors.html#prime-factor-circles",
-    "title": "6  Factors",
-    "section": "6.2 Prime factor circles",
-    "text": "6.2 Prime factor circles\nA prime factor circle is a ring cut into equal parts, one part for each prime factor: 12 = 2 × 2 × 3 has three parts. 2 is gold, 3 teal, 5 indigo, 7 rose and every bigger prime grey; a prime is a whole ring. The parts are equal because they count the factors; they do not show their sizes. Multiplying puts parts together and dividing takes them away, so the circles show common factors, HCF, LCM and cancelling at a glance. (The idea comes from the prime factor circles of Polypad; these blocks have their own colours and drawing.)\nshow factor circles [HCF of 12, 18] size [70] show primes [✓] at [ ] clear stage [✓] draws a question about factors, written the way it is said. * and x also mean ×; / and : also mean ÷. Whole numbers from 1 to 9999. Type a single number, such as 13, to draw one circle, its parts in prime order clockwise from 12 o’clock. Tick show primes to write each part’s prime on it.\nHCF of 12, 18 and LCM of 16, 24. Each number is drawn with its primes written under it. For HCF the parts every number has are marked with a dark arc, and the HCF is drawn from them (6). For LCM every prime is taken as many times as the number that has the most of it, and those parts are marked (four 2s from 16, one 3 from 24: 48). Two or more numbers.\n\n× and ÷ with brackets. The expression is drawn as circles, then line by line: the innermost bracket is worked out first, then all the parts come together. (3 × 4) × 5 and 3 × (4 × 5) end in the same circle. With ÷ the answer is drawn as a fraction, a top circle over a bottom circle, with the parts they share faded because they cancel; if the bottom has parts left the answer stays a fraction (30 ÷ 4 = 15/2).\n\nA common factor in a sum. For a sum of products such as 3 × 5 + 3 × 4, the first line marks the parts all the terms share. The second line takes them out: 3 × (5 + 4) = 3 × 9 = 27. The bracket is added as numbers first, because adding does not keep factors: 5 and 4 share no part, but 5 + 4 = 9 = 3 × 3. Below on the right: show factors 36 as prime circles.\n\nWhat it reports. A list of pairs: item result of it is the answer (a fraction as text, such as 15/2) and item primes of it is its prime factors.\nMessages: HCF and LCM need two or more numbers; whole numbers from 1 to 9999; a sum must be a sum of products (no ÷ or brackets in it); brackets must match; any other character is named so it can be fixed.",
+    "objectID": "factors.html#show-factors",
+    "href": "factors.html#show-factors",
+    "title": "13  Factors",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe number\na whole number from 1 to 100\n12\n\n\nunique\non: 3 × 4 only; off: also 4 × 3\non\n\n\nlabels\non: writes how each side is made, such as 6 = 3 groups of 2\noff\n\n\nas\nrectangles or prime circles\nrectangles\n\n\nsize\nthe size of a token\n12\n\n\nat\nthe top left of the picture, a list x, y\nempty: the top left of the stage\n\n\nclear stage\nwipe the stage first\non",
     "crumbs": [
       "Factors",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Factors</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Factors</span>"
+    ]
+  },
+  {
+    "objectID": "factors.html#show-factor-circles",
+    "href": "factors.html#show-factor-circles",
+    "title": "13  Factors",
+    "section": "13.2 show factor circles",
+    "text": "13.2 show factor circles\n\n\nA prime factor circle has one part for each prime factor. 12 = 2 × 2 × 3, so its ring has three parts. A prime number is one whole ring. The parts are all the same size: they count the factors, and do not show how big they are.\n\n\n\nPrime\n2\n3\n5\n7\n11 and more\n\n\n\n\nColour\norange\nblue\ngreen\npurple\nred\n\n\n\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nAt first\n\n\n\n\nthe question\nsee the table below; whole numbers from 1 to 9999\n13\n\n\nsize\nhow wide a ring is\n70\n\n\nshow primes\non: writes the prime on each part\non\n\n\nat\nthe top left of the picture, a list x, y\nempty: the top left of the stage\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\nYou type\nYou see\n\n\n\n\n12\none ring\n\n\nHCF of 12, 18\nthe parts that all numbers have\n\n\nLCM of 16, 24\nthe parts you need to make both numbers\n\n\n(3 × 4) × 5\nmultiplying puts parts together\n\n\n30 ÷ 4\ndividing takes parts away\n\n\n3 × 5 + 3 × 4\ntaking out a common factor\n\n\n\nYou can type * or x for ×, and / or : for ÷.\nIt reports a list: item result is the answer and item primes its prime factors.\n\n13.2.1 HCF and LCM\n\nFor the HCF, a dark arc marks the parts that all numbers have. They make the HCF.\n\nFor the LCM, take each prime as often as the number that has the most of it: four 2s from 16 and one 3 from 24.\n\n\n13.2.2 Multiplying and dividing\n\nWhat is inside brackets comes first. Try 3 × (4 × 5): you get the same ring.\n\nWhen you divide, the parts that are on the top and the bottom cancel, and fade. If parts are left at the bottom, the answer is a fraction.\n\n\n13.2.3 Taking out a common factor\n\nBoth products have a 3, so you can take it out: 3 × (5 + 4). The bracket is added as numbers, because adding does not keep the parts: 5 and 4 share nothing, but 5 + 4 = 9 = 3 × 3.\n\n\n13.2.4 Messages\n\n\n\n\n\n\n\nMessage is about\nWhat to do\n\n\n\n\ntwo or more numbers\nHCF and LCM need at least two, with a comma between them\n\n\nwhole numbers from 1 to 9999\nuse smaller numbers\n\n\na sum of products\nin a sum, use only × and +, without brackets or ÷\n\n\nbrackets\nevery ( needs a )",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Factors</span>"
     ]
   },
   {
     "objectID": "divisibility.html",
     "href": "divisibility.html",
-    "title": "7  Divisibility rules",
+    "title": "14  Divisibility rules",
     "section": "",
-    "text": "A rule for divisibility says which part of a number to look at instead of dividing. The reason can be seen with Dienes pieces: split every piece into groups of the divisor, and only what is left over has to be checked. This follows Maker Math Book 1 (Ranganathan, n.d.).\nshow divisibility [1236] by [3] step [auto] pause [1.5] secs at [ ] clear stage [✓] draws every piece of the number in 3D (thousands purple, hundreds green, tens blue, ones orange) and splits each piece into groups of the divisor the book’s way, in a lighter and a darker shade of its colour. What is left over is a +1 (an orange cube) or a −1 (a black cube). Whole numbers from 1 to 9999; divisor 2 to 11 from the menu.\nSteps. 0 the question: the pieces; 1 the split; 2 the leftovers collected in a row; 3 the check: the leftovers grouped by the divisor, with the answer in green (divisible) or red (not). For 3 a hundred is 3 bands of 3 rows and a last row 3 + 3 + 3 + 1, a ten is 3 + 3 + 3 + 1, and the thousand’s 10 leftover ones regroup as 3 + 3 + 3, so 1 is left: the leftovers add up the digits.\nThe pictures in this chapter use an older numbering that counts the pieces as step 1. Below: 1236 by 3, steps 0 to 3.\n\nThe other rules.\n\n2 and 5: thousands, hundreds and tens split into 2s (5s), only the ones are left. 10: only the ones. 9: like 3, in 9s.\n4: a hundred is four quarters of 25, a ten is 4 + 4 + 2, and tens pair into 20s.\n8: a thousand is 8 blocks of 125, a hundred is 10 columns of 8 and two 4 × 2 groups with 2 × 2 left, a ten is 8 + 2.\n11: a one is +1, a ten is 11 − 1 (an orange +1 completes 11, a black −1 is left), a hundred is 99 + 1, a thousand is 10 hundreds, so 11 − 1; the +1s and −1s pair off as zeros.\n6 does the 2 test, then the 3 test (6 steps).\n\nBelow: 2136 by 8, 1342 by 11, 1316 by 4 and 1235 by 5, at the last step.\n\nDivisible by 7. Step 0 is the pieces. Then five steps:\n\nevery column of 10 is 7 + 3; each one gets 6 more ones below it to make a column of 7, and the zeros added for them are a black −1 block, as wide as the ones and 6 high;\nwhat is divisible by 7 fades away, leaving a strip 3 high and the black block;\nthe black block splits into two halves 3 high;\nthe halves go side by side and slide down onto the end of the strip;\nthe strip is 3 high and 3 is not divisible by 7, so its length must be: the tens take away 2 × the ones (47 − 12 = 35 = 5 × 7 for 476).\n\nIf that length is 70 or more, a new round starts with it (3496, then 337, then 19), with its pieces as a step of its own.\n\nWhat it reports. A list of pairs: item steps of it is the list of step captions, item number of steps of it is how many there are, and item divisible of it is true or false. at is the top left of the picture, as a list x, y; empty means the top left of the stage. A big number is drawn smaller, on more than one row.\nMessages: a whole number from 1 to 9999; a divisor from 2 to 11; a step past the end shows the last picture and says how many steps there are.\n\n\n\n\nRanganathan, Sanjeev. n.d. Maker Math, Book 1: The Book of Numbers. C3STREAM Land, Auroville.",
+    "text": "14.1 show divisibility\nHow do you know, without dividing, that 1236 can be divided by 3? A rule says: add the digits. This block shows why it works. It follows Maker Math Book 1 (Ranganathan, n.d.).\nSteps (for all numbers except 6 and 7).\nIt reports a list. item divisible is true or false, item number of steps is how many steps there are, and item steps is what each step says.",
     "crumbs": [
       "Factors",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Divisibility rules</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Divisibility rules</span>"
+    ]
+  },
+  {
+    "objectID": "divisibility.html#show-divisibility",
+    "href": "divisibility.html#show-divisibility",
+    "title": "14  Divisibility rules",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe number\na whole number from 1 to 9999\n1236\n\n\nby\n2 to 11\n3\n\n\nstep\nauto, or one step\nauto\n\n\npause\nseconds between the steps\n1.5\n\n\nat\nthe top left of the picture, a list x, y\nempty: the top left of the stage\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n\n\n\n\n\nStep\nWhat you see\n\n\n\n\n0\nthe question: the pieces of the number\n\n\n1\neach piece split into groups, in a light and a dark colour; what is left over is orange\n\n\n2\nthe leftovers collected in a row\n\n\n3\nthe leftovers in groups, and the answer: green for yes, red for no",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Divisibility rules</span>"
+    ]
+  },
+  {
+    "objectID": "divisibility.html#the-rules",
+    "href": "divisibility.html#the-rules",
+    "title": "14  Divisibility rules",
+    "section": "14.2 The rules",
+    "text": "14.2 The rules\n\n\n\n\n\n\n\n\nBy\nWhat is left over\nThe rule\n\n\n\n\n2, 5, 10\nthousands, hundreds and tens leave nothing\nlook at the ones\n\n\n3, 9\neach ten, hundred and thousand leaves 1\nadd the digits\n\n\n4\nhundreds and thousands leave nothing; a ten leaves 2\nlook at the last two digits\n\n\n8\na thousand leaves nothing, a hundred 4, a ten 2\nlook at the last three digits\n\n\n11\na hundred leaves +1; a ten and a thousand are one short: −1\nadd and take away the digits in turn\n\n\n6\nthe test for 2, then the test for 3\n6 steps\n\n\n\n\n\nBy 11, a ten is 11 − 1. The missing one is drawn black. An orange (+1) and a black (−1) make zero.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Divisibility rules</span>"
+    ]
+  },
+  {
+    "objectID": "divisibility.html#by-7",
+    "href": "divisibility.html#by-7",
+    "title": "14  Divisibility rules",
+    "section": "14.3 By 7",
+    "text": "14.3 By 7\n\nThis rule is less known: take the ones away twice from the rest. For 476: 47 − 2 × 6 = 35, and 35 = 5 × 7. The steps show why:\n\nA column of 10 is 7 + 3. The 6 ones get 6 more each, to make columns too. These were not there, so the same number is drawn black, to take away.\nEverything that is divisible by 7 fades. A strip 3 high is left, and the black block.\nThe black block is cut into two halves, 3 high.\nThe halves slide to the end of the strip.\nThe strip is 3 high, and 3 is not divisible by 7. So its length must be: 47 − 12 = 35.\n\nIf the length is 70 or more, the same thing starts again with the new number: 3496, then 337, then 19.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Divisibility rules</span>"
+    ]
+  },
+  {
+    "objectID": "divisibility.html#messages",
+    "href": "divisibility.html#messages",
+    "title": "14  Divisibility rules",
+    "section": "14.4 Messages",
+    "text": "14.4 Messages\n\n\n\n\n\n\n\nMessage is about\nWhat to do\n\n\n\n\na whole number from 1 to 9999\nuse a smaller number\n\n\na divisor from 2 to 11\nchoose one from the menu\n\n\na step past the end\nyou see the last picture, and how many steps there are\n\n\n\n\n\n\n\nRanganathan, Sanjeev. n.d. Maker Math, Book 1: The Book of Numbers. C3STREAM Land, Auroville.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Divisibility rules</span>"
     ]
   },
   {
     "objectID": "hcf-lcm.html",
     "href": "hcf-lcm.html",
-    "title": "8  HCF and LCM",
+    "title": "15  HCF and LCM",
     "section": "",
-    "text": "8.1 Common multiples as beads\nThe highest common factor (HCF) and lowest common multiple (LCM) can be seen in several ways in the library:\nshow common multiples [4, 6, 10] step [auto] pause [1] secs at [ ] clear stage [✓] shows the multiples of two or more numbers as rows of beads, one row for each number and one bead for each 1. The beads come in groups of the number (4 beads for 4), in that number’s own colour, dark and bright in turn, with the multiples written under the ends of the groups. A red line marks where all the rows first end together: the LCM. When the LCM is big the rows carry on below, so the beads stay big enough to see. Step 0 only reports; auto draws the rows one after another; 1, 2, 3 draws up to that row. It reports the number of steps and the LCM.",
+    "text": "15.1 show common multiples\nThe highest common factor (HCF) is the largest number that divides two numbers. The lowest common multiple (LCM) is the smallest number that both of them divide. The app shows them in five ways:\nEach number has a row of beads, in groups of that number. The red line is where all rows end together for the first time: the LCM. A long row goes on below.\nIt reports a list: item LCM and item number of steps.",
     "crumbs": [
       "Factors",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HCF and LCM</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>HCF and LCM</span>"
     ]
   },
   {
-    "objectID": "hcf-lcm.html#the-hcf-and-lcm-cuboid",
-    "href": "hcf-lcm.html#the-hcf-and-lcm-cuboid",
-    "title": "8  HCF and LCM",
-    "section": "8.2 The HCF and LCM cuboid",
-    "text": "8.2 The HCF and LCM cuboid\nshow HCF and LCM cuboid [18] [12] size [20] at [ ] clear stage [✓] draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with the same height, the HCF 6, and the smallest box with an 18 face and a 12 face, 3 × 2 × 6 = 36: the LCM, each face times the other’s missing side. It reports the HCF and the LCM.",
+    "objectID": "hcf-lcm.html#show-common-multiples",
+    "href": "hcf-lcm.html#show-common-multiples",
+    "title": "15  HCF and LCM",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe numbers\ntwo or more, with commas\n4, 6, 10\n\n\nstep\nauto; 1, 2, 3… draws up to that row; 0 draws nothing and only reports\nauto\n\n\npause\nseconds between the rows\n1\n\n\nat\nthe top left of the beads, a list x, y\nempty\n\n\nclear stage\nwipe the stage first\non",
     "crumbs": [
       "Factors",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HCF and LCM</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>HCF and LCM</span>"
+    ]
+  },
+  {
+    "objectID": "hcf-lcm.html#show-hcf-and-lcm-cuboid",
+    "href": "hcf-lcm.html#show-hcf-and-lcm-cuboid",
+    "title": "15  HCF and LCM",
+    "section": "15.2 show HCF and LCM cuboid",
+    "text": "15.2 show HCF and LCM cuboid\n\n\n18 = 3 × 6 and 12 = 2 × 6 are drawn as rectangles of the same height. That height is the HCF: 6. The smallest box with these two faces is 3 × 2 × 6 = 36. That is the LCM.\n\n\n\nInput\nWhat to put in\nAt first\n\n\n\n\nthe two numbers\nwhole numbers\n18 and 12\n\n\nsize\nthe size of one square\n20\n\n\nat\nthe top left of the picture, a list x, y\nempty\n\n\nclear stage\nwipe the stage first\non\n\n\n\nIt reports a list: item HCF and item LCM.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>HCF and LCM</span>"
     ]
   },
   {
     "objectID": "fractions.html",
     "href": "fractions.html",
-    "title": "9  Drawing fractions",
+    "title": "16  Drawing fractions",
     "section": "",
-    "text": "9.1 draw fraction\nA fraction can be typed as text, such as 3/4, or given as a list (numerator, denominator). number example [fractions] 1 to 19 shows the fraction blocks at work.\ndraw fraction [3/4] shape [circle] unit pieces [✓] … draws circles cut into equal pieces with the pieces of the fraction shaded, and writes the fraction. An improper fraction draws whole circles and then the rest, with its fraction under the middle. The pieces are shaded clockwise from 12 o’clock. Untick unit pieces to hide the cuts. The other inputs are:\nType more than one fraction to show a sum, difference, product or quotient, as below.\nColours. Each fraction takes the colour of its denominator, so the same denominator always has the same colour. The primes take the colours of the Mother’s symbol: 2 orange, 3 green, 5 purple, 7 blue, 11 magenta. 4 and 8 are darker oranges and 9 is a darker green; 6 (yellow), 10 (crimson) and 12 (amber) lie between their primes on the wheel. Denominators above 12 are grey. The part of a circle that is not shaded is a pale tint of the same colour (grey when a sum mixes denominators), and every cut is black. Labels are written in white on the dark colours (denominators 5, 7, 8, 9 and 11). Products and quotients keep their own colours.",
+    "text": "16.1 draw fraction\ndraw fraction draws a fraction and writes it. You can also type a sum, a product or a division of fractions, and it draws that.\nColours. Each fraction has the colour of its denominator: halves are orange, thirds green, fifths purple, sevenths blue and elevenths magenta. Quarters and eighths are darker than halves, and ninths darker than thirds. Sixths are yellow, tenths crimson and twelfths amber. Above 12 all are grey. Products and divisions have colours of their own.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fractions.html#draw-fraction",
     "href": "fractions.html#draw-fraction",
-    "title": "9  Drawing fractions",
+    "title": "16  Drawing fractions",
     "section": "",
-    "text": "at: a position list; empty means where the sprite is;\nshape: circle, bar or square (what one whole looks like), or idli plate for a division;\nunit length/radius: 40, the radius of a circle, the length of one whole bar or the side of a square;\nlabel: writes on each piece its fraction, decimal, % or, on circles only, angle; none writes nothing;\ncaption: untick to draw the picture only;\nsize: the size of the caption, 20;\nshow result: adds = and the answer to the caption;\nclear stage;\ncut: columns (the default) or rows, how a single square is cut;\nstep: auto, 0, 1, 2… for the idli plate.",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe fraction\nsee the table below\n3/4\n\n\nshape\ncircle, bar, square or idli plate (Section 16.7)\ncircle\n\n\nunit pieces\non: shows the cuts between the pieces\non\n\n\nat\nwhere to draw, a list x, y\nempty: where the sprite is\n\n\nunit length/radius\nthe size of one whole: the radius of a circle, or the length of a bar or a side\n40\n\n\nlabel\nwrites on each piece what it is worth: fraction, decimal, %, angle or none\nnone\n\n\ncaption\non: writes the fraction under the picture\non\n\n\nsize\nthe size of the caption\n20\n\n\nshow result\non: also writes = and the answer\noff\n\n\nclear stage\nwipe the stage first\noff\n\n\ncut\ncolumns or rows: how a square is cut\ncolumns\n\n\nstep\nonly for the idli plate\nauto\n\n\n\n\n\n\n\n\n\n\nYou type\nYou see\n\n\n\n\n3/4\none fraction\n\n\n7/4 or 1 3/4\nmore than one whole\n\n\n1/2 + 1/4 - 1/8\nadding and taking away, as many parts as you like\n\n\n3/4 x 2/3\n3/4 of 2/3 (* and × also work)\n\n\n3/4 / 1/2\ndividing; put a space on each side of /, or use ÷\n\n\n\n\n\n\n\n\n\nTipSpaces matter\n\n\n\nWithout spaces, / is the line of a fraction. With spaces, it means divide.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#adding-and-subtracting",
-    "href": "fractions.html#adding-and-subtracting",
-    "title": "9  Drawing fractions",
-    "section": "9.2 Adding and subtracting",
-    "text": "9.2 Adding and subtracting\nType the parts with + and − between them, as many as you like: 1/2 + 1/4 − 1/8. Each part follows the one before it around the circles, starting at 12 o’clock, in the colour of its denominator and with black cuts. When two neighbouring parts have the same colour (1/5 + 2/5), a thick black line shows where one ends and the next begins. A part taken away is greyed from the end of what is shaded. The fraction is written under the circles with each part in its colour.\nThe empty part of the last circle is cut only when every part fits into the largest denominator: 1/2 + 1/4 leaves one quarter, but 1/3 + 1/4 leaves the rest uncut, because there is no common piece yet. A mixed number such as 2 1/3 and an improper fraction such as 7/3 show thirds in every circle; a whole number is an uncut circle.",
+    "objectID": "fractions.html#three-shapes",
+    "href": "fractions.html#three-shapes",
+    "title": "16  Drawing fractions",
+    "section": "16.2 Three shapes",
+    "text": "16.2 Three shapes\n\n\n\n\n\n\ncircle\n\n\n\n\n\n\n\nbar\n\n\n\n\n\n\n\n\n\nsquare, cut in columns\n\n\n\n\n\n\n\nsquare, cut in rows\n\n\n\n\n\nA circle starts at 12 o’clock and goes clockwise. A bar is as long as the unit length for each whole, so make that larger, such as 150.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fractions.html#labels",
+    "href": "fractions.html#labels",
+    "title": "16  Drawing fractions",
+    "section": "16.3 Labels",
+    "text": "16.3 Labels\n\n\n\n\n\n\nfraction\n\n\n\n\n\n\n\ndecimal\n\n\n\n\n\n\n\n%\n\n\n\n\n\n\n\nangle\n\n\n\n\n\nThe label angle works on circles only. A label that does not fit is written smaller, or left out.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fractions.html#adding-and-taking-away",
+    "href": "fractions.html#adding-and-taking-away",
+    "title": "16  Drawing fractions",
+    "section": "16.4 Adding and taking away",
+    "text": "16.4 Adding and taking away\n\nEach part starts where the one before it ends.\n\nA part that you take away turns grey.\n\nParts with the same colour have a thick line between them.\nTry 1/3 + 1/4. The rest of the circle stays uncut, because thirds and quarters have no common piece yet.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fractions.html#multiplying",
     "href": "fractions.html#multiplying",
-    "title": "9  Drawing fractions",
-    "section": "9.3 Multiplying",
-    "text": "9.3 Multiplying\nType x, * or × between two numbers; the label always shows ×. a × b means a of b: the first number acts on the second.\nWhole number × fraction. 4 x 1/3 is four copies of 1/3 laid one after another, each copy in its own colour. Thin lines cut the pieces and thick lines show where a copy ends.\nFraction × fraction. Each shape shows 3/4 of 2/3 in its own way.\n\nCircle: 2/3 is shaded dull, each third is cut into 4 and 3 of each are bright, so 6 of the 12 pieces.\nSquare: one square, with the first fraction cut in columns and the second in rows; the answer is the purple overlap, 6 of the 12 cells.\nBar: the top row is 2/3 of the bar; the row below is 3/4 of that piece, lined up under it; a number line in twelfths underneath shows where the answer ends, with a red dashed line down to 6/12.\n\n\nMixed numbers. Either number, or both, can be a mixed number or an improper fraction. When the first number is more than 1, the picture is copies: 1 1/2 × 2/3 is one 2/3 and then half of another 2/3, with thick lines where each copy ends; on a bar the number line under the rows reads the answer, and on circles the pieces are counted. On a square the grid is made of whole squares with thick lines at every 1: 1 1/2 × 2 1/3 is 2 1/3 wide and 1 1/2 high, and the purple area is the answer, 21/6. When the second number is more than 1, its picture simply crosses 1 (2/3 × 1 1/2).\n\n\nSplitting a fraction. Multiplying by n/n, with the n/n first, cuts every piece into n: 3/3 x 3/4 cuts each quarter into 3 and keeps them all, so 3/4 = 9/12.",
+    "title": "16  Drawing fractions",
+    "section": "16.5 Multiplying",
+    "text": "16.5 Multiplying\nA whole number times a fraction is that many copies. Each copy has its own colour:\n\nA fraction times a fraction is a part of a part. 3/4 x 2/3 is 3/4 of 2/3:\n\n\nCircle: 2/3 is light. 3/4 of each third is bright: 6 of the 12 pieces.\n\n\n\nSquare: the first fraction cuts columns, the second cuts rows. The answer is where they lie over each other, in purple: 6 of 12.\n\n\n\nBar: the top bar is 2/3. The bar below is 3/4 of that piece. The number line shows where it ends.\n\nMixed numbers work too. 1 1/2 × 2 1/3 is a rectangle 1 1/2 wide and 2 1/3 high. The thick lines are the wholes:\n\nCutting pieces smaller. 3/3 x 3/4 cuts each quarter into 3 and keeps them all. So 3/4 = 9/12.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fractions.html#dividing",
     "href": "fractions.html#dividing",
-    "title": "9  Drawing fractions",
-    "section": "9.4 Dividing",
-    "text": "9.4 Dividing\nPut a space on each side of / to divide, or use ÷: 1/3 / 1/4, 1/3 / 4, 1 1/2 / 1/4. Without spaces, / is the line of a fraction, so 1/3/1/4 gives the message put spaces around / to divide. The label always shows ÷.\n÷ a fraction: how many fit? Copies of the divisor are laid around the circles, each in its own colour and numbered 1, 2, 3, …. When the last copy only partly fits, the part that fits is coloured and labelled with how much of a copy it is (1/2), and the rest of that copy is faint. 3/4 / 1/2: one half fits, then half of another, so 1 1/2.\n÷ a whole number: sharing. The fraction is shaded dull and cut into that many equal shares; the first share is bright and labelled with its size. 1/3 / 4 = 1/12. A label too big for its piece is written just outside the circle with a short line to the piece.\n\nMessages: × and ÷ work between two numbers only and not together with + or − (there is no order of operations yet); a denominator or a divisor of 0 gives a message and nothing is drawn.",
+    "title": "16  Drawing fractions",
+    "section": "16.6 Dividing",
+    "text": "16.6 Dividing\nBy a fraction: how many fit?\n\nHow many halves fit in 3/4? One half, and then half of another: 1 1/2.\nBy a whole number: sharing.\n\n1/3 is shared among 4. The bright piece is one share.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#dividing-with-the-idli-plate",
-    "href": "fractions.html#dividing-with-the-idli-plate",
-    "title": "9  Drawing fractions",
-    "section": "9.5 Dividing with the idli plate",
-    "text": "9.5 Dividing with the idli plate\nThe idli plate model asks how much idli fills one plate. 3/4 ÷ 4/5 means: 3/4 of an idli is put on 4/5 of a plate; how much fills the whole plate? The idli is a circle and the plate a square cut into strips. Choose shape idli plate in draw fraction (for a division only; anything else is drawn as circles) and use step:\n\nthe question: 3/4 of an idli and the plate with 4 of its 5 strips marked;\neach quarter is cut into 4, so 12 pieces of 1/16, 3 for each part;\nthe pieces slide onto the 4 parts: each gets 3/16 (3/4 ÷ 4);\nthe whole plate has 5 parts, so the 5th needs 3/16 too, drawn faded;\nall the pieces slide back together: 5 × 3/16 = 15/16 of an idli.\n\nSo dividing by 4/5 is dividing by 4 and multiplying by 5. auto plays every step; a number plays that step only. Any a/b ÷ c/d with c/d at most one plate works (each 1/b is cut into c), up to 3 idlis.\n\nMoving the pieces. The idli plate keeps everything it draws as a list of pieces: the plate, the texts and each idli piece (wedge, tip x, tip y, radius, direction, angle, faded, shade). Leave the pieces input of these blocks empty to work on the last idli plate drawn:\n\npiece at x [ ] y [ ] in [pieces] reports the number of the piece at that point (0 for none);\nmove piece [i] of [pieces] to x [ ] y [ ] puts the middle of that piece there and redraws;\nturn piece [i] of [pieces] by [180] degrees turns it about its middle.\n\nWith mouse x, mouse y and mouse down? a project can let learners drag the pieces themselves (number example [fractions] 18). The last picture above shows a piece moved off the plate and turned.",
+    "objectID": "fractions.html#sec-idli",
+    "href": "fractions.html#sec-idli",
+    "title": "16  Drawing fractions",
+    "section": "16.7 The idli plate",
+    "text": "16.7 The idli plate\nWhat does it mean to divide by 4/5? Put 3/4 of an idli on 4/5 of a plate. How much idli would fill the whole plate?\n\n\n\n\n\n\n\n\n\nStep\nWhat you see\n\n\n\n\n0\nthe question\n\n\n1\neach quarter is cut into 4: 12 pieces of 1/16, so 3 for each part of the plate\n\n\n2\nthe pieces go onto the 4 parts: 3/16 each\n\n\n3\nthe plate has 5 parts, so the fifth needs 3/16 too\n\n\n4\nall together: 5 × 3/16 = 15/16 of an idli\n\n\n\nSo dividing by 4/5 is dividing by 4 and then multiplying by 5. You can use up to 3 idlis and a divisor up to one whole plate.\n\n16.7.1 Moving the pieces yourself\nAfter the idli plate is drawn, these three blocks work on its pieces. Leave the input pieces empty to use the plate you drew last.\n\n\n\n\n\n\n\nBlock\nWhat it does\n\n\n\n\npiece at x [ ] y [ ] in [pieces]\nreports the number of the piece at that place, or 0 if there is none\n\n\nmove piece [1] of [pieces] to x [ ] y [ ]\nputs the middle of the piece there\n\n\nturn piece [1] of [pieces] by [180] degrees\nturns the piece around its middle\n\n\n\nWith mouse x, mouse y and mouse down? from Sensing you can make a game where the player drags the pieces. number example [fractions] [18] shows how.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#caption-and-result",
-    "href": "fractions.html#caption-and-result",
-    "title": "9  Drawing fractions",
-    "section": "9.6 Caption and result",
-    "text": "9.6 Caption and result\nUntick caption to draw only the picture, for example to let learners write the fraction themselves. Tick show result to add = and the answer, written the way the picture shows it and not simplified: 1/3 + 1/4 = 7/12 (using the lowest common multiple of the denominators), 3/4 × 2/3 = 6/12, 3/4 ÷ 1/2 = 1 1/2. The last picture has caption unticked.",
+    "objectID": "fractions.html#draw-fraction-number-line",
+    "href": "fractions.html#draw-fraction-number-line",
+    "title": "16  Drawing fractions",
+    "section": "16.8 draw fraction number line",
+    "text": "16.8 draw fraction number line\n\n\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nAt first\n\n\n\n\nfrom, to\nwhole numbers; they can be negative\n0 and 2\n\n\nsplit into\nhow many parts each whole has\n4\n\n\nunit length\nthe length of one whole\n200\n\n\nlabels\nnumbers (only 0, 1, 2), fractions (5/4), mixed fractions (1 1/4), decimals or %\nnumbers\n\n\nat\nthe left end, a list x, y\nempty: where the sprite is\n\n\n\nDraw a bar with the same unit length above it, starting at the same x. Then the end of the bar is above its place on the line.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#bars-squares-and-the-fraction-number-line",
-    "href": "fractions.html#bars-squares-and-the-fraction-number-line",
-    "title": "9  Drawing fractions",
-    "section": "9.7 Bars, squares and the fraction number line",
-    "text": "9.7 Bars, squares and the fraction number line\nWith shape bar, each whole is a bar as long as unit length (try 200), and the wholes are laid end to end. Everything the circles show works on bars too: parts of a sum in their own colours, a part taken away in grey, copies for multiplying, and how many fit or sharing for dividing. The uncovered rest of the last whole is a faint outline with faint cuts, so 7/4 shows one full bar and three quarters of the next.\nWith shape square, each whole is a square with side unit length, cut into upright strips (or rows, with cut set to rows), and the wholes stand side by side. Sums, differences, copies and dividing work as on bars; labels can be fraction, decimal or %. Angle labels are for circles only: on a bar or square they give a 2-second message.\n\ndraw fraction number line from [0] to [2] split into [4] unit length [200] labels [numbers] draws a number line from one whole number to another (negatives allowed) with every whole split into equal parts. Give it the same unit length and the same x as the bars and the 1s line up, so a strip sits over its point on the line. labels: numbers writes only the whole numbers; fractions writes every mark as a fraction (5/4); mixed fractions as 1 1/4; decimals as 1.25; % as 125%. A range too long for the stage at that unit length gives a 2-second message.",
+    "objectID": "fractions.html#messages",
+    "href": "fractions.html#messages",
+    "title": "16  Drawing fractions",
+    "section": "16.9 Messages",
+    "text": "16.9 Messages\n\n\n\nMessage is about\nWhat to do\n\n\n\n\nput spaces around / to divide\ntype 1/3 / 1/4 and not 1/3/1/4\n\n\n× and ÷ with + or −\nuse one × or ÷, between two numbers\n\n\na denominator or divisor of 0\nchoose another number\n\n\nangle labels\nchoose the shape circle\n\n\na number line that is too long\nmake the unit length smaller",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
-    ]
-  },
-  {
-    "objectID": "fractions.html#labels-on-each-piece",
-    "href": "fractions.html#labels-on-each-piece",
-    "title": "9  Drawing fractions",
-    "section": "9.8 Labels on each piece",
-    "text": "9.8 Labels on each piece\nlabel writes on every piece of a circle or bar what it is worth: fraction (1/4), decimal (0.25), % (25%) or, on circles, angle (90°). Text that does not fit a narrow piece is made smaller, and left out if it would be too small to read. none writes nothing, for when learners should work it out.",
-    "crumbs": [
-      "Fractions",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fraction-tools.html",
     "href": "fraction-tools.html",
-    "title": "10  Equivalent and simplest fractions",
+    "title": "17  Equal and simplest fractions",
     "section": "",
-    "text": "10.1 Drawing equivalent fractions\ndraw equivalent fractions [3/4] how many [5] draws the fraction and the fractions you get by multiplying the top and bottom by 2, 3, … side by side, gap pixels apart.",
+    "text": "17.1 draw equivalent fractions\n3/4, 6/8 and 9/12 are equal. These blocks draw, write or report such fractions. In all of them, you can type a fraction such as 24/36 or drop in a list with two numbers.\nIt starts where the sprite is and goes to the right.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Equal and simplest fractions</span>"
     ]
   },
   {
-    "objectID": "fraction-tools.html#writing-fractions",
-    "href": "fraction-tools.html#writing-fractions",
-    "title": "10  Equivalent and simplest fractions",
-    "section": "10.2 Writing fractions",
-    "text": "10.2 Writing fractions\nFractions are written with write math (Chapter 1): type 3/4 for a fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for a longer top.\n\nwrite simplifying steps [24/36] writes 24/36 = 12/18 = 6/9 = 2/3, dividing by the smallest common factor each time (tens first).\nwrite equivalent fractions [7/23] how many [6] writes the fraction = the fraction times 2 = times 3, and so on, starting where the sprite is.",
+    "objectID": "fraction-tools.html#draw-equivalent-fractions",
+    "href": "fraction-tools.html#draw-equivalent-fractions",
+    "title": "17  Equal and simplest fractions",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe fraction\nthe first one to draw\n3/4\n\n\nhow many\nhow many circles\n5\n\n\nunit pieces\non: shows the cuts\non\n\n\nradius\nthe size of a circle\n40\n\n\ngap\nhow far apart the circles are\n90",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Equal and simplest fractions</span>"
     ]
   },
   {
-    "objectID": "fraction-tools.html#reporters",
-    "href": "fraction-tools.html#reporters",
-    "title": "10  Equivalent and simplest fractions",
-    "section": "10.3 Reporters",
-    "text": "10.3 Reporters\nnext equivalent fraction [3/4] reports the next equivalent fraction: it finds the simplest form (the core) and multiplies it by one more. 3/4 → 6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text (3/4) or a list (3, 4) and you get back the same kind. number example [fractions] 12 draws 3/3 x 3/4 and then three next equivalent fractions.\n\nsimplify once and simplest form report the next simpler fraction and the simplest one; tick write to write it too. Type the fraction (24/36 gives 12/18 and 2/3) or give a list; you get back the same kind.\nHCF of and LCM of are in Operators (Chapter 16).",
+    "objectID": "fraction-tools.html#write-equivalent-fractions",
+    "href": "fraction-tools.html#write-equivalent-fractions",
+    "title": "17  Equal and simplest fractions",
+    "section": "17.2 write equivalent fractions",
+    "text": "17.2 write equivalent fractions\n\n\nIt writes the fraction, then the top and bottom times 2, times 3 and so on. how many and size work as above.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Equal and simplest fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fraction-tools.html#write-simplifying-steps",
+    "href": "fraction-tools.html#write-simplifying-steps",
+    "title": "17  Equal and simplest fractions",
+    "section": "17.3 write simplifying steps",
+    "text": "17.3 write simplifying steps\n\n\nIt divides the top and bottom by the smallest number that divides both, again and again. If both end in 0, it starts with 10.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Equal and simplest fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fraction-tools.html#three-reporters",
+    "href": "fraction-tools.html#three-reporters",
+    "title": "17  Equal and simplest fractions",
+    "section": "17.4 Three reporters",
+    "text": "17.4 Three reporters\nThese give back a fraction and draw nothing.\n\n\n\n\n\n\n\n\nBlock\nWhat it reports\nFor example\n\n\n\n\nsimplify once\none step simpler\n24/36 → 12/18\n\n\nsimplest form\nas simple as it gets\n24/36 → 2/3\n\n\nnext equivalent fraction\nthe next equal one\n3/4 → 6/8, and 6/8 → 9/12\n\n\n\n\nTurn on write in the first two to write the answer on the stage as well.\nnext equivalent fraction starts from the simplest form. So 2/4 gives 3/6, because 2/4 is 1/2 times 2, and the next is 1/2 times 3.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Equal and simplest fractions</span>"
     ]
   },
   {
     "objectID": "decimals.html",
     "href": "decimals.html",
-    "title": "11  Decimals",
+    "title": "18  Decimals",
     "section": "",
-    "text": "11.1 Zooming in on three places\nshow decimal [number] as [mode] step [step] direction [dir] user input [ ] paper [ ] length [ ] size [20] at [ ] clear stage [✓] shows a decimal in one of three ways. mode is zoom3digits, scale or area. step is auto, 0, 1, 2 or 3; direction is horizontal or vertical. number example [natural number] 20 to 30 shows these (scale 20 to 26, area 27 to 30). Decimals can also be shown as Dienes pieces (Chapter 2) and multiplied on a number grid (Chapter 3).\nWith zoom3digits, a number with 3 digits after the decimal point is shown on three number lines, each a zoom into the one above. For 2.547:\nlength and size set the width of the lines and the size of the numbers. The lines joining one number line to the next are grey.",
+    "text": "18.1 show decimal\nshow decimal shows a decimal in one of three ways:\nYou can also show decimals with Dienes blocks (Chapter 9) and multiply them on a grid (Chapter 10).",
     "crumbs": [
       "Decimals and percent",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
-    "objectID": "decimals.html#zooming-in-on-three-places",
-    "href": "decimals.html#zooming-in-on-three-places",
-    "title": "11  Decimals",
+    "objectID": "decimals.html#show-decimal",
+    "href": "decimals.html#show-decimal",
+    "title": "18  Decimals",
     "section": "",
-    "text": "split the length between 2 and 3 into 10 pieces: 2.5 is at the fifth division;\nzoom in and split the length between 2.5 and 2.6 into 10 pieces: 2.54 is at the fourth division;\nzoom in and split the length between 2.54 and 2.55 into 10 pieces: 2.547 is at the seventh division.",
+    "text": "as\nWhat you see\n\n\n\n\nscale\nthe length on a ruler\n\n\narea\npieces on graph paper\n\n\nzoom3digits\nnumber lines that zoom in\n\n\n\n\n\n\n\n\n\n\n\n\nInput\nWhat to put in\nFor\nAt first\n\n\n\n\nthe number\nsee each way below\nall\n3.6\n\n\nas\nthe way to show it\nall\nscale\n\n\nstep\nauto, or 0 to 3\nscale, area\nauto\n\n\ndirection\nhorizontal or vertical\nscale\nhorizontal\n\n\nuser input\non: you draw the length with the mouse\nscale\noff\n\n\npaper\non: graph paper behind the ruler\nscale\noff\n\n\nlength\nthe length of the lines, or how many pixels one cm is\nall\nempty: a length that fits\n\n\nsize\nthe size of the numbers\nall\n20\n\n\nat\nwhere 0 is, or the lower left corner of the graph paper\nscale, area\nempty\n\n\nclear stage\nwipe the stage first\nall\non",
     "crumbs": [
       "Decimals and percent",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
     "objectID": "decimals.html#a-ruler-scale",
     "href": "decimals.html#a-ruler-scale",
-    "title": "11  Decimals",
-    "section": "11.2 A ruler: scale",
-    "text": "11.2 A ruler: scale\nscale draws a ruler in cm with a tick every mm, a longer one every 5 mm and the longest every cm. The number (whole mm only, for example 3.6) is drawn as a blue line with its length written on top, then the ruler goes. Step 0 the scale, 1 the blue line, 2 the length, 3 the scale gone; auto plays them one second apart.\nA negative number runs the other way: left of 0 when horizontal, downwards when vertical, with the ruler marked −1, −2…. A number longer than 9.5 cm shows a break in the ruler (0 to 5, a gap, then the last 5 cm); the blue line runs through the break. paper puts green graph paper behind the ruler.\nuser input: tick it and the line follows the mouse, to the nearest mm, until you click; the scale then goes and the block reports the value drawn. The ruler for this runs from −2 to 8 cm and does not grow, and the stage is redrawn at every move.",
+    "title": "18  Decimals",
+    "section": "18.2 A ruler: scale",
+    "text": "18.2 A ruler: scale\nThe ruler is in cm, with a mark for each mm. Use numbers with one decimal place, such as 3.6.\nSteps. 0 the ruler, 1 the blue line, 2 its length, 3 the ruler goes away.\n\nNegative numbers go the other way: to the left, or down.\nLong numbers, above 9.5 cm, show a ruler with a piece left out in the middle.\n\nWith paper on:\n\nDraw it yourself. Turn on user input and run the block. The line follows your mouse, mm by mm, until you click. The block then reports the length you drew. This makes a good game: draw 4.7 cm.",
     "crumbs": [
       "Decimals and percent",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
     "objectID": "decimals.html#graph-paper-area",
     "href": "decimals.html#graph-paper-area",
-    "title": "11  Decimals",
-    "section": "11.3 Graph paper: area",
-    "text": "11.3 Graph paper: area\narea shows the number as pieces on regular green graph paper, one cm box for each one: ones are orange boxes, tenths light-blue strips and hundredths light-green small squares (stacked, at most 9), the Dienes place colours. Every ten is a row of 10 boxes above the ones row. Step 0 the paper only, 1 the loose pieces, 2 packed into the row, 3 merged into one blue bar with a dark outline and the number on top.\nA product with one decimal place each (1.6 x 1.4) is a rectangle split by place like the number grid; a sum (2.3 + 1.45, each under 10) puts the numbers one after the other with a dark outline round both and each labelled.\nThe block reports the scale (pixels per cm); give length to use another scale and line two pictures up. at is the lower left corner of the paper.",
+    "title": "18  Decimals",
+    "section": "18.3 Graph paper: area",
+    "text": "18.3 Graph paper: area\n\n\nOne big box is 1. Ones are orange boxes, tenths blue strips and hundredths small green squares.\nSteps. 0 the paper, 1 the loose pieces, 2 the pieces put together, 3 one bar with the number.\nYou can also type a sum or a product:\n\n\n\nA sum, such as 2.3 + 1.45: each number under 10.\nA product, such as 1.6 x 1.4: one decimal place each.\n\nThe block reports how many pixels one cm is. Put that number in length of another show decimal to draw both in the same size.",
     "crumbs": [
       "Decimals and percent",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Decimals</span>"
+    ]
+  },
+  {
+    "objectID": "decimals.html#zooming-in-zoom3digits",
+    "href": "decimals.html#zooming-in-zoom3digits",
+    "title": "18  Decimals",
+    "section": "18.4 Zooming in: zoom3digits",
+    "text": "18.4 Zooming in: zoom3digits\n\n\nThis is for a number with three decimal places. Each line is a small piece of the line above, made ten times larger:\n\n2.547 lies between 2.5 and 2.6;\ncloser, between 2.54 and 2.55;\ncloser still, exactly at 2.547.\n\nIt draws to the right of the sprite. So put the sprite on the left first, for example with go to x: -200 y: 90.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
     "objectID": "fill-bar.html",
     "href": "fill-bar.html",
-    "title": "12  Percent: fill bar",
+    "title": "19  Percent with a bar",
     "section": "",
-    "text": "fill bar [bar] denominator [398] action [add] percent [50] as [bar] target [ ] origin [ ] height [280] clear stage [✓] is for finding a percent of a number by adding easy percents: 50% is half, 10% moves the decimal point, 5% is half of 10%, 1% is the number divided by 100. To get close to 236 out of 398, a learner adds 50%, 5% and 1% four times (59%, which is 234.8 out of 398) and sees the bar fill, slice by slice. The working of each step is written (398 x 10 / 100 = 39.8), and every step is listed, six to a line.\nKeeping the bar. The block reports the bar, a list that remembers the denominator and the percents added so far. Leave bar empty to start a new bar; put the bar you got into bar to go on. The denominator, the shape, the origin and the height are fixed by the first call. Because every call makes a new list, an earlier bar is not changed by a later step: keep it in a variable to compare.\naction. add puts percent on top as a coloured slice (50% blue, 10% orange, 5% green, 1% red, 0.5% purple, 0.1% pink; two steps of the same size in a row are in two shades) and writes its size beside it, grouping equal steps (1% x 4). undo takes the last slice off again (keep clear stage ticked so that the slice is removed from the picture). show only draws. The bar is 100% tall: an add that would go above 100% shows a message and changes nothing. Beside the bar it writes the sum so far (234.8 of 398), the percent filled and the steps.\nas. bar, capsule, hundred square, strip or pie: the same list in a different look.\n\nThe capsule is a pill shape, round at both ends. The height of the whole capsule is 100%: 0% is the bottom tip and 100% the top tip, so the first and last slices are narrow.\nThe hundred square (side at most 200) fills in rows of 10 from the bottom left: 1 square is 1%, so per cent really is out of 100, and a step under 1% fills part of a square.\nThe strip has the percent above it and the amount from 0 to the denominator below it, so the quantity can be read off as well.\nThe pie starts at 12 o’clock and goes clockwise; 1% is 3.6 degrees.\n\nFor the hundred square, the strip and the pie, the steps are listed beside the picture with a colour chip, and height is the length of the strip, the side of the square or the width of the pie.\ntarget. Optional, and empty by default, so the learner has to work it out from the numbers. A teacher can type a number such as 236, and a dashed red line shows where it falls on the bar; the target and its percent (59.3%) are written.\n\nbar value [bar] reports list(value, percent): for 50%, 10% and 1% of 398 it reports list(242.78, 61).\nnumber example [fill bar] 1 to 10: 236 of 398, undo, the capsule, the target, bar value, the small steps 0.5% and 0.1%, then the hundred square, the strip, the pie and small steps on the hundred square (with a target).",
+    "text": "19.1 fill bar\nWhat is 59% of 398? You can find it with easy percents: 50% is half, 10% is a tenth, 5% is half of that and 1% is a hundredth. Add them up until you get there.\nfill bar adds one percent at a time and shows the sum so far. The picture is the script with 1% added four times.\nThe bar remembers. The block draws the bar and also reports it. Keep it in a variable and give it back the next time:\nThe first call fixes the denominator, the look, the place and the height.\nMessage: the bar cannot go above 100%. If you add too much, nothing changes.",
     "crumbs": [
       "Decimals and percent",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Percent: fill bar</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Percent with a bar</span>"
+    ]
+  },
+  {
+    "objectID": "fill-bar.html#fill-bar",
+    "href": "fill-bar.html#fill-bar",
+    "title": "19  Percent with a bar",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nfill bar\nthe bar you got before; empty starts a new one\nempty\n\n\ndenominator\nthe number that is 100%\n398\n\n\naction\nadd, undo (takes the last one off) or show (only draws)\nadd\n\n\npercent\nhow many percent to add\n50\n\n\nas\nhow it looks: bar, capsule, hundred square, strip or pie\nbar\n\n\ntarget\na number to aim at; a dashed line shows where it is\nempty\n\n\norigin\nwhere to draw, a list x, y\nempty\n\n\nheight\nthe height of the bar\n280\n\n\nclear stage\nwipe the stage first; keep it on for undo\non\n\n\n\n\n\nMake a variable called bar.\nset bar to a fill bar with an empty first input.\nAfter that, set bar to a fill bar with bar in the first input.\n\n\n\n\n\n\n\n\n\nNoteNote to adults\n\n\n\nA target gives away the answer. Leave it empty when learners should use the sum to see how close they are.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Percent with a bar</span>"
+    ]
+  },
+  {
+    "objectID": "fill-bar.html#five-looks",
+    "href": "fill-bar.html#five-looks",
+    "title": "19  Percent with a bar",
+    "section": "19.2 Five looks",
+    "text": "19.2 Five looks\n\n\n\n\n\n\ncapsule\n\n\n\n\n\n\n\nhundred square: one small square is 1%\n\n\n\n\n\n\n\n\n\nstrip: percents above, amounts below\n\n\n\n\n\n\n\npie: 1% is 3.6 degrees\n\n\n\n\n\nIn the capsule the ends are round, so 0% is the lowest point and 100% the highest.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Percent with a bar</span>"
+    ]
+  },
+  {
+    "objectID": "fill-bar.html#bar-value",
+    "href": "fill-bar.html#bar-value",
+    "title": "19  Percent with a bar",
+    "section": "19.3 bar value",
+    "text": "19.3 bar value\n\nbar value reports a list with two numbers: the amount and the percent. With 50%, 10% and 1% of 398 it reports 242.78 and 61. Use it to check if a player has reached the right number.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Percent with a bar</span>"
     ]
   },
   {
     "objectID": "plot.html",
     "href": "plot.html",
-    "title": "13  Graphs",
+    "title": "20  Graphs",
     "section": "",
-    "text": "13.1 plot\nplot [list of list(x, y)] as [line] name [ ] on graph [ ] origin [ ] width [340] height [250] x range [auto] y range [auto] x label [ ] y label [ ] grid [✓] legend [ ] keep axes [ ] clear stage [✓] draws a graph and reports it. Give it a list of points, for example list(list(1, 3), list(2, 5), list(3, 4)); a plain list of numbers is plotted at 1, 2, 3…. as is line (the points joined, with a dot at each), line only (joined, no dots) or bar (a bar from the x axis at each point).\nAdding a series. Put the graph you got into on graph: the axes, size, labels and grid are kept, the new series takes the next colour (blue, orange, green, red, purple, teal), and the axes grow to fit it unless keep axes is ticked or you typed an x range or y range. Several bar series stand side by side in each slot; a line can go over bars.\nname is the name in the legend (empty: series 1, 2…). origin is the bottom left corner as a list x, y (empty: −170, −120). x range and y range are auto or start,stop,step such as 0,10,2.",
+    "text": "20.1 plot\nplot draws a graph from a list of points.",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Graphs</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Graphs</span>"
     ]
   },
   {
-    "objectID": "plot.html#tracing-and-zooming",
-    "href": "plot.html#tracing-and-zooming",
-    "title": "13  Graphs",
-    "section": "13.2 Tracing and zooming",
-    "text": "13.2 Tracing and zooming\nplot trace [graph] lets you move along the graph with the mouse or the left and right arrow keys. On a line the point slides along the line between the points; on bars it jumps from bar to bar. The sprite marks the point and a speech bubble shows the series, x and y. n moves to the next series, + (or =) zooms in and - zooms out about the point. Click the mouse or press Enter to stop: a dot stays on the graph with dotted lines to the axes, and the block reports a list of x, y and the graph (changed if you zoomed). Give the sprite a small costume.\nplot zoom [graph] by [2] zooms about the centre (below 1 zooms out) and reports the new graph.\nnumber example [plot] 1 to 9 shows all of this. In the strip below, the first picture is plot zoom, then a trace in progress and the finished trace.",
+    "objectID": "plot.html#plot",
+    "href": "plot.html#plot",
+    "title": "20  Graphs",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nthe points\na list of lists x, y; or just a list of numbers, which go at 1, 2, 3…\nempty\n\n\nas\nline (with dots), line only or bar\nline\n\n\nname\na name for the legend\nempty\n\n\non graph\na graph you made before, to add to it\nempty: a new graph\n\n\norigin\nthe bottom left corner, a list x, y\nempty: −170, −120\n\n\nwidth, height\nthe size of the graph\n340 and 250\n\n\nx range, y range\nauto, or start,stop,step such as 0,10,2\nauto\n\n\nx label, y label\nwords beside the axes\nempty\n\n\ngrid\non: light lines behind the graph\non\n\n\nlegend\non: shows the names and colours\noff\n\n\nkeep axes\non: the axes do not grow when you add a series\noff\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n\n\n\nTipWhere do the axes start?\n\n\n\nWith auto, the axes just fit the points, so they may not start at 0. Type a range such as 0,6,1 to start at 0.\n\n\n\n\n20.1.1 Two lines in one graph\nThe block reports the graph. Keep it in a variable and put it in on graph of the next plot:\n\n\nEach new series gets the next colour: blue, orange, green, red, purple, teal. Two bar series stand side by side.",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Graphs</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Graphs</span>"
+    ]
+  },
+  {
+    "objectID": "plot.html#plot-trace",
+    "href": "plot.html#plot-trace",
+    "title": "20  Graphs",
+    "section": "20.2 plot trace",
+    "text": "20.2 plot trace\nplot trace [graph] lets you walk along the graph and read off the numbers.\n\n\n\n\n\n\n\nDo this\nWhat happens\n\n\n\n\nmove the mouse, or press ← and →\nthe point moves; a bubble shows x and y\n\n\nn\ngoes to the next line\n\n\n+ or =\nzooms in\n\n\n-\nzooms out\n\n\nclick, or press Enter\nstops, and leaves a dot with lines to the axes\n\n\n\nIt reports a list with x, y and the graph. The sprite is the point, so give it a small costume.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Graphs</span>"
+    ]
+  },
+  {
+    "objectID": "plot.html#plot-zoom",
+    "href": "plot.html#plot-zoom",
+    "title": "20  Graphs",
+    "section": "20.3 plot zoom",
+    "text": "20.3 plot zoom\n\nplot zoom [graph] by [2] makes the middle of the graph twice as large. A number below 1 zooms out. It reports the new graph, so you can zoom again.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Graphs</span>"
     ]
   },
   {
     "objectID": "drawing-tools.html",
     "href": "drawing-tools.html",
-    "title": "14  Ruler-and-compass constructions",
+    "title": "21  Drawing with ruler and compass",
     "section": "",
-    "text": "14.1 The tools\ndrawing tools [drawing] tool [line] entry [ ] direction [horizontal] scale [30] working [ ] at [ ] clear stage [✓] draws constructions with a ruler (the same ruler as show decimal scale), one move per call, so a child can build the roots of 2, 3, 4… — the surd spiral. It reports the drawing: a list that remembers the scale, the named points and every line and arc as numbers. Leave drawing empty to start; put the drawing you got into drawing to go on.\nThe points are O (the zero of the ruler), then A, B, C… in the order they are made, or a name you give with as at the end of the entry. last means the last point made. Names of points that sit on top of each other move out on thin leader lines.\nThe dropdown tells you what each tool wants.\nworking. Tick it and every slanted line made from two points writes its working in the colour of the line, for example √(10² + 3²) = √(100 + 9) = √109, then √(109 + 2²) = √113. The added length is written inside the triangle, left of its vertical line, and the root on the slanted line. A perfect square ends with its value (√4 = 2).\nscale is pixels per cm and at is where the zero of the ruler goes (a list x, y); both only matter for the first call. The ruler grows as the drawing does, and is cut short so that it stays on the stage.\ndrawing point [name] of [drawing] reports list(x, y) in cm for a point, for example the point found by intersect after 10, 3: item 1 is 10.4403, √109.\nThe pictures: the roots of 2, 3 and 4 (number example [drawing tools] 1), 10, 3, 2 (example 2), 11, 4, 2, 1 (example 4) and typed commands (example 5). Example 3 is 8, 2, 1, example 6 shows undo and example 7 sets the length with the mouse.\nLimits. The label of a slanted line is written at the top left (it cannot be turned along the line); points close together can overlap their names; working is only written when both sides are whole numbers or roots of whole numbers; the mouse length redraws at every move, so it is slower than the other calls.",
+    "text": "21.1 drawing tools\nHow long is √2? You can draw it: it is the longest side of a right triangle with two sides of 1. From there you can draw √3, √4 and so on.\nEach drawing tools block makes one move: a line, a line at 90 degrees or an arc. The block reports the drawing. Keep it in a variable and give it back for the next move, as in the script.\nPoints have names. The start is O. New points are called A, B, C and so on. last is the newest point.",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ruler-and-compass constructions</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Drawing with ruler and compass</span>"
     ]
   },
   {
-    "objectID": "drawing-tools.html#the-tools",
-    "href": "drawing-tools.html#the-tools",
-    "title": "14  Ruler-and-compass constructions",
+    "objectID": "drawing-tools.html#drawing-tools",
+    "href": "drawing-tools.html#drawing-tools",
+    "title": "21  Drawing with ruler and compass",
     "section": "",
-    "text": "line. entry is a length (10: from the last point, horizontal or vertical as direction says; a negative length goes left or down), a point and a length (B 5: from that point), or two points (O B: a line between them). With entry empty the learner moves the mouse along the ruler, the length snaps to 0.1 cm, and a click fixes it.\nninety. entry is a length (3) or a point and a length (B 3): a line at 90 degrees to the line that ended at that point, or to the ruler if none did. A positive length turns anticlockwise (up), a negative one clockwise (down), and the length is written beside it.\narc. entry is a point, or a centre and a point; a number is the stop angle. It swings about O (or the centre) from that point (the last point if none) down to −5 degrees, a little below the ruler, so the arc crosses it. Two numbers are the start and the stop angle.\nintersect. The arc meets the ruler line. The point is found by calculation (a circle meets the line y = 0 at x = cx ± √(r² − cy²); the one inside the arc is taken), named, and becomes the last point, so the next ninety stands on it. Because the arc is kept as a centre, a radius and two angles, nothing is searched for on the stage.\ncommand. Type the whole move yourself, for example ninety 3 at B as C.\nundo. Takes the last move away.",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\ndrawing tools\nthe drawing so far; empty starts a new one\nempty\n\n\ntool\nthe move; see below\nline\n\n\nentry\nlengths and points; see below\nempty\n\n\ndirection\nhorizontal or vertical, for a line with a length\nhorizontal\n\n\nscale\nhow many pixels one cm is; only the first move uses it\n30\n\n\nworking\non: writes how the length of a slanted line is found\noff\n\n\nat\nwhere the 0 of the ruler is, a list x, y; only the first move uses it\nempty\n\n\nclear stage\nwipe the stage first\non\n\n\n\n\n\n\n\n\n\n\n\n\ntool\nWhat to type in entry\nWhat it does\n\n\n\n\nline\n10\na line of 10 cm from the last point; a negative number goes left or down\n\n\n\nB 5\na line of 5 cm from B\n\n\n\nO B\na line from O to B\n\n\n\nnothing\nyou draw the length with the mouse, and click to stop\n\n\nninety\n3\na line of 3 cm at 90 degrees; a negative number goes down\n\n\n\nB 3\nthe same, from B\n\n\narc\nB\nswings B around O, down to the ruler\n\n\n\nA B\nswings B around A; add a number for the angle where it stops\n\n\nintersect\nnothing\nmakes a point where the arc meets the ruler\n\n\ncommand\nninety 3 at B as P\ntypes the whole move; as P gives the new point a name\n\n\nundo\nnothing\ntakes the last move away",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ruler-and-compass constructions</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Drawing with ruler and compass</span>"
+    ]
+  },
+  {
+    "objectID": "drawing-tools.html#from-2-to-3",
+    "href": "drawing-tools.html#from-2-to-3",
+    "title": "21  Drawing with ruler and compass",
+    "section": "21.2 From √2 to √3",
+    "text": "21.2 From √2 to √3\n\n\nline 1, ninety 1, line O B: the slanted line is √2.\narc B and intersect: swing √2 down to the ruler. The new point C is at √2 cm.\nninety 1 and line O last: the new slanted line is √3.\n\nGo on, and you have √4. Is it 2?",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Drawing with ruler and compass</span>"
+    ]
+  },
+  {
+    "objectID": "drawing-tools.html#drawing-point",
+    "href": "drawing-tools.html#drawing-point",
+    "title": "21  Drawing with ruler and compass",
+    "section": "21.3 drawing point",
+    "text": "21.3 drawing point\n\ndrawing point reports where a point is, in cm from O, as a list x, y. Type the name of the point, or last.\n\nHere the last point, C, is at 10.4403. That is √109, and you can read it on the ruler as a bit less than 10.5.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Drawing with ruler and compass</span>"
+    ]
+  },
+  {
+    "objectID": "drawing-tools.html#good-to-know",
+    "href": "drawing-tools.html#good-to-know",
+    "title": "21  Drawing with ruler and compass",
+    "section": "21.4 Good to know",
+    "text": "21.4 Good to know\n\nNames of points that are close together can cover each other.\nworking appears only if the two sides are whole numbers or roots of whole numbers.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Drawing with ruler and compass</span>"
     ]
   },
   {
     "objectID": "pythagoras.html",
     "href": "pythagoras.html",
-    "title": "15  The Yuktibhasha proof and Baudhāyana triples",
+    "title": "22  The Yuktibhasha proof",
     "section": "",
-    "text": "15.1 show Yuktibhasha proof\nshow Yuktibhasha proof a [3] b [2] step [auto] pause [1] secs at [ ] clear stage [✓] shows the Yuktibhasha proof that c² = a² + b² for a right triangle with sides a and b.\nOn top it draws the squares a² (blue), b² (green) and c² (yellow). Below, a² and b² stand side by side and are cut from the point b along the bottom. The triangle on the left (sides b and a) slides up and right; the triangle on the right (sides a and b) slides up and left. Their paths cross, and they land on top so that the shape is the tilted square c² on the two cuts. The small triangle on the right carries c = √(a² + b²) and c² = a² + b², written with write math. When the two formulas do not fit beside the figure, they move so that they stay on the stage.\nStep 0 only reports; 1 draws the squares on top; 2 adds a² and b² with the two triangles; 3 slides the left triangle; 4 slides the right one and adds the labels; auto does them all. It reports c and the number of steps.\nThe sliding triangles are copies made with pen trails and stamped where they land, so the finished picture is all on the stage: right-click the stage and choose pic… to save it for a book. Sliding needs clear stage ticked; without it the triangles are drawn in place.",
+    "text": "22.1 show Yuktibhasha proof\nIn a right triangle, the squares on the two short sides are together as large as the square on the long side: c² = a² + b². This is the Baudhāyana-Pythagorean theorem. This is the Baudhāyana-Pythagorean theorem. This block shows why, by moving two triangles.\nIt reports a list: item c is the long side and item number of steps is 4.\nTry a &lt; b, a = b and a &gt; b. What changes, and what stays the same?",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>The Yuktibhasha proof and Baudhāyana triples</span>"
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>The Yuktibhasha proof</span>"
+    ]
+  },
+  {
+    "objectID": "pythagoras.html#show-yuktibhasha-proof",
+    "href": "pythagoras.html#show-yuktibhasha-proof",
+    "title": "22  The Yuktibhasha proof",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\na, b\nthe two short sides\n3 and 2\n\n\nstep\nauto, or 0 to 4\nauto\n\n\npause\nseconds between the steps\n1\n\n\nat\nthe bottom left corner of a², a list x, y\nempty: the bottom left of the stage\n\n\nclear stage\nwipe the stage first; needed to see the triangles slide\non\n\n\n\n\n\n\n\n\n\n\nStep\nWhat you see\n\n\n\n\n0\nnothing is drawn; it only reports\n\n\n1\nthe squares a² (blue), b² (green) and c² (yellow)\n\n\n2\na² and b² side by side, with two triangles marked on them\n\n\n3\nthe left triangle slides to its new place\n\n\n4\nthe right triangle slides too: together they are now the square c²",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>The Yuktibhasha proof</span>"
     ]
   },
   {
     "objectID": "pythagoras.html#baudhāyana-triples",
     "href": "pythagoras.html#baudhāyana-triples",
-    "title": "15  The Yuktibhasha proof and Baudhāyana triples",
-    "section": "15.2 Baudhāyana triples",
-    "text": "15.2 Baudhāyana triples\nBaudhāyana triples [6] reports the first n primitive Pythagorean triples as a list of lists (n from 1 to 200). Each item has 5 numbers: a = m² − n², b = 2mn, the hypotenuse c = m² + n², then m and n. m runs 2, 3, 4, … and n from 1 up to m − 1, and only the pairs with no common factor where one of them is even are kept, so doubled triples such as 6, 8, 10 do not appear. m is larger than n, so c is always the largest. The legs are not sorted: 15, 8, 17 comes as it is.\nBaudhāyana triples 3 reports [3, 4, 5, 2, 1], [5, 12, 13, 3, 2], [15, 8, 17, 4, 1]. Use item 1 and item 2 of an item as a and b in show Yuktibhasha proof.",
+    "title": "22  The Yuktibhasha proof",
+    "section": "22.2 Baudhāyana triples",
+    "text": "22.2 Baudhāyana triples\n\nSome right triangles have three whole sides, such as 3, 4, 5. Baudhāyana triples reports a list of them; you choose how many, from 1 to 200. Baudhāyana triples 3 gives:\n\n\n\na\nb\nc\nm\nn\n\n\n\n\n3\n4\n5\n2\n1\n\n\n5\n12\n13\n3\n2\n\n\n15\n8\n17\n4\n1\n\n\n\nThey are made from two numbers m and n: a = m² − n², b = 2mn and c = m² + n². Doubled triples such as 6, 8, 10 are left out.\nUse the first two numbers of a triple as a and b in the proof. Then c is always a whole number.",
     "crumbs": [
       "Graphs and surds",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>The Yuktibhasha proof and Baudhāyana triples</span>"
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>The Yuktibhasha proof</span>"
     ]
   },
   {
     "objectID": "operators.html",
     "href": "operators.html",
-    "title": "16  Operators",
+    "title": "23  Checking answers: Operators",
     "section": "",
-    "text": "These reporters are in Snap!’s Operators section. They answer a question without drawing anything, so a script can use them to check a learner’s answer.\nis [13] [prime ▾] reports true or false. The menu has:\n\nprime: a whole number from 2 whose only factors are 1 and itself;\nsquare: a whole number times itself (49);\ncube: a whole number times itself three times (27);\nrecurring decimal: a fraction such as 1/3 whose decimal never ends (3/8 = 0.375 ends, so false: in lowest terms its bottom has only 2s and 5s), or a decimal such as 0.142857142857, judged by its repeating digits.\n\nHCF of [12] [18] reports the highest common factor, also called the greatest common divisor. LCM of reports the lowest common multiple.\nruleof3 [a] [b] [c] direct [ ] reports the answer of the rule of 3 (a, b, c, ?): b × c ÷ a when direct is ticked, b × a ÷ c for inverse proportion. To write the working, use \\sh{ruleof3 …} in write math (Section 1.2).",
+    "text": "23.1 is\nThese blocks are in the green group Operators. They draw nothing. They report an answer, so your script can check what a player types.\nis reports true or false. Choose what to test from the menu:",
     "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Operators</span>"
+      "Checking and playing",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Checking answers: Operators</span>"
+    ]
+  },
+  {
+    "objectID": "operators.html#is",
+    "href": "operators.html#is",
+    "title": "23  Checking answers: Operators",
+    "section": "",
+    "text": "Menu\nIt is true for\nFor example\n\n\n\n\nprime\nwhole numbers from 2 with no factors except 1 and itself\n13\n\n\nsquare\na whole number times itself\n49 = 7 × 7\n\n\ncube\na whole number times itself, times itself again\n27 = 3 × 3 × 3\n\n\nrecurring decimal\na fraction whose decimal never ends\n1/3, but not 3/8 = 0.375",
+    "crumbs": [
+      "Checking and playing",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Checking answers: Operators</span>"
+    ]
+  },
+  {
+    "objectID": "operators.html#hcf-of-and-lcm-of",
+    "href": "operators.html#hcf-of-and-lcm-of",
+    "title": "23  Checking answers: Operators",
+    "section": "23.2 HCF of and LCM of",
+    "text": "23.2 HCF of and LCM of\n\n\nThey report the highest common factor (6) and the lowest common multiple (36) of two numbers. To see why, use the blocks in Chapter 15.",
+    "crumbs": [
+      "Checking and playing",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Checking answers: Operators</span>"
+    ]
+  },
+  {
+    "objectID": "operators.html#ruleof3",
+    "href": "operators.html#ruleof3",
+    "title": "23  Checking answers: Operators",
+    "section": "23.3 ruleof3",
+    "text": "23.3 ruleof3\n\nIf 5 mangoes cost Rs 40, how much do 8 cost? ruleof3 5 40 8 reports 64.\n\n\n\ndirect\nWhen\nHow\nruleof3 5 40 8\n\n\n\n\non\nmore gives more\n8 × 40 ÷ 5\n64\n\n\noff\nmore gives less (inverse proportion)\n5 × 40 ÷ 8\n25\n\n\n\nTo write the working on the stage, use \\sh{ruleof3 5 40 8} in write math (Section 8.3).",
+    "crumbs": [
+      "Checking and playing",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Checking answers: Operators</span>"
     ]
   },
   {
     "objectID": "sensing.html",
     "href": "sensing.html",
-    "title": "17  Sensing",
+    "title": "24  Making it a game: Sensing",
     "section": "",
-    "text": "17.1 ask until answer is\nThese blocks are in Snap!’s Sensing section. They help turn a picture into a game or a practice activity.\nask [What is 7 × 8?] until answer is [56] within [0] limit [10] times asks the question until the answer typed is right, saying Try again. before the question after a wrong answer. With numbers, an answer within the error counts: with answer 3.15 and within 0.1, 3.1 and 3.2 are both right. Text answers must match (capitals do not matter). After limit tries (10 if empty) it says Out of tries for 2 seconds and moves on.\nIt reports a list: item 1 is true if the answer was right and false if the tries ran out; item 2 is the number of tries. So if item 1 of the answer is false, a script can show the working.",
+    "text": "24.1 ask until answer is\nThese two blocks are in the light blue group Sensing. They turn a picture into something to play with.\nIt asks a question again and again, until the answer is right.\nAfter a wrong answer it says Try again. When the tries are used up it says Out of tries and goes on. Capital letters do not matter.\nIt reports a list with two things. Item 1 is true if the answer was right, and false if not. Item 2 is the number of tries. So your script can show the working if item 1 is false.",
     "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Sensing</span>"
+      "Checking and playing",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Making it a game: Sensing</span>"
+    ]
+  },
+  {
+    "objectID": "sensing.html#ask-until-answer-is",
+    "href": "sensing.html#ask-until-answer-is",
+    "title": "24  Making it a game: Sensing",
+    "section": "",
+    "text": "Input\nWhat to put in\nAt first\n\n\n\n\nask\nthe question\nWhat is 7 × 8?\n\n\nuntil answer is\nthe right answer, a number or words\n56\n\n\nwithin\nhow far off a number may be; with 0.1, both 3.1 and 3.2 are right for 3.15\n0\n\n\nlimit\nhow often the player may try\n10",
+    "crumbs": [
+      "Checking and playing",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Making it a game: Sensing</span>"
     ]
   },
   {
     "objectID": "sensing.html#pick-up-and-place",
     "href": "sensing.html#pick-up-and-place",
-    "title": "17  Sensing",
-    "section": "17.2 pick up and place",
-    "text": "17.2 pick up and place\npick up and place [costume] lets a learner move a shape. The sprite puts on the costume (for example one drawn with the pen and kept with pen trails in a variable; empty keeps its own costume) and waits for a click on the shape. The shape then follows the mouse by its centre (for a pen-trails costume, where the sprite stood when the costume was made). r turns it 5° clockwise and l 5° anticlockwise; with Shift held, 1°. The next click puts it down, and the sprite stays there wearing the shape.\nIt reports a list: x, y and the direction (90 is as drawn). To place several shapes, use a clone or another sprite for each.",
+    "title": "24  Making it a game: Sensing",
+    "section": "24.2 pick up and place",
+    "text": "24.2 pick up and place\n\nIt lets the player move a shape on the stage.\n\n\n\nDo this\nWhat happens\n\n\n\n\nclick the shape\nyou pick it up, and it follows the mouse\n\n\npress r\nit turns 5 degrees clockwise\n\n\npress l\nit turns 5 degrees the other way\n\n\npress Shift with r or l\nit turns only 1 degree\n\n\nclick again\nyou put it down\n\n\n\nThe input is the costume to move. Leave it empty to move the sprite as it looks now. To move something you drew with the pen, first keep pen trails (from Pen) in a variable, and drop that variable in.\nIt reports a list: x, y and the direction. A direction of 90 means it was not turned. Compare them with the right place to see if the player got it.\nFor several shapes, use a sprite for each.",
     "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Sensing</span>"
-    ]
-  },
-  {
-    "objectID": "angles.html",
-    "href": "angles.html",
-    "title": "18  Angles and arc length",
-    "section": "",
-    "text": "18.1 Angle blocks under Pen\nTwo blocks in Snap!’s Pen section show the original definition of an angle, as a part of a circle, across several circles at once. Neither needs any other code: run it and it draws the picture.\nShowAngleDegree [60] degrees → [75] ↔︎ [25] ↻ [4] shows an angle in degrees: the arc as a share of the perimeter divided into 360 parts, and how many parts it covers on each circle. The inputs are the angle in degrees, the inner radius, the step in radius from one circle to the next, and the number of circles.\nShowAngleRadian [1.5] radian → [100] ↔︎ [25] ↻ [4] shows an angle in radians: the arc length as a ratio to the radius, on each circle. The inputs are the angle in radians, the inner radius, the step in radius and the number of circles. It also marks wherever the arc reaches a whole radius: for 1.5 it marks where it reaches 1 radian (arc length = radius) and then the remaining 0.5.",
-    "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
-    ]
-  },
-  {
-    "objectID": "angles.html#what-is-an-angle",
-    "href": "angles.html#what-is-an-angle",
-    "title": "18  Angles and arc length",
-    "section": "18.2 What is an angle?",
-    "text": "18.2 What is an angle?\nFormal, faith-based mathematics, in the Class X textbook, defines an angle as the figure formed when two straight lines meet at a common point, the vertex, with the space between those lines as the measure of the angle: the “corner” made by two intersecting lines.\nThe space between two lines does not seem very specific, does it? When two lines intersect they make four angles, taken as adjacent pairs. What exactly is one angle, then?\nNormal, fact-based mathematics uses an older definition, based on circles, not lines. An angle is the ratio of the length of an arc to its perimeter (in degrees, with the perimeter divided into 360 pieces), or the ratio of the length of the arc to its radius (in radians).\n\nLet us illustrate degrees with an example. Take a circle and cut it into 360 parts. What does half the circle correspond to? 180 parts. How about 1/6 of the circle? 360 ÷ 6 = 60 parts.\nTake a larger circle with the same centre, again cut into 360 parts. The parts are spaced further apart, because its perimeter is bigger. How many parts does 1/6 of the larger circle have? 60 parts again.\nThe number of parts an arc covers, as a share of the whole circle of 360 parts, is the degree. The points marking 60 parts on circles with the same centre all fall on a line, and this is why an angle is drawn with lines. Even with the formal definition, when an angle is drawn with two straight lines, an arc is drawn between them: a trace of the original definition.",
-    "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
-    ]
-  },
-  {
-    "objectID": "angles.html#exploring-arc-length",
-    "href": "angles.html#exploring-arc-length",
-    "title": "18  Angles and arc length",
-    "section": "18.3 Exploring arc length",
-    "text": "18.3 Exploring arc length\nThe picture of 360 pieces in a circle is in the Snap! project ArcLengthAngle. That project has three blocks.\nDrawCircle draws the reference frame below. Its inputs are the small tick step, the big tick step and the radius; it uses the sprite’s position as the centre of the circle. Turn ShowValue on to write the value of the big ticks.\n \nDrawArc draws an arc of a given length on a circle of a given radius, and writes the length next to the arc in the same colour as the arc.\n \nTry different radii and guess the length of the arc that goes all round the circle, the perimeter. As the circle grows, the perimeter grows in proportion. A diameter of 7 gives a perimeter of about 22 (22/7 ≈ 3.14, correct to two decimal places).\nAll circles are similar, so the rule of three estimates the perimeter of any circle. For a radius of 100, a diameter of 200: (7, 22, 200, ?)\n\\[\\frac{22 \\times 200}{7} \\approx 628.57\\]\nIn the same way we can find the diameter (and so the radius) from a perimeter. For a perimeter of 360: (22, 7, 360, ?)\n\\[\\frac{360 \\times 7}{22} \\approx 114.55\\]\nWhen the arc length equals the radius (arc length 100 with radius 100, or 150 with radius 150), the angle is always about 57.3 degrees, whatever the radius: this is 1 radian.\nDrawAngle takes an angle and a radius and shows the arc length you get, to build a sense of how arc length goes with radius.\n \nArc length and angle scale together, so the rule of three gives any other angle. An angle of 70° on a circle of radius 100 has an arc of about 122; for 100° on the same circle: (70, 122, 100, ?)\n\\[\\frac{122 \\times 100}{70} \\approx 174\\]",
-    "crumbs": [
-      "Operators, Sensing and Pen",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
+      "Checking and playing",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Making it a game: Sensing</span>"
     ]
   },
   {
@@ -604,7 +1330,7 @@
     "href": "version-history.html",
     "title": "Appendix A — Version history",
     "section": "",
-    "text": "A.1 numbers_v40.xml\nChanges to the library, newest first. The pictures in this book were taken at different versions, so some show older colours or block names.\nBaudhāyana triples. Baudhāyana triples [n] (Graphs and surds, next to show Yuktibhasha proof; added in v39 as pythagorean triples [n]) reports the first n primitive Pythagorean triples as lists of 5: a = m² − n², b = 2mn, c = m² + n², m, n.",
+    "text": "A.1 numbers_v40.xml\nChanges to the maths blocks, newest first. You do not need this to use the app. Older entries name blocks and colours as they were then.\nBaudhāyana triples. Baudhāyana triples [n] (Graphs and surds, next to show Yuktibhasha proof; added in v39 as pythagorean triples [n]) reports the first n primitive Pythagorean triples as lists of 5: a = m² − n², b = 2mn, c = m² + n², m, n.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
