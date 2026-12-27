@@ -1,244 +1,592 @@
 [
   {
-    "objectID": "dienes.html",
-    "href": "dienes.html",
-    "title": "1  Dienes blocks",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mathegramming App",
     "section": "",
-    "text": "1.1 Dienes blocks: numbers and expressions\nCan be used to explore the different functionality and copy from to start a project with a specific high-level function. In numbers_v16.xml the examples are split by block: dienes examples 1 to 9, integer examples 1 to 10, AP examples 1 to 7, show factors examples 1 to 11, show divisibility examples 1 to 5 and number grid examples 1 to 3 (each block is also in the scripts area).\nshow dienes (was show_dines_number)This block uses clones to represent the numbers visually from thousands, hundreds, tens and ones. The below picture shows 1104 - a thousand, a hundred and 4 ones, it is the number given in the above block and size can also be changed to the user preference. This block returns the list of clones that are used to show the number. The clones list is later used to delete the specific clones.\nIn numbers_v13.xml the pieces are drawn, all to one scale: a thousand is a purple cube, a hundred is a green flat layer of that cube, a ten is a blue rod lying flat and a one is an orange cube. The groups stand in one row in the order the number is written, and each digit is written under its group in the same colour. Hundreds stack up as layers and light grid lines show every cube, so the pieces can be counted (the dark outlines in the pictures were dropped in numbers_v14.xml).\nIn numbers_v13.xml the block is show dienes [444] step [auto] unit [20] at [ ] clear stage [ ]. Type a number to see it in one row. The inputs are unit (30 is the old size; 0 makes the picture as big as fits), at (the left end of the first floor line, as a list x, y; empty means where the sprite is) and clear stage. If the picture does not fit, it is made smaller and a message gives the unit used for 2 seconds. Typing two numbers is described in Dienes blocks: numbers and expressions.\nThe pictures below show the earlier version of this block, which used stored pictures of the pieces.\nThe example in the usage shows creating and deleting the clones (after 1 second).\nIn the example above, show dienes (a reporter function) - not only creates the number, but also returns the clones into the variable clones (or any name you choose).\nA loop is used a second later to delete all the clones.\nA more interesting example is also given when a hundred is converted into 10-tens (say unbundling for subtraction). In numbers_v13.xml show dienes does this by itself when taking away needs it: the hundred lifts off, moves over the tens and becomes ten tens (see the next part).\nHere is what the result looks like:\nType two whole numbers into show dienes: a + b, or a - b where the first is the bigger one (up to 9999). The working is shown in three rows, as on paper: the first number, the second number and the answer. The written working stands on the right in the same colours: thousands purple, hundreds green, tens blue, ones orange.\nColumn by column. The answer is built from the ones. In taking away, when a column has too few pieces, a piece of the next column lifts off, moves over and becomes ten (cascading through zeros, as in 3000 − 444); the old digits are struck through in red and the new ones written above (3 14). The pieces left after taking away move down into the answer row. In adding, the pieces of both rows move down; ten of a kind bundle into one of the next size, which waits on top of the next column as a carry (+1). Pieces already used stay as faint outlines, so the working can be read.\nSteps. step 0 shows the question: the two numbers, with the answer row empty; it reports the number of steps (columns) and the answer. step auto does every column. step 1, 2, 3 or 4 does that column only, ones first: calling it again with the same two numbers and the next step carries on from where it was, so a script can step through (444 - 253 has three steps). A column whose earlier columns are not on the stage yet is drawn up to the column before first. The sets are kept in the global variable dienes sets (visible in the Variables palette); a set whose blocks were deleted, for example by the red stop sign, is dropped, so show dienes starts again cleanly.\nThe estimate way. Take away the parts yourself, each time from the answer: 444 - 200 gives 244, then 244 - 50, then 194 - 3 (dienes examples 7).\nWhat it reports. A list of pairs. item [result] of it is the number in the answer row so far (the number itself when one number is typed); item [thousands], [hundreds], [tens] or [ones] of it is the list of those blocks, so a script can count, check or move them.\nSeveral sets and reuse. Each call draws at its own position, so two numbers can stand side by side. clear stage clears drawings and old blocks, except a set whose answer is the first number of the new expression: that set is reused, and its answer moves up to become the first row. 191 + 20 after 444 - 253 carries on with the same blocks.",
+    "text": "Introduction\nWhen you have an environment like Polypad to play with visual manipulatives, why use Snap! for visualization? In essence, what can you do in Snap! that can’t be done in Polypad?\nOf course, programming also helps you think logically and improves problem-solving and debugging. The longer you stay with a problem meaningfully, the deeper the learning and insights you develop about the problem and about programming.\nTo make building projects easier you don’t have to start from Scratch (pun intended). The library numbers_v40.xml has many helpful blocks that you can use. This book is the guide to those blocks.",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "Introduction"
     ]
   },
   {
-    "objectID": "dienes.html#dienes-division-numbers_v24.xml",
-    "href": "dienes.html#dienes-division-numbers_v24.xml",
-    "title": "1  Dienes blocks",
-    "section": "1.2 Dienes division (numbers_v24.xml)",
-    "text": "1.2 Dienes division (numbers_v24.xml)\nType a / b (or a ÷ b) into show dienes: a is a whole number up to 9999 and b is the number of people, from 1 to 99. The blocks of a are shared place by place from the largest. A place that cannot be shared by b is unbundled into the next smaller place (1 thousand becomes 10 hundreds). Each person gets the same number of blocks; what is left is unbundled again, and the last leftover stays as the remainder. Only one person’s share is drawn, in the box below, with a row of dots for the people. The written side on the right is \\sh{a/b}{step}, the same long division as in write math; its rows build up, nothing is hidden. step 0 shows the question, 1, 2, 3 and 4 show that step (one for each digit of a), auto goes through them with a 1-second pause. The stage is cleared before each step; at is the top left of the picture. It reports answer, remainder and number of steps.\n\nMessages: two numbers only, with + or -; whole numbers from 0 to 9999; the first number must be the bigger one to take away; the answer must be 9999 or less.\nThe older move blocks (unbundle one from, bundle ten in, take away [n] from [column], take away [n], add [n] to [column], simplify dienes, is simplified, dienes digits, show subtraction, show addition, clone in [list] with costume and show dienes number) were removed in numbers_v13.xml: show dienes does all of this by itself.\nshow decimal (was show3decdigits) which takes as an input a number with 3 digits after the decimal point and shows it on a number line. In the example shown we look at 2.547. Leave at empty to start where the sprite is, or give it a list x, y; length and size set the width of the lines and the size of the numbers. The lines joining one number line to the next are grey.\n\nFor 2.5, split length between 2 and 3 in 10 pieces, 2.5 is at the fifth division.\nFor 2.54, zoom in and split the length between 2.5 and 2.6 in 10 pieces, 2.54 is at the fourth division.\nFor 2.547, zoom in and split the length between 2.54 and 2.55 in 10 pieces, 2.547 is at the seventh division.",
+    "objectID": "index.html#loading-the-library",
+    "href": "index.html#loading-the-library",
+    "title": "Mathegramming App",
+    "section": "Loading the library",
+    "text": "Loading the library\nnumbers_v40.xml is a library file, not a project. To use it, open Snap! 12 (a new project or one of your own), choose File ▸ Import… and pick numbers_v40.xml, or drag the file onto Snap!. (File ▸ Open would replace your project instead.) A project that uses the blocks must contain them, so import the library into it before you save.\nThe library adds five sections to the palette, beside the regular ones in Snap!:\n\n\n\n\n\n\n\nSection\nBlocks\n\n\n\n\nNumbers\nnumber example, write math, show dienes, draw number grid, show integers, show staircase, AP, show AP sum\n\n\nFactors\nshow factors, show factor circles, show divisibility, show common multiples, show HCF and LCM cuboid\n\n\nFractions\ndraw fraction and the blocks that go with it\n\n\nDecimals and percent\nshow decimal, fill bar, bar value\n\n\nGraphs and surds\nplot, plot trace, plot zoom, drawing tools, drawing point, show Yuktibhasha proof, Baudhāyana triples\n\n\n\nA few blocks sit in Snap!’s own sections: HCF of, LCM of, is and ruleof3 in Operators; ask until answer is and pick up and place in Sensing; and the angle blocks in Pen.\nThe Dienes blocks keep a variable called dienes sets. It comes with the library, like the other hidden variables, so you do not make it yourself. Blocks that are only used inside other blocks are hidden from the palette; edit a visible block to see and change them.",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Dienes blocks</span>"
+      "Introduction"
     ]
   },
   {
-    "objectID": "integers.html",
-    "href": "integers.html",
-    "title": "3  Integers and staircases",
-    "section": "",
-    "text": "3.1 Integers step by step: show integers\ninteger number line (was integerNumberLine) allows integers to be looked at on the number line. Another visualization that is very useful to understand and make projects with integers. It takes the input as a list which is a range e.g. (-8, 8) and a step size e.g. 1 on the number line. at (a list x, y), width and size say where the line goes and how big its numbers are. With at empty the line starts at (−220, 0) as before; the numbers are now size 16.\nThis is a reporter function and returns important information regarding the number line which can be used by other functions. This creates the following number line.\nThe two functions tiled to this are\ninteger go to (was integer_goto) - takes input as a list with axis information (e.g. axis_list) and moves to a specific point on the axis.\ninteger jump (was integer_jump) - takes an input as a list with axis information (e.g. axis_list) and makes jumps (positive or negative) from the current position.\nThe example gives a sample of putting these all together\nThis will create the integer number line then go to integer 4 and take -2 steps and end in 2. Try it out.\nshow integers [2 - (3 - 5)] step [auto] pause [1.5] secs subtract by [take away] show [tokens] size [24] at [ ] clear stage [✓] shows an integer expression as red tokens (+) and black tokens (−), as arrows on a number line, or both, and works it out one step at a time. Brackets are worked out first, innermost first. A bracket around a single number, such as (−2), is just that number; other brackets are drawn as a brown box. The whole expression stays on the stage; tokens that go fade first, then vanish. Whole numbers up to 50; run it in the number_image sprite, whose costumes are the tokens.\nsubtract by. take away reads every minus as remove. When there are not enough tokens to remove, zero pairs are added first: a red and a black, worth 0, drawn faded with 0 on them. Then the tokens are removed; each zero pair that was used leaves its other colour behind. flip turns the tokens after a minus over, red to black and black to red, and the minus becomes a plus; then red and black tokens pair off as zero pairs and go.\nshow. tokens, number line or both. On the number line a red arrow walks right and a black arrow walks back; a new row starts when the direction changes, and a thin line joins the rows. remove walks back along what it removes, so a box marked remove is walked turned round and the walk always ends at the answer, the red dot. Zero pairs are not drawn on the line, so the line changes only when the expression does. Below: the start, step 2 and step 4 of 2 - (3 - 5).\nstep and what it reports. step 0 shows the question: the expression as tokens, nothing worked out. auto plays every step, waiting pause seconds between them; 1, 2, 3… plays that step only, from the picture of the step before. The block reports a list of pairs: item steps of it is the list of step captions, item number of steps of it is how many there are, and item result of it is the answer. A script can loop over the steps and show one at a time. A too long picture is made smaller, with a 2-second message; a step number past the end shows the answer and says how many steps there are.\nMultiplication of Integers can be shown on the number line, but a more interesting way of visualizing multiplication of integers is with a staircase going up or down, indicating one negative number and going forward or back on it, indicating the second number of multiplication.\nmake staircase (was stair_make) is a function that receives a range as input e.g. (-15, 15) and a corresponding step e.g. 3 that takes it up from -15 to 15. It is a reporter function that returns information about the stairs to it can be used it other functions. Hidden in numbers_v18.xml: use show staircase (below). at (a list x, y), width and height set the box it fills; with at empty it fills the stage as before. The fill is now pale so the step numbers are easy to read.\nThis looks like\nstaircase go to (was stair_go) allows it to go to any step of choice directly e.g. 0 as starting point. The function takes the input as a list with info about the steps (e.g. step_list).\nstaircase one step (was stair_1step) can take on step forward or back. The function takes an input as a list of info about steps (e.g. step_list) and a boolean that says go forward 1 step or go back one step.",
+    "objectID": "index.html#examples",
+    "href": "index.html#examples",
+    "title": "Mathegramming App",
+    "section": "Examples",
+    "text": "Examples\nThe first block in Numbers, number example [topic] [number], runs a working example of any topic. The numbers go up to:\n\n\n\nTopic\nExamples\n\n\n\n\nnatural number\n1 to 40\n\n\nwrite math\n1 to 32\n\n\ninteger\n1 to 17\n\n\nfactors\n1 to 24\n\n\nfractions\n1 to 19\n\n\nplot\n1 to 9\n\n\nfill bar\n1 to 10\n\n\ndrawing tools\n1 to 7\n\n\n\nA number that is too big shows the range. Right-click a block an example uses and choose help, or edit number example to see the script. This gives you a chance to see each block in one context, and to copy from it when you start a project or game of your own.\nThis guide covers the higher-level blocks. If you need something a little different, edit a block and you will find lower-level blocks inside that you can change.",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Integers and staircases</span>"
+      "Introduction"
     ]
   },
   {
-    "objectID": "factors.html",
-    "href": "factors.html",
-    "title": "5  Factors, HCF and LCM",
-    "section": "",
-    "text": "5.1 Prime factor circles\nA prime factor circle is a ring cut into equal parts, one part for each prime factor: 12 = 2 × 2 × 3 has three parts. 2 is gold, 3 teal, 5 indigo, 7 rose and every bigger prime grey; a prime is a whole ring. The parts are equal because they count the factors; they do not show their sizes. Multiplying puts parts together and dividing takes them away, so the circles show common factors, HCF, LCM and cancelling at a glance. (The idea comes from the prime factor circles of Polypad; these blocks have their own colours and drawing.)\ndraw factor circle [12] size [70] show primes [✓] at [ ] (hidden in numbers_v18.xml: show factor circles [13] draws one number) draws one circle, the parts in prime order clockwise from 12 o’clock. Tick show primes to write each part’s prime on it. size is the width (70); at is the centre as a list x, y, or empty for the sprite’s position. Reports the list of prime factors. Whole numbers from 1 to 999999.\nshow factor circles [HCF of 12, 18] size [70] show primes [✓] at [ ] clear stage [✓] draws a question about factors, written the way it is said. * and x also mean ×; / and : also mean ÷. Whole numbers from 1 to 9999.\nHCF of 12, 18 and LCM of 16, 24. Each number is drawn with its primes written under it. For HCF the parts every number has are marked with a dark arc, and the HCF is drawn from them (6). For LCM every prime is taken as many times as the number that has the most of it, and those parts are marked (four 2s from 16, one 3 from 24: 48). Two or more numbers.\n× and ÷ with brackets. The expression is drawn as circles, then line by line: the innermost bracket is worked out first, then all the parts come together. (3 × 4) × 5 and 3 × (4 × 5) end in the same circle. With ÷ the answer is drawn as a fraction, a top circle over a bottom circle, with the parts they share faded because they cancel; if the bottom has parts left the answer stays a fraction (30 ÷ 4 = 15/2).\nA common factor in a sum. For a sum of products such as 3 × 5 + 3 × 4, the first line marks the parts all the terms share. The second line takes them out: 3 × (5 + 4) = 3 × 9 = 27. The bracket is added as numbers first, because adding does not keep factors: 5 and 4 share no part, but 5 + 4 = 9 = 3 × 3. Below on the right: show factors 36 as prime circles.\nWhat it reports. A list of pairs: item result of it is the answer (a fraction as text, such as 15/2) and item primes of it is its prime factors. A picture that does not fit is made smaller, with a 2-second message.\nMessages: HCF and LCM need two or more numbers; whole numbers from 1 to 9999; a sum must be a sum of products (no ÷ or brackets in it); brackets must match; any other character is named so it can be fixed.",
+    "objectID": "index.html#how-the-blocks-behave",
+    "href": "index.html#how-the-blocks-behave",
+    "title": "Mathegramming App",
+    "section": "How the blocks behave",
+    "text": "How the blocks behave\n\nWhere and how big. Drawing blocks have an at input that takes a position: a list x, y, for example from Snap!’s position block. Leave it empty to draw where the sprite is. Most also have a size input and a clear stage box.\nSteps. Blocks that work in steps have a step input. auto plays every step; 0 shows the question only and reports the number of steps and the answer; a number plays that one step, from the picture of the step before, so a script can call 1, 2, 3 in turn.\nMessages. When a block cannot do what it is asked, a message shows for 2 seconds and nothing changes. A picture too big for the stage is made smaller, with a 2-second message giving the size used.\nPlace colours. Everywhere in the library, thousands are purple, hundreds green, tens blue and ones orange; tenths and hundredths are lighter shades.",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Factors, HCF and LCM</span>"
-    ]
-  },
-  {
-    "objectID": "factors.html#factors-as-rectangles",
-    "href": "factors.html#factors-as-rectangles",
-    "title": "5  Factors, HCF and LCM",
-    "section": "5.2 Factors as rectangles",
-    "text": "5.2 Factors as rectangles\nshow factors [12] unique [✓] labels [ ] as [rectangles] size [12] at [ ] clear stage [✓] draws the factors of a whole number from 1 to 100 as tokens in rectangles of rows and columns, one rectangle for each way of making the number: 12 gives 1 × 12, 2 × 6 and 3 × 4. Tick unique to show each pair once; untick it to also show 4 × 3, 6 × 2 and 12 × 1. It reports the list of pairs, rows then columns.\nSmall gaps between the tokens show the prime factors, and a coloured bracket under the columns and beside the rows shows the first split (2 orange, 3 blue, 5 green, 7 purple, larger primes red); a side that is a prime has one bracket. Each rectangle has its rows × columns written under it. Tick labels to write how each side is made (6 = 3 groups of 2). A side longer than 20 tokens shows the first 8 tokens, three dots and the last 8.\nsize is the size of a token (12); if the rectangles do not fit, they are made smaller and a message gives the size used for 2 seconds. at is the top left of the picture, as a position; empty means the top left of the stage. Other numbers give the message give a whole number from 1 to 100. The sprite is hidden after drawing.\n\n\nas prime circles (numbers_v15.xml). as chooses rectangles (the pictures above) or prime circles: the number and each pair of factors are drawn as prime factor circles (see Prime factor circles in ShowNumbers), so you can see that the parts of the two circles of a pair together are the parts of the number. labels is not used for circles; size 12 gives circles about 60 wide (show factors examples 3).",
-    "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Factors, HCF and LCM</span>"
-    ]
-  },
-  {
-    "objectID": "factors.html#hcf-and-lcm-numbers_v17.xml-in-fractions-from-numbers_v18.xml",
-    "href": "factors.html#hcf-and-lcm-numbers_v17.xml-in-fractions-from-numbers_v18.xml",
-    "title": "5  Factors, HCF and LCM",
-    "section": "5.3 HCF and LCM (numbers_v17.xml; in Fractions from numbers_v18.xml)",
-    "text": "5.3 HCF and LCM (numbers_v17.xml; in Fractions from numbers_v18.xml)\nshow common multiples [4, 6, 10] step [auto] pause [1] secs at [ ] clear stage [✓] (ShowNumbers) shows the multiples of two or more numbers as rows of beads, one row for each number and one bead for each 1: the beads come in groups of the number (4 beads for 4), in that number’s own colour, dark and bright in turn, with the multiples written under the ends of the groups. A red line marks where all the rows first end together: the LCM. When the LCM is big the rows carry on below, so the beads stay big enough to see. step 0 only reports; auto draws the rows one after another; 1, 2, 3 draws up to that row. It reports the number of steps and the LCM.\n\nLCM method [300, 600] factors [ ] step [auto] pause [1] secs at [ ] clear stage [✓] (Numbers) divides all the numbers by a factor they share, row by row, like a ladder. Give your own factors in order in factors, or leave it empty: it divides by 100 or 10 first when all the numbers end in zeros, otherwise by the largest common factor up to 11, and stops when the bottom row shares no factor. The HCF is the factors on the left multiplied; when no two numbers on the bottom row share a factor, the LCM is the left side times the bottom row. It reports the number of steps, the factors, the HCF and the LCM.\n\nshow HCF and LCM cuboid [18] [12] size [20] at [ ] clear stage [✓] (ShowNumbers) draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with the same height, the HCF 6, and the smallest box with an 18 face and a 12 face, 3 × 2 × 6 = 36: the LCM, each face times the other’s missing side. It reports the HCF and the LCM.",
-    "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Factors, HCF and LCM</span>"
+      "Introduction"
     ]
   },
   {
     "objectID": "write-math.html",
     "href": "write-math.html",
-    "title": "6  Writing mathematics",
+    "title": "1  Writing mathematics",
     "section": "",
-    "text": "6.1 Multiplication and division with \\sh (numbers_v23.xml)\nwrite math [3/4 + 2 3/4 = 3 1/2] size [20] width [ ] at [ ] (numbers_v17.xml; replaces write wrapped, write fraction, write expression and write number) writes text and mathematics at at, a position (a list x, y), or, when at is empty, from where the sprite is; the sprite’s y is the line the numbers sit on, and the sprite ends after the last thing written, so the next write carries on. width (empty: to the right edge of the stage) starts a new line at a space.\nText is the default; put equations between $ signs. A mark works on the next number or word, and { } groups anything longer. The table lists every mark; write math examples 1 to 15 show them on the stage.\nwrite number (hidden in numbers_v17c.xml). write math does it: [605] colours each digit by its place, and [615]{10} or [12]{H} writes the whole number in one place’s colour (615 tens, 12 hundreds). Place labels are not written.\nis [13] [prime ▾ / square / cube / recurring decimal] (numbers_v18.xml, in Operators; replaces is prime) reports true or false. prime: a whole number from 2 whose only factors are 1 and itself. square: a whole number times itself (49). cube: a whole number times itself three times (27). recurring decimal: a fraction such as 1/3 whose decimal never ends (3/8 = 0.375 ends, so false: in lowest terms its bottom has only 2s and 5s), or a decimal such as 0.142857142857, judged by its repeating digits.\nwrite expression (was expression) is a snap function that modifies the write function to include a power by preceding it with a ‘^’. Removed in numbers_v17c.xml: write math writes powers, 88^{23}.\nThe roman numeral of (was deci2roman) is a reporter block that converts the Decimal numbers into Roman numbers. It needs a whole number from 1; other inputs give a message.\nThe roman multiplication steps (was romanMulti) is a reporter block that offers the algorithm that roman multiplication uses with decimal numbers.\nThe show roman multiplication (was roman multiplication stepsTable) is a command block that uses the romanMulti (reporter) and creates a table of roman numeral multiplications. Each column is as wide as its longest entry.\nsquare short cut (was twoDigitSquareMethod) is a snap function in the numbers library for you to practice and see if your result is correct. In numbers_v17c.xml it has at [ ]: a position (a list x, y) to start from; empty is the sprite’s position. In numbers_v22.xml it is drawn by write math \\sh{47^2} and works for numbers from 10 to 999.\nHow the short cut works (numbers_v22.xml). For 47, the first row is the squares of the digits as pairs: 16 | 49 (4² = 16 hundreds, green; 7² = 49 ones, orange). Under it comes 2 × 4 × 7 = 56, shifted one place, so it is 56 tens (blue). Adding the columns from the right, the carries are written small and red on top of the first row, and the answer 2209 is coloured digit by digit. For three digits, 123: 01 | 04 | 09, then 2bc = 12 shifted one place, 2ac = 6 shifted two and 2ab = 4 shifted three: 15129. Each part keeps the colour of its place until it is added up.\n\\sh{102x32} writes 102 over × 32 and one row for each digit of 32 that is not 0: 204 (102 × 2) and + 3060 (102 × 30), then the answer 3264. The carries of each row are written small and red on top of the first number, the first row’s nearest; once a later row is written, the earlier carries are crossed out. The carries of the adding go on top of the first row. Numbers up to 999 × 999.\n\\sh{1210/12} writes a long division: the divisor, the bracket and the dividend, with the quotient on top, each digit over its place. A place too small to share is turned into the next place (1 thousand becomes 10 hundreds: a small red 1 before the next digit). Each place then has two rows: what is shared (12) and what is taken away (− 12), with a line under them; what is left is carried into the next place. The last row is the remainder, and the final line is 1210 ÷ 12 = 100 r 10. The divisor can be up to 99.\nAdd a star for notes: \\sh*{1210/12} writes 1 Th = 10 H, 1 × 12, 1 T = 10 O, 0 × 12 and remainder 10 beside the rows; \\sh*{42^2} writes 4² | 2² and 2 × 4 × 2; \\sh*{42^3} writes 4³ | 2³, 3 × 4 × 2² and 3 × 4² × 2. Add a second bracket to draw only up to a step: in a square or a cube each row is a step and the answer is the last; in a multiplication each row is a step; in a division each place is a step, so \\sh{1210/2}{1} turns the thousand into hundreds, {2} shares the hundreds and {3} the tens.",
+    "text": "1.1 write math\nwrite math [3/4 + 2 3/4 = 3 1/2] size [20] width [ ] at [ ] writes text and mathematics at at, a position (a list x, y), or, when at is empty, from where the sprite is. The sprite’s y is the line the numbers sit on, and the sprite ends after the last thing written, so the next write math carries on. width (empty: to the right edge of the stage) starts a new line at a space; \\n in the text starts a new line at the same left edge as the first.\nText is the default; put equations between $ signs. A mark works on the next number or word, and { } groups anything longer. The table lists every mark; number example [write math] 1 to 15 shows them on the stage.\nPlace colours. [605] colours each digit by its place, and [615]{10} or [12]{H} writes the whole number in one place’s colour (615 tens, 12 hundreds). Place labels are not written.",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Writing mathematics</span>"
+      "Numbers",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
     ]
   },
   {
-    "objectID": "write-math.html#roman-numerals-with-sh-numbers_v24.xml",
-    "href": "write-math.html#roman-numerals-with-sh-numbers_v24.xml",
-    "title": "6  Writing mathematics",
-    "section": "6.2 Roman numerals with \\sh (numbers_v24.xml)",
-    "text": "6.2 Roman numerals with \\sh (numbers_v24.xml)\n\\sh{roman 34} writes XXXIV and \\sh{roman 23×45} draws the old Roman way of multiplying: halve the left number and double the right one, row by row, and strike out the rows whose left number is even; the rows not struck add up to the answer. The numerals are not coloured, because they have no place value. A single number can be from 1 to 3999; the multiplication takes numbers up to 999. The three Roman blocks that did this before (roman numeral of, roman multiplication steps, show roman multiplication) are hidden in this version; \\sh calls them.\n \nYou can of course make a project out of it that lets people practice with squares and if they get it incorrect you can show the result.\ncube short cut (was twoDigitCubeMethod) is a snap function in the numbers library for you to practice and see if your result is correct. In numbers_v17c.xml it has at [ ] as well. In numbers_v22.xml it is drawn by write math \\sh{47^3}, for numbers from 10 to 99: for 10a + b the first row is a³ and then b³ as three digits (64 | 343), then 3ab² shifted one place (588) and 3a²b shifted two (336), added with the carries on top: 103823. The answer keeps its zeros, so 42³ is 74088.\n \nYou can of course make a project out of it that lets people practice with cubes and if they get it incorrect you can show the result.\nTwo functions have been added for including the Indian Mathematics rule-of-3 to have (known, known result, wish, and to find wish result) e.g., known 5 mangoes is Rs.25, 7 mangoes is how much is written as (5, 25, 7, ?) and solved as 25x7/5 = 35.\nwrite rule of 3 [question] (was ruleof3Question) takes the three input numbers and the font size. In numbers_v17c.xml one block does both: write rule of 3 [question ▾ / answer] [12] [34] [22] direct [✓] all in one [ ] size [22] at [ ]; question writes the question, answer the working and the answer.\nwrite rule of 3 [answer] (was ruleOf3Solution) takes the three inputs, whether it is direct or inverse proportionality (True is direct False is indirect), font size to write in, and whether the results have to have all cancellations done together or in steps as lower equivalent fractions.\n\nThe result produced is shown below:\n\nVisual examples of rule-of-3 are available in numbers examples. In numbers_v15.xml there are 10 examples; 8, 9 and 10 use show factors.\nThis visual examples of rule-of-3 uses the fact that all circles are similar. By knowing the core circle 7 has a perimeter of around 44 we can use the rule-of-3 to find the perimeter of other circles. This shows the visual for a circle of radius 21.\n\nThe function used is circle which takes radius and a scaling factor along with the center to draw a circle.\nThe function arcAlongCircle allows to draw any arc length on a circle, here we use the perimeter of the circle of radius 7 to show that three of them can fit on the circle with radius 21. The Example_of_Numbers has this example.\n\nThe second example is - similar scaled triangles. Here we use the functions triangle90 and dimension to draw and put dimensions on the triangle. We can visually see what the rule of three is allowing us to calculate.\n\nAnother example - Angle and arclength. For a given angle the arc length scales with radius",
+    "objectID": "write-math.html#write-math",
+    "href": "write-math.html#write-math",
+    "title": "1  Writing mathematics",
+    "section": "",
+    "text": "You type\nIt writes\nWhere\n\n\n\n\nthe sum is 7\nplain text\noutside $ $ (the default)\n\n\n$2x + 3y = 7$\n2𝑥 + 3𝑦 = 7: between $ signs letters are variables, in a maths font\nstarts and ends maths\n\n\n$A = \\t{length} * \\t{width}$\n𝐴 = length × width: \\t{ } writes words\ninside $ $\n\n\n3/4\na fraction, 3 over 4 (no spaces around /)\nboth\n\n\n2 3/4\na mixed number\nboth\n\n\n3/4 / 4/5\n3/4 ÷ 4/5 (spaces around /)\nboth\n\n\n{3+4}/7\n3+4 over 7; braces group and are never written\nboth\n\n\n{(3+4)}/7\n(3+4) over 7, brackets shown\nboth\n\n\n$x/2$ ${a+b}/c$\n𝑥 over 2, 𝑎+𝑏 over 𝑐\ninside $ $\n\n\nkm/h\nkm/h: a slash between words stays a slash ({km}/h stacks)\noutside $ $\n\n\n2^3 10^12\n2³, 10¹²: ^ raises the whole next number or word\nboth\n\n\n2^{n+1}\n2 to the n+1: { } for more than one piece\nboth\n\n\nx_1 101_2\nx₁, 101₂: _ writes below\nboth\n\n\n3 * 4\n3 × 4\nboth\n\n\n5 - 2\n5 − 2 (a real minus sign)\nboth\n\n\n~12 ~{12 hundreds}\n12 struck out with a red line\nboth\n\n\n(1/2 + 3/4) * 4\nround brackets that grow to fit what is inside\nboth\n\n\n\\[1/2 + 1\\] \\{x\\}\nsquare and curly brackets that grow to fit\nboth\n\n\n$[a + b] * 2$\n[𝑎 + 𝑏] × 2: plain square brackets\ninside $ $\n\n\n[605] [4.56]\neach digit in its place colour\noutside $ $\n\n\n[615]{10} [12]{H}\nthe whole number in that place’s colour: 615 tens, 12 hundreds ({1}, {10}, {100}, {1000}, {0.1}… or O, T, H, Th, t, h, th)\noutside $ $\n\n\n[12 hundreds] [1 ten]\nthe number and the word in that place’s colour\noutside $ $\n\n\n\\sqrt 16 \\sqrt {x^2}\n√16: a root over the next number or { }\nboth\n\n\n\\cbrt 27 \\sqrt[4]{16}\n∛27, and a root with any index\nboth\n\n\n0.\\bar 3\n0.3 with a bar over the 3\nboth\n\n\n0.\\dot 3\n0.3 with a dot over the 3 (recurring)\nboth\n\n\n\\$5 \\^ \\~ \\/ \\[\nthe mark itself: $5, ^, ~, /, [\nboth\n\n\nit costs $5\na single $ with no partner is written as it is\noutside $ $\n\n\n&gt;= &lt;= != =&gt;\n≥ ≤ ≠ ⇒ (typed shortcuts; \\gte \\lte \\becomes also work)\nboth\n\n\n\\union \\intersection \\symmetric\n∪ ∩ △\nboth\n\n\n\\in \\notin \\subset \\empty\n∈ ∉ ⊂ ∅\nboth\n\n\n\\N \\Z \\Q \\R\nℕ ℤ ℚ ℝ\nboth\n\n\n\\therefore \\because\n∴ ∵\nboth\n\n\n\\pm \\approx \\pi \\infinity \\deg \\to \\iff\n± ≈ π ∞ ° → ⇔\nboth\n\n\n\\alpha \\beta \\theta\nα β θ\nboth\n\n\n\\f{sin}{x} \\f{HCF}{12, 18}\nsin(x), HCF(12, 18): any name upright, the rest in brackets that grow\nboth\n\n\n\\color{red}{5} \\color{tens}{30}\nin that colour: red, blue, green, orange, purple, grey, black, or a place name\nboth\n\n\n\\box{x = 7}\nthe expression in a box\nboth\n\n\n\\abs{-3}\n|−3|, bars that grow\nboth\n\n\n\\matrix{1, 2; 3, 4}\na matrix in tall square brackets: commas between items, ; between rows\nboth\n\n\n\\d{3.14159}{2}\n3.14: rounded to that many decimals; zeros at the end are dropped (\\d{2.5}{2} is 2.5)\nboth\n\n\n2:3 :: 4:6\n2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in $ $)\nboth\n\n\n4\\carry{1}7 6\\borrow{1}2\na small red carried digit, a small blue borrowed digit\nboth\n\n\n\\cancel{2}\n2 with a red diagonal stroke, for cancelling\nboth\n\n\nfirst\\\\second\na new line\nboth\n\n\n\\t{\\sqrt}\n\\sqrt: \\t{ } writes anything exactly as typed\nboth\n\n\n\\sh{…}\nworked methods: see Worked methods with \\sh\nboth",
     "crumbs": [
-      "Numbers and patterns",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Writing mathematics</span>"
+      "Numbers",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
+    ]
+  },
+  {
+    "objectID": "write-math.html#sec-sh",
+    "href": "write-math.html#sec-sh",
+    "title": "1  Writing mathematics",
+    "section": "1.2 Worked methods with \\sh",
+    "text": "1.2 Worked methods with \\sh\n\\sh{ } inside write math draws a worked method, coloured by place. Add a star, \\sh*{ }, for grey notes beside each row. Add a second bracket to draw only up to a step: \\sh{1210/2}{2}, \\sh{47^2}{1}. Without it everything is drawn. number example [write math] 16 to 32 show these forms.\n\n\n1.2.1 Squares and cubes\n\\sh{47^2} draws the short cut for a square (10 to 999) and \\sh{47^3} the short cut for a cube (10 to 99), in rows under the line with the answer.\nHow the square works. For 47, the first row is the squares of the digits as pairs: 16 | 49 (4² = 16 hundreds, green; 7² = 49 ones, orange). Under it comes 2 × 4 × 7 = 56, shifted one place, so it is 56 tens (blue). Adding the columns from the right, the carries are written small on top of the first row, and the answer 2209 is coloured digit by digit. For three digits, 123: 01 | 04 | 09, then 2bc = 12 shifted one place, 2ac = 6 shifted two and 2ab = 4 shifted three: 15129. Each part keeps the colour of its place until it is added up.\nHow the cube works. For 10a + b the first row is a³ and then b³ as three digits (64 | 343 for 47), then 3ab² shifted one place (588) and 3a²b shifted two (336), added with the carries on top: 103823. The answer keeps its zeros, so 42³ is 74088.\n\\sh*{42^2} writes the notes 4² | 2² and 2 × 4 × 2; \\sh*{42^3} writes 4³ | 2³, 3 × 4 × 2² and 3 × 4² × 2. In a square or a cube each row is a step and the answer is the last.\n\nYou can make a project out of these that lets people practise squares and cubes, and shows the working when they get one wrong.\n\n\n1.2.2 Multiplication and long division\n\\sh{102x32} writes 102 over × 32 and one row for each digit of 32 that is not 0: 204 (102 × 2) and + 3060 (102 × 30), then the answer 3264. The carries of each row are written small on top of the first number, the first row’s nearest; once a later row is written, the earlier carries are crossed out. The carries of the adding go on top of the first row. Numbers up to 999 × 999. Each row is a step.\n\\sh{1210/12} writes a long division: the divisor, the bracket and the dividend, with the quotient on top, each digit over its place. A place too small to share is turned into the next place (1 thousand becomes 10 hundreds: a small 1 before the next digit). Each place then has two rows: what is shared (12) and what is taken away (− 12), with a line under them; what is left is carried into the next place. The last row is the remainder, and the final line is 1210 ÷ 12 = 100 r 10. The divisor can be up to 99. Each place is a step, so \\sh{1210/2}{1} turns the thousand into hundreds, {2} shares the hundreds and {3} the tens.\n\\sh*{1210/12} writes 1 Th = 10 H, 1 × 12, 1 T = 10 O, 0 × 12 and remainder 10 beside the rows.\n\n\n\n\n1.2.3 Short division, integers and fractions\n\\sh{inplace 1210/2} divides on the digits: the quotient digits are written above the digits they come from, in place colours. The carry is a small digit at the top left of the digit it moves to, in that digit’s place colour; a carried digit is struck off, and at the end the divisor is struck and a 1 written beside it. The divisor has one digit (a larger one shows the long division).\n\\sh{int 3x(-2)} multiplies integers as repeated addition: 0 + (−2) + (−2) + (−2) = −6, with negative terms in red.\n\\sh{5/12+7/18} (and minus) finds the largest common factor up to 11 with the LCM ladder, then the big X (numerators, green) and the small x (denominators, blue). Steps 1 to 6 are the ladder, the denominator, the numerators, the sum, the result and the simplest form. With a common factor, 5 is joined to 3 and 7 to 2 (green), and the 12 to the 3 by a dashed blue line.\n\n\n\n1.2.4 Rule of 3 and the LCM ladder\nThe rule of 3 from Indian mathematics has three known numbers and finds the fourth: if 5 mangoes cost Rs 25, how much do 7 cost? It is written (5, 25, 7, ?) and solved as 25 × 7 / 5 = 35.\n\\sh{ruleof3 5 40 8 direct=true} writes the rule of 3. The question is in two colours (1st and 3rd numbers blue, 2nd and the answer orange). Step 0 is the question, steps 1, 2 and 3 add the working one stage at a time, and auto (the default) writes the whole working; the cancelled numbers keep their colour. direct=false is inverse proportion. To check an answer in a script, use the ruleof3 reporter in Operators (Chapter 16).\n\n\\sh{lcm 12 18 24 factors=2,3} draws the ladder of divisions: all the numbers are divided by a factor they share, row by row. factors is optional; without it the ladder divides by 100 or 10 first when all the numbers end in zeros, otherwise by the largest common factor up to 11. The HCF is the factors on the left multiplied; when no two numbers on the bottom row share a factor, the LCM is the left side times the bottom row.\n\n\n1.2.5 Roman numerals\n\\sh{roman 34} writes XXXIV, and \\sh{roman 23×45} draws the old Roman way of multiplying: halve the left number and double the right one, row by row, and strike out the rows whose left number is even; the rows not struck out add up to the answer. The numerals are not coloured, because they have no place value. A single number can be from 1 to 3999; the multiplication takes numbers up to 999.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Writing mathematics</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html",
+    "href": "dienes.html",
+    "title": "2  Dienes blocks",
+    "section": "",
+    "text": "2.1 Showing a number\nshow dienes [444] step [auto] unit [20] at [ ] clear stage [ ] shows a number as Dienes pieces, drawn all to one scale: a thousand is a purple cube, a hundred is a green flat layer of that cube, a ten is a blue rod lying flat and a one is an orange cube. The groups stand in one row in the order the number is written, and each digit is written under its group in the same colour. Hundreds stack up as layers and light grid lines show every cube, so the pieces can be counted.\nThe pieces are clones, so they are objects that a script can move, count or delete. The inputs are unit (the size of one cube; 0 makes the picture as big as fits), at (the left end of the first floor line, as a list x, y; empty means where the sprite is) and clear stage. If the picture does not fit, it is made smaller and a message gives the unit used for 2 seconds.\nWhat it reports. A list of pairs. item [result] of it is the number (or, for an expression, the number in the answer row so far); item [thousands], [hundreds], [tens] or [ones] of it is the list of those blocks, so a script can count, check or move them.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#adding-and-taking-away",
+    "href": "dienes.html#adding-and-taking-away",
+    "title": "2  Dienes blocks",
+    "section": "2.2 Adding and taking away",
+    "text": "2.2 Adding and taking away\nType two whole numbers into show dienes: a + b, or a − b where the first is the bigger one (up to 9999). The working is shown in three rows, as on paper: the first number, the second number and the answer. The written working stands on the right in the same colours.\nColumn by column. The answer is built from the ones. In taking away, when a column has too few pieces, a piece of the next column lifts off, moves over and becomes ten (cascading through zeros, as in 3000 − 444); the old digits are struck through in red and the new ones written above. The pieces left after taking away move down into the answer row. In adding, the pieces of both rows move down; ten of a kind bundle into one of the next size, which waits on top of the next column as a carry (+1). Pieces already used stay as faint outlines, so the working can be read.\nSteps. Step 0 shows the question: the two numbers, with the answer row empty; it reports the number of steps (columns) and the answer. auto does every column. Step 1, 2, 3 or 4 does that column only, ones first: calling it again with the same two numbers and the next step carries on from where it was, so a script can step through (444 − 253 has three steps). A column whose earlier columns are not on the stage yet is drawn up to the column before first. The sets are kept in the global variable dienes sets; a set whose blocks were deleted, for example by the red stop sign, is dropped, so show dienes starts again cleanly.\n\nThe estimate way. Take away the parts yourself, each time from the answer: 444 − 200 gives 244, then 244 − 50, then 194 − 3.\nSeveral sets and reuse. Each call draws at its own position, so two numbers can stand side by side. clear stage clears drawings and old blocks, except a set whose answer is the first number of the new expression: that set is reused, and its answer moves up to become the first row. 191 + 20 after 444 − 253 carries on with the same blocks.\n\nMessages: two numbers only, with + or −; whole numbers from 0 to 9999; the first number must be the bigger one to take away; the answer must be 9999 or less.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#typing-the-states-after",
+    "href": "dienes.html#typing-the-states-after",
+    "title": "2  Dienes blocks",
+    "section": "2.3 Typing the states after =",
+    "text": "2.3 Typing the states after =\nChildren can show an addition one move at a time by typing what the blocks look like after each move. A brace round a single digit is a bundled piece arriving; a brace of 10 or more is an overfull count.\n\nOnes first, for 264 + 178: = {12}, = {1}2, = {14}2, = {1}42, = 442.\nHundreds first (an estimate): = 300, = 3{13}0, = {3+1}30, = 43{12}, = 4{3+1}2.\nUnbundling and bundling: 1234 = 11{13}4, 123{14} = 12{3+1}4.\n\nThe picture shows the three rows; a bundled piece (+1) stands on top of the first number, in the place colour of the column it moves to. The block checks that the value matches a partial sum; if not, a message shows for 2 seconds and nothing is drawn (264 + 178 = 8). If a state is skipped, the missing ones are played, one picture a second. The moves are successive pictures, not gliding pieces. 264 + 178 with step auto still goes one column at a time.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#sharing-division",
+    "href": "dienes.html#sharing-division",
+    "title": "2  Dienes blocks",
+    "section": "2.4 Sharing: division",
+    "text": "2.4 Sharing: division\nType a / b (or a ÷ b) into show dienes: a is a whole number up to 9999 and b is the number of people, from 1 to 99. The blocks of a are shared place by place from the largest. A place that cannot be shared by b is unbundled into the next smaller place (1 thousand becomes 10 hundreds). Each person gets the same number of blocks; what is left is unbundled again, and the last leftover stays as the remainder. Only one person’s share is drawn, in the box below, with a row of dots for the people.\nThe written side on the right is \\sh{a/b}{step}, the same long division as in write math (Section 1.2); its rows build up, nothing is hidden. Step 0 shows the question; 1, 2, 3 and 4 show that step (one for each digit of a); auto goes through them with a 1-second pause. The stage is cleared before each step; at is the top left of the picture. It reports the answer, the remainder and the number of steps.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#cubes",
+    "href": "dienes.html#cubes",
+    "title": "2  Dienes blocks",
+    "section": "2.5 Cubes",
+    "text": "2.5 Cubes\nshow dienes [47^3] opens the cube of a two-digit number from 11 to 99 whose ones digit is not 0, as the cube of a + b with a = tens and b = ones:\n\nthe a × a × a cube (purple, at the back corner);\nthree slabs of a × a × b (green, in front of its faces);\nthree bars of a × b × b (blue);\nthe b × b × b corner (orange, nearest to you), all pulled apart;\nthe pieces slide together and the working is written term by term.\n\nauto plays all five. Small cubes show every unit line; big ones show lines at every ten. The working is always written at the bottom.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "dienes.html#decimals",
+    "href": "dienes.html#decimals",
+    "title": "2  Dienes blocks",
+    "section": "2.6 Decimals",
+    "text": "2.6 Decimals\nshow dienes also takes decimals to 2 places and up to 99.99: [2.35], [2.35 + 1.78] and [4.2 - 1.75], zoomed in. The ones are orange cubes, a tenth is a thin slice (lighter blue) and a hundredth a bar (lighter green). Steps: 1 the first number; 2 the pieces of both numbers (or the first number unbundled for taking away); 3 the bundled answer. Typed states after = and multiplication or division of decimals are not available.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Dienes blocks</span>"
+    ]
+  },
+  {
+    "objectID": "number-grid.html",
+    "href": "number-grid.html",
+    "title": "3  Number grids",
+    "section": "",
+    "text": "3.1 Multiplying two numbers\ndraw number grid [23 x 46] labels [✓] step [all ▾] scale [1] at [ ] clear stage [✓] multiplies two numbers from 1 to 99, typed as one expression: 23 x 46, 23 × 46, 23*46 or 7 x 46 all work. It draws the number grid with 23 across and 46 down: the hundreds green, the two strips of tens blue and the ones orange, with white lines every 10. Arrows along the top and the left side show the tens and ones of each number (20 and 3, 40 and 6).\nstep builds the picture up:\nEvery digit is coloured by its place. A count of tens stays blue until it is added up: 120 is 12 tens, so 12 is blue and the 0 orange; 18 is 18 ones, all orange. With one-digit numbers there is less to show: 7 x 46 has no hundreds, and its working is 7 × (40 + 6) = 280 + 42.\nlabels unticked leaves the grid without labels. scale makes the grid bigger or smaller (1 fits it beside the working). at is the top left corner of the grid, a list x, y; empty is the top left of the stage. Other input gives the message type two numbers from 1 to 99, like 23 x 46. number example [natural number] 11 shows it.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+    ]
+  },
+  {
+    "objectID": "number-grid.html#multiplying-two-numbers",
+    "href": "number-grid.html#multiplying-two-numbers",
+    "title": "3  Number grids",
+    "section": "",
+    "text": "0 draws the grid and its arrows;\nh labels the hundreds (800);\nht adds the tens (120 and 120);\nhto adds the ones (18);\nlong writes the working in long form at the top left: 23 × 46 = (20 + 3) × (40 + 6), then the four products 20 × 40 + 3 × 40 + 20 × 6 + 3 × 6, under each its value, and then 920 + 138;\nall adds the column multiplication: 23 over × 46 with the carried 1, the rows 138 (= 23 × 6) and + 920 (= 23 × 40) and the answer 1058. Brackets under 920 and 138 point to their rows, and dashed arrows run from each label on the grid to the row it is added into.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+    ]
+  },
+  {
+    "objectID": "number-grid.html#decimals-and-division",
+    "href": "number-grid.html#decimals-and-division",
+    "title": "3  Number grids",
+    "section": "3.2 Decimals and division",
+    "text": "3.2 Decimals and division\ndraw number grid [1.6 x 1.4] splits each side by place (1 and 0.6, 1 and 0.4), colours each cell by the place of its product and labels it (0.6 × 0.4 = 0.24); cells too small to label are listed on the right.\nFor division, draw number grid [1210/12 digits 3] makes the width the divisor and fills the length with strips 100, 0.8, 0.03, 0.003 (digits is the number of decimal places, 2 if left out). Decimal divisors work too: [12.1/0.5]. The width is also split by place (1.3 into 1 and 0.3; 13 into 10 and 3), cells take the colour of the product of their two places, double arrows show the width and the answer, and the totals are written in place-value colours.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Number grids</span>"
+    ]
+  },
+  {
+    "objectID": "integers.html",
+    "href": "integers.html",
+    "title": "4  Integers",
+    "section": "",
+    "text": "4.1 Integers step by step\nshow integers [2 - (3 - 5)] step [auto] pause [1.5] secs subtract by [take away] show [tokens] size [24] at [ ] clear stage [✓] shows an integer expression as red tokens (+) and black tokens (−), as arrows on a number line, or both, and works it out one step at a time. The tokens look like Othello pieces: red with + for positive, black with − for negative, and a faded red-on-black pair with 0 for a zero pair.\nBrackets are worked out first, innermost first. A bracket around a single number, such as (−2), is just that number; other brackets are drawn as a brown box. The whole expression stays on the stage; tokens that go fade first, then vanish. Whole numbers up to 50.\nsubtract by. take away reads every minus as remove. When there are not enough tokens to remove, zero pairs are added first: a red and a black, worth 0, drawn faded with 0 on them. Then the tokens are removed; each zero pair that was used leaves its other colour behind. flip turns the tokens after a minus over, red to black and black to red, and the minus becomes a plus; then red and black tokens pair off as zero pairs and go.\nshow. tokens, number line or both. On the number line a red arrow walks right and a black arrow walks back; a new row starts when the direction changes, and a thin line joins the rows. Remove walks back along what it removes, so a box marked remove is walked turned round and the walk always ends at the answer, the dot: red for an answer of 0 or more, black for a negative answer. The question puts the dot at 0. Zero pairs are not drawn on the line, so the line changes only when the expression does. Below: the start, step 2 and step 4 of 2 − (3 − 5).\nstep and what it reports. Step 0 shows the question: the expression as tokens, nothing worked out. auto plays every step, waiting pause seconds between them; 1, 2, 3… plays that step only, from the picture of the step before. The block reports a list of pairs: item steps of it is the list of step captions, item number of steps of it is how many there are, and item result of it is the answer. A script can loop over the steps and show one at a time. A step number past the end shows the answer and says how many steps there are.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Integers</span>"
+    ]
+  },
+  {
+    "objectID": "integers.html#multiplying-integers-the-staircase",
+    "href": "integers.html#multiplying-integers-the-staircase",
+    "title": "4  Integers",
+    "section": "4.2 Multiplying integers: the staircase",
+    "text": "4.2 Multiplying integers: the staircase\nMultiplying integers can be shown on the number line, but a more interesting picture is a staircase going up or down, for the first number, and walking forward or back on it, for the second.\nshow staircase [3 * 5] on stair [0] at [ ] clear stage [✓] draws a wooden staircase in 3D for a product. The first number is the step: 3 goes up 3 on every stair going forward; −4 goes down 4 going forward, so going backward it goes up. The second number says how many stairs there are at least on each side of the centre, stair 0, a broad landing; each stair shows its value.\non stair puts the sprite that runs the block on a stair, in its own costume: 0 the centre, 1, 2, 3 forward, −1, −2 backward. The value there is the stair times the step (stair 5 of 3 * 5 is 15), and the block reports it. With clear stage off and the same product it only moves the sprite, so a game can call it again and again, for example with the arrow keys changing the stair.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Integers</span>"
+    ]
+  },
+  {
+    "objectID": "ap.html",
+    "href": "ap.html",
+    "title": "5  Arithmetic progressions",
+    "section": "",
+    "text": "5.1 Making an AP\nAn arithmetic progression (AP) starts at a number and adds the same difference each time: 2, 5, 8, 11, 14 starts at 2 with difference 3. Drawn as bars side by side it is a ladder, each step one difference higher. A copy of the ladder turned upside down fits on top of it, and the two together make a rectangle: as wide as the number of terms, n, and as high as first + last. The ladder is half of that rectangle, so the sum is n × (first + last) ÷ 2.\nAP first [3] difference [1] terms [19] of [whole numbers] reports the AP as a list of its terms. of is whole numbers, integers or fractions; a fraction is typed as 1/2 and its terms come back as text such as 3/2. Leave first, difference or terms empty and that one is chosen at random for the kind asked (terms from 5 to 12), so a class can practise with new ones. Up to 100 terms.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+    ]
+  },
+  {
+    "objectID": "ap.html#the-ladder-and-its-sum",
+    "href": "ap.html#the-ladder-and-its-sum",
+    "title": "5  Arithmetic progressions",
+    "section": "5.2 The ladder and its sum",
+    "text": "5.2 The ladder and its sum\nshow AP sum [list] step [auto] pause [1.5] secs at [ ] clear stage [✓] draws the list as a ladder of bars on a floor line, each bar labelled with its term and the first step marked with the difference (+3), then works out the sum:\n\nthe question: the ladder;\na copy turned upside down beside it;\nthe copy on top of the ladder makes the rectangle, with measurement arrows for its width (n = 5) and its height (2 + 14 = 16);\nSum = n × (first + last) ÷ 2;\nthe numbers put in, over 2;\nthe 2 cancels against n or first + last, struck through in red;\nthe result.\n\nauto shows the steps one after another, waiting pause seconds between them; 1 to 6 shows that step only. Negative terms hang below the floor, to scale. at is the top left of the picture as a list x, y; empty means the top left of the stage. The block reports item number of steps of it (6) and item sum of it. (The pictures below use an older numbering that counts the question as step 1.)\n\n\nLong and big APs. With more than 12 terms the ladder shows the first 5 terms, three dots and the last 5; n still counts all of them. Strips are at most 30 pixels wide, so a short AP is not stretched. When the terms are big compared with the difference (100, 103, …, 136) the bars are cut near the floor with a white zigzag, so the steps can still be seen and the working fits below.\nNegative terms and fractions. With negative terms the copy hangs from the top of the rectangle; where a positive and a negative part overlap they cancel, and those parts are hatched. For fractions the working keeps the denominator: 6 × 7/2 over 2 becomes 3 × 7/2 = 21/2.\n \nMessages: an AP needs 2 to 100 terms; a list whose differences are not all the same is not an AP; step is 0 to 6; terms must be a whole number; whole numbers or integers that a fraction or negative difference would break say which kind to use instead.",
+    "crumbs": [
+      "Numbers",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arithmetic progressions</span>"
+    ]
+  },
+  {
+    "objectID": "factors.html",
+    "href": "factors.html",
+    "title": "6  Factors",
+    "section": "",
+    "text": "6.1 Factors as rectangles\nshow factors [12] unique [✓] labels [ ] as [rectangles] size [12] at [ ] clear stage [✓] draws the factors of a whole number from 1 to 100 as tokens in rectangles of rows and columns, one rectangle for each way of making the number: 12 gives 1 × 12, 2 × 6 and 3 × 4. Tick unique to show each pair once; untick it to also show 4 × 3, 6 × 2 and 12 × 1. It reports the list of pairs, rows then columns.\nSmall gaps between the tokens show the prime factors, and a coloured bracket under the columns and beside the rows shows the first split (2 orange, 3 blue, 5 green, 7 purple, larger primes red); a side that is a prime has one bracket. Each rectangle has its rows × columns written under it. Tick labels to write how each side is made (6 = 3 groups of 2). A side longer than 20 tokens shows the first 8 tokens, three dots and the last 8.\nsize is the size of a token (12); if the rectangles do not fit, they are made smaller and a message gives the size used for 2 seconds. at is the top left of the picture; empty means the top left of the stage. Other numbers give the message give a whole number from 1 to 100. The sprite is hidden after drawing.\nAs prime circles. as chooses rectangles (the pictures above) or prime circles: the number and each pair of factors are drawn as prime factor circles (below), so you can see that the parts of the two circles of a pair together are the parts of the number. labels is not used for circles; size 12 gives circles about 60 wide.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Factors</span>"
+    ]
+  },
+  {
+    "objectID": "factors.html#prime-factor-circles",
+    "href": "factors.html#prime-factor-circles",
+    "title": "6  Factors",
+    "section": "6.2 Prime factor circles",
+    "text": "6.2 Prime factor circles\nA prime factor circle is a ring cut into equal parts, one part for each prime factor: 12 = 2 × 2 × 3 has three parts. 2 is gold, 3 teal, 5 indigo, 7 rose and every bigger prime grey; a prime is a whole ring. The parts are equal because they count the factors; they do not show their sizes. Multiplying puts parts together and dividing takes them away, so the circles show common factors, HCF, LCM and cancelling at a glance. (The idea comes from the prime factor circles of Polypad; these blocks have their own colours and drawing.)\nshow factor circles [HCF of 12, 18] size [70] show primes [✓] at [ ] clear stage [✓] draws a question about factors, written the way it is said. * and x also mean ×; / and : also mean ÷. Whole numbers from 1 to 9999. Type a single number, such as 13, to draw one circle, its parts in prime order clockwise from 12 o’clock. Tick show primes to write each part’s prime on it.\nHCF of 12, 18 and LCM of 16, 24. Each number is drawn with its primes written under it. For HCF the parts every number has are marked with a dark arc, and the HCF is drawn from them (6). For LCM every prime is taken as many times as the number that has the most of it, and those parts are marked (four 2s from 16, one 3 from 24: 48). Two or more numbers.\n\n× and ÷ with brackets. The expression is drawn as circles, then line by line: the innermost bracket is worked out first, then all the parts come together. (3 × 4) × 5 and 3 × (4 × 5) end in the same circle. With ÷ the answer is drawn as a fraction, a top circle over a bottom circle, with the parts they share faded because they cancel; if the bottom has parts left the answer stays a fraction (30 ÷ 4 = 15/2).\n\nA common factor in a sum. For a sum of products such as 3 × 5 + 3 × 4, the first line marks the parts all the terms share. The second line takes them out: 3 × (5 + 4) = 3 × 9 = 27. The bracket is added as numbers first, because adding does not keep factors: 5 and 4 share no part, but 5 + 4 = 9 = 3 × 3. Below on the right: show factors 36 as prime circles.\n\nWhat it reports. A list of pairs: item result of it is the answer (a fraction as text, such as 15/2) and item primes of it is its prime factors.\nMessages: HCF and LCM need two or more numbers; whole numbers from 1 to 9999; a sum must be a sum of products (no ÷ or brackets in it); brackets must match; any other character is named so it can be fixed.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Factors</span>"
+    ]
+  },
+  {
+    "objectID": "divisibility.html",
+    "href": "divisibility.html",
+    "title": "7  Divisibility rules",
+    "section": "",
+    "text": "A rule for divisibility says which part of a number to look at instead of dividing. The reason can be seen with Dienes pieces: split every piece into groups of the divisor, and only what is left over has to be checked. This follows Maker Math Book 1 (Ranganathan, n.d.).\nshow divisibility [1236] by [3] step [auto] pause [1.5] secs at [ ] clear stage [✓] draws every piece of the number in 3D (thousands purple, hundreds green, tens blue, ones orange) and splits each piece into groups of the divisor the book’s way, in a lighter and a darker shade of its colour. What is left over is a +1 (an orange cube) or a −1 (a black cube). Whole numbers from 1 to 9999; divisor 2 to 11 from the menu.\nSteps. 0 the question: the pieces; 1 the split; 2 the leftovers collected in a row; 3 the check: the leftovers grouped by the divisor, with the answer in green (divisible) or red (not). For 3 a hundred is 3 bands of 3 rows and a last row 3 + 3 + 3 + 1, a ten is 3 + 3 + 3 + 1, and the thousand’s 10 leftover ones regroup as 3 + 3 + 3, so 1 is left: the leftovers add up the digits.\nThe pictures in this chapter use an older numbering that counts the pieces as step 1. Below: 1236 by 3, steps 0 to 3.\n\nThe other rules.\n\n2 and 5: thousands, hundreds and tens split into 2s (5s), only the ones are left. 10: only the ones. 9: like 3, in 9s.\n4: a hundred is four quarters of 25, a ten is 4 + 4 + 2, and tens pair into 20s.\n8: a thousand is 8 blocks of 125, a hundred is 10 columns of 8 and two 4 × 2 groups with 2 × 2 left, a ten is 8 + 2.\n11: a one is +1, a ten is 11 − 1 (an orange +1 completes 11, a black −1 is left), a hundred is 99 + 1, a thousand is 10 hundreds, so 11 − 1; the +1s and −1s pair off as zeros.\n6 does the 2 test, then the 3 test (6 steps).\n\nBelow: 2136 by 8, 1342 by 11, 1316 by 4 and 1235 by 5, at the last step.\n\nDivisible by 7. Step 0 is the pieces. Then five steps:\n\nevery column of 10 is 7 + 3; each one gets 6 more ones below it to make a column of 7, and the zeros added for them are a black −1 block, as wide as the ones and 6 high;\nwhat is divisible by 7 fades away, leaving a strip 3 high and the black block;\nthe black block splits into two halves 3 high;\nthe halves go side by side and slide down onto the end of the strip;\nthe strip is 3 high and 3 is not divisible by 7, so its length must be: the tens take away 2 × the ones (47 − 12 = 35 = 5 × 7 for 476).\n\nIf that length is 70 or more, a new round starts with it (3496, then 337, then 19), with its pieces as a step of its own.\n\nWhat it reports. A list of pairs: item steps of it is the list of step captions, item number of steps of it is how many there are, and item divisible of it is true or false. at is the top left of the picture, as a list x, y; empty means the top left of the stage. A big number is drawn smaller, on more than one row.\nMessages: a whole number from 1 to 9999; a divisor from 2 to 11; a step past the end shows the last picture and says how many steps there are.\n\n\n\n\nRanganathan, Sanjeev. n.d. Maker Math, Book 1: The Book of Numbers. C3STREAM Land, Auroville.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Divisibility rules</span>"
+    ]
+  },
+  {
+    "objectID": "hcf-lcm.html",
+    "href": "hcf-lcm.html",
+    "title": "8  HCF and LCM",
+    "section": "",
+    "text": "8.1 Common multiples as beads\nThe highest common factor (HCF) and lowest common multiple (LCM) can be seen in several ways in the library:\nshow common multiples [4, 6, 10] step [auto] pause [1] secs at [ ] clear stage [✓] shows the multiples of two or more numbers as rows of beads, one row for each number and one bead for each 1. The beads come in groups of the number (4 beads for 4), in that number’s own colour, dark and bright in turn, with the multiples written under the ends of the groups. A red line marks where all the rows first end together: the LCM. When the LCM is big the rows carry on below, so the beads stay big enough to see. Step 0 only reports; auto draws the rows one after another; 1, 2, 3 draws up to that row. It reports the number of steps and the LCM.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HCF and LCM</span>"
+    ]
+  },
+  {
+    "objectID": "hcf-lcm.html#the-hcf-and-lcm-cuboid",
+    "href": "hcf-lcm.html#the-hcf-and-lcm-cuboid",
+    "title": "8  HCF and LCM",
+    "section": "8.2 The HCF and LCM cuboid",
+    "text": "8.2 The HCF and LCM cuboid\nshow HCF and LCM cuboid [18] [12] size [20] at [ ] clear stage [✓] draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with the same height, the HCF 6, and the smallest box with an 18 face and a 12 face, 3 × 2 × 6 = 36: the LCM, each face times the other’s missing side. It reports the HCF and the LCM.",
+    "crumbs": [
+      "Factors",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HCF and LCM</span>"
     ]
   },
   {
     "objectID": "fractions.html",
     "href": "fractions.html",
-    "title": "7  Fractions",
+    "title": "9  Drawing fractions",
     "section": "",
-    "text": "7.1 Adding and subtracting fractions\nThese blocks are in the Fractions category of numbers_v13.xml (the next sections describe separate, older libraries). A fraction can be typed as text, such as 3/4, or given as a list (numerator, denominator). fractions examples [1 to 16] shows each one.\ndraw fraction [3/4] shape [circle] unit pieces [✓] (was DrawFraction) draws circles cut into equal pieces with the pieces of the fraction shaded, and writes the fraction. An improper fraction draws whole circles and then the rest, with its fraction under the middle. The pieces are shaded clockwise from 12 o'clock. Untick unit pieces to hide the cuts. at (a position list; empty = where the sprite is), shape (circle, bar or square: what one whole looks like), unit length/radius (40: the radius of a circle, the length of one whole bar or the side of a square), label (writes on each piece its fraction, decimal, % or, on circles only, angle; none writes nothing), caption (untick to draw the picture only), size (of the caption, 20), show result (adds = and the answer to the caption) and clear stage are the other inputs. Type more than one fraction to show a sum, difference, product or quotient, as below.\nType the parts with + and − between them, as many as you like: 1/2 + 1/4 − 1/8. Each part follows the one before it around the circles, starting at 12 o'clock, in its own colour (orange, blue, green, purple, yellow) and with its own cuts. A part taken away is greyed from the end of what is shaded. The fraction is written under the circles with each part in its colour.\nThe empty part of the last circle is cut only when every part fits into the largest denominator: 1/2 + 1/4 leaves one quarter, but 1/3 + 1/4 leaves the rest uncut, because there is no common piece yet. A mixed number such as 2 1/3 and an improper fraction such as 7/3 show thirds in every circle; a whole number is an uncut circle.",
+    "text": "9.1 draw fraction\nA fraction can be typed as text, such as 3/4, or given as a list (numerator, denominator). number example [fractions] 1 to 19 shows the fraction blocks at work.\ndraw fraction [3/4] shape [circle] unit pieces [✓] … draws circles cut into equal pieces with the pieces of the fraction shaded, and writes the fraction. An improper fraction draws whole circles and then the rest, with its fraction under the middle. The pieces are shaded clockwise from 12 o’clock. Untick unit pieces to hide the cuts. The other inputs are:\nType more than one fraction to show a sum, difference, product or quotient, as below.\nColours. Each fraction takes the colour of its denominator, so the same denominator always has the same colour. The primes take the colours of the Mother’s symbol: 2 orange, 3 green, 5 purple, 7 blue, 11 magenta. 4 and 8 are darker oranges and 9 is a darker green; 6 (yellow), 10 (crimson) and 12 (amber) lie between their primes on the wheel. Denominators above 12 are grey. The part of a circle that is not shaded is a pale tint of the same colour (grey when a sum mixes denominators), and every cut is black. Labels are written in white on the dark colours (denominators 5, 7, 8, 9 and 11). Products and quotients keep their own colours.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#multiplying-fractions",
-    "href": "fractions.html#multiplying-fractions",
-    "title": "7  Fractions",
-    "section": "7.2 Multiplying fractions",
-    "text": "7.2 Multiplying fractions\nType x, * or × between two numbers; the label always shows ×. a × b means a of b: the first number acts on the second.\nWhole number × fraction. 4 x 1/3 is four copies of 1/3 laid one after another, each copy in its own colour. Thin lines cut the pieces and thick lines show where a copy ends.\nFraction × fraction. Each shape shows 3/4 of 2/3 in its own way. Circle: 2/3 is shaded dull, each third is cut into 4 and 3 of each are bright, so 6 of the 12 pieces. Square: 2/3 is shaded in upright strips (light orange) and 3/4 in rows (light blue); the answer is the purple overlap, 6 of the 12 cells. Bar: the top row is 2/3 of the bar; the row below is 3/4 of that piece, lined up under it; a number line in twelfths underneath shows where the answer ends, with a red dashed line down to 6/12.\n\nMixed numbers. Either number, or both, can be a mixed number or an improper fraction. When the first number is more than 1, the picture is copies: 1 1/2 × 2/3 is one 2/3 (orange) and then half of another 2/3 (blue), with thick lines where each copy ends; on a bar the number line under the rows reads the answer, and on circles the pieces are counted. On a square the grid is made of whole squares with thick lines at every 1: 1 1/2 × 2 1/3 is 2 1/3 wide and 1 1/2 high, and the purple area is the answer, 21/6. When the second number is more than 1, its picture simply crosses 1 (2/3 × 1 1/2). If the picture does not fit the stage, it is made smaller and a message gives the size used for 2 seconds.\n\n\nSplitting a fraction. Multiplying by n/n, with the n/n first, cuts every piece into n: 3/3 x 3/4 cuts each quarter into 3 and keeps them all, so 3/4 = 9/12.",
+    "objectID": "fractions.html#draw-fraction",
+    "href": "fractions.html#draw-fraction",
+    "title": "9  Drawing fractions",
+    "section": "",
+    "text": "at: a position list; empty means where the sprite is;\nshape: circle, bar or square (what one whole looks like), or idli plate for a division;\nunit length/radius: 40, the radius of a circle, the length of one whole bar or the side of a square;\nlabel: writes on each piece its fraction, decimal, % or, on circles only, angle; none writes nothing;\ncaption: untick to draw the picture only;\nsize: the size of the caption, 20;\nshow result: adds = and the answer to the caption;\nclear stage;\ncut: columns (the default) or rows, how a single square is cut;\nstep: auto, 0, 1, 2… for the idli plate.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#dividing-fractions",
-    "href": "fractions.html#dividing-fractions",
-    "title": "7  Fractions",
-    "section": "7.3 Dividing fractions",
-    "text": "7.3 Dividing fractions\nPut a space on each side of / to divide, or use ÷: 1/3 / 1/4, 1/3 / 4, 1 1/2 / 1/4. Without spaces, / is the line of a fraction, so 1/3/1/4 gives the message put spaces around / to divide. The label always shows ÷.\n÷ a fraction: how many fit? Copies of the divisor are laid around the circles, each in its own colour and numbered 1, 2, 3, …. When the last copy only partly fits, the part that fits is coloured and labelled with how much of a copy it is (1/2), and the rest of that copy is faint. 3/4 / 1/2: one half fits, then half of another, so 1 1/2.\n÷ a whole number: sharing. The fraction is shaded dull and cut into that many equal shares; the first share is bright and labelled with its size. 1/3 / 4 = 1/12. A label too big for its piece is written just outside the circle with a short line to the piece.\n\nMessages: × and ÷ work between two numbers only and not together with + or − (no order of operations yet); a denominator or a divisor of 0 gives a message and nothing is drawn.",
+    "objectID": "fractions.html#adding-and-subtracting",
+    "href": "fractions.html#adding-and-subtracting",
+    "title": "9  Drawing fractions",
+    "section": "9.2 Adding and subtracting",
+    "text": "9.2 Adding and subtracting\nType the parts with + and − between them, as many as you like: 1/2 + 1/4 − 1/8. Each part follows the one before it around the circles, starting at 12 o’clock, in the colour of its denominator and with black cuts. When two neighbouring parts have the same colour (1/5 + 2/5), a thick black line shows where one ends and the next begins. A part taken away is greyed from the end of what is shaded. The fraction is written under the circles with each part in its colour.\nThe empty part of the last circle is cut only when every part fits into the largest denominator: 1/2 + 1/4 leaves one quarter, but 1/3 + 1/4 leaves the rest uncut, because there is no common piece yet. A mixed number such as 2 1/3 and an improper fraction such as 7/3 show thirds in every circle; a whole number is an uncut circle.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#dividing-fractions-the-idli-plate-numbers_v16.xml",
-    "href": "fractions.html#dividing-fractions-the-idli-plate-numbers_v16.xml",
-    "title": "7  Fractions",
-    "section": "7.4 Dividing fractions: the idli plate (numbers_v16.xml)",
-    "text": "7.4 Dividing fractions: the idli plate (numbers_v16.xml)\nThe idli plate model asks how much idli fills one plate. 3/4 ÷ 4/5 means: 3/4 of an idli is put on 4/5 of a plate; how much fills the whole plate? The idli is a circle and the plate a square cut into strips. Choose shape idli plate in draw fraction (for a division only; anything else is drawn as circles), or use the idli plate block for steps.\nidli plate [3/4 ÷ 4/5] step [auto] pause [1.5] secs at [ ] clear stage [✓] (hidden in numbers_v18.xml: draw fraction [3/4 ÷ 4/5] shape [idli plate] draws it, and piece at, move piece and turn piece work on its pieces when their pieces input is left empty) step 0 is the question: 3/4 of an idli and the plate with 4 of its 5 strips marked. 1: each quarter is cut into 4, so 12 pieces of 1/16, 3 for each part. 2: the pieces slide onto the 4 parts: each gets 3/16 (3/4 ÷ 4). 3: the whole plate has 5 parts, so the 5th needs 3/16 too, drawn faded. 4: all the pieces slide back together: 5 × 3/16 = 15/16 of an idli. So dividing by 4/5 is dividing by 4 and multiplying by 5. auto plays every step; a number plays that step only. Any a/b ÷ c/d with c/d at most one plate works (each 1/b is cut into c), up to 3 idlis. Reports the number of steps (4), the answer and the list of pieces.\n\nMoving the pieces. Everything the idli plate draws is in item pieces of what it reports: the plate, the texts and each idli piece (wedge, tip x, tip y, radius, direction, angle, faded, shade). piece at x [ ] y [ ] in [pieces] reports the number of the piece at that point (0 for none); move piece [i] of [pieces] to x [ ] y [ ] puts the middle of that piece there and redraws the list; turn piece [i] of [pieces] by [180] degrees turns it about its middle. With mouse x, mouse y and mouse down? a project can let learners drag the pieces themselves (fractions example 18). The last picture above shows a piece moved off the plate and turned.",
+    "objectID": "fractions.html#multiplying",
+    "href": "fractions.html#multiplying",
+    "title": "9  Drawing fractions",
+    "section": "9.3 Multiplying",
+    "text": "9.3 Multiplying\nType x, * or × between two numbers; the label always shows ×. a × b means a of b: the first number acts on the second.\nWhole number × fraction. 4 x 1/3 is four copies of 1/3 laid one after another, each copy in its own colour. Thin lines cut the pieces and thick lines show where a copy ends.\nFraction × fraction. Each shape shows 3/4 of 2/3 in its own way.\n\nCircle: 2/3 is shaded dull, each third is cut into 4 and 3 of each are bright, so 6 of the 12 pieces.\nSquare: one square, with the first fraction cut in columns and the second in rows; the answer is the purple overlap, 6 of the 12 cells.\nBar: the top row is 2/3 of the bar; the row below is 3/4 of that piece, lined up under it; a number line in twelfths underneath shows where the answer ends, with a red dashed line down to 6/12.\n\n\nMixed numbers. Either number, or both, can be a mixed number or an improper fraction. When the first number is more than 1, the picture is copies: 1 1/2 × 2/3 is one 2/3 and then half of another 2/3, with thick lines where each copy ends; on a bar the number line under the rows reads the answer, and on circles the pieces are counted. On a square the grid is made of whole squares with thick lines at every 1: 1 1/2 × 2 1/3 is 2 1/3 wide and 1 1/2 high, and the purple area is the answer, 21/6. When the second number is more than 1, its picture simply crosses 1 (2/3 × 1 1/2).\n\n\nSplitting a fraction. Multiplying by n/n, with the n/n first, cuts every piece into n: 3/3 x 3/4 cuts each quarter into 3 and keeps them all, so 3/4 = 9/12.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fractions.html#dividing",
+    "href": "fractions.html#dividing",
+    "title": "9  Drawing fractions",
+    "section": "9.4 Dividing",
+    "text": "9.4 Dividing\nPut a space on each side of / to divide, or use ÷: 1/3 / 1/4, 1/3 / 4, 1 1/2 / 1/4. Without spaces, / is the line of a fraction, so 1/3/1/4 gives the message put spaces around / to divide. The label always shows ÷.\n÷ a fraction: how many fit? Copies of the divisor are laid around the circles, each in its own colour and numbered 1, 2, 3, …. When the last copy only partly fits, the part that fits is coloured and labelled with how much of a copy it is (1/2), and the rest of that copy is faint. 3/4 / 1/2: one half fits, then half of another, so 1 1/2.\n÷ a whole number: sharing. The fraction is shaded dull and cut into that many equal shares; the first share is bright and labelled with its size. 1/3 / 4 = 1/12. A label too big for its piece is written just outside the circle with a short line to the piece.\n\nMessages: × and ÷ work between two numbers only and not together with + or − (there is no order of operations yet); a denominator or a divisor of 0 gives a message and nothing is drawn.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fractions.html#dividing-with-the-idli-plate",
+    "href": "fractions.html#dividing-with-the-idli-plate",
+    "title": "9  Drawing fractions",
+    "section": "9.5 Dividing with the idli plate",
+    "text": "9.5 Dividing with the idli plate\nThe idli plate model asks how much idli fills one plate. 3/4 ÷ 4/5 means: 3/4 of an idli is put on 4/5 of a plate; how much fills the whole plate? The idli is a circle and the plate a square cut into strips. Choose shape idli plate in draw fraction (for a division only; anything else is drawn as circles) and use step:\n\nthe question: 3/4 of an idli and the plate with 4 of its 5 strips marked;\neach quarter is cut into 4, so 12 pieces of 1/16, 3 for each part;\nthe pieces slide onto the 4 parts: each gets 3/16 (3/4 ÷ 4);\nthe whole plate has 5 parts, so the 5th needs 3/16 too, drawn faded;\nall the pieces slide back together: 5 × 3/16 = 15/16 of an idli.\n\nSo dividing by 4/5 is dividing by 4 and multiplying by 5. auto plays every step; a number plays that step only. Any a/b ÷ c/d with c/d at most one plate works (each 1/b is cut into c), up to 3 idlis.\n\nMoving the pieces. The idli plate keeps everything it draws as a list of pieces: the plate, the texts and each idli piece (wedge, tip x, tip y, radius, direction, angle, faded, shade). Leave the pieces input of these blocks empty to work on the last idli plate drawn:\n\npiece at x [ ] y [ ] in [pieces] reports the number of the piece at that point (0 for none);\nmove piece [i] of [pieces] to x [ ] y [ ] puts the middle of that piece there and redraws;\nturn piece [i] of [pieces] by [180] degrees turns it about its middle.\n\nWith mouse x, mouse y and mouse down? a project can let learners drag the pieces themselves (number example [fractions] 18). The last picture above shows a piece moved off the plate and turned.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fractions.html#caption-and-result",
     "href": "fractions.html#caption-and-result",
-    "title": "7  Fractions",
-    "section": "7.5 Caption and result",
-    "text": "7.5 Caption and result\nUntick caption to draw only the picture, for example to let learners write the fraction themselves. Tick show result to add = and the answer, written the way the picture shows it and not simplified: 1/3 + 1/4 = 7/12 (using the lowest common multiple of the denominators), 3/4 × 2/3 = 6/12, 3/4 ÷ 1/2 = 1 1/2. The last picture has caption unticked.",
+    "title": "9  Drawing fractions",
+    "section": "9.6 Caption and result",
+    "text": "9.6 Caption and result\nUntick caption to draw only the picture, for example to let learners write the fraction themselves. Tick show result to add = and the answer, written the way the picture shows it and not simplified: 1/3 + 1/4 = 7/12 (using the lowest common multiple of the denominators), 3/4 × 2/3 = 6/12, 3/4 ÷ 1/2 = 1 1/2. The last picture has caption unticked.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fractions.html#fraction-bars-and-the-fraction-number-line",
-    "href": "fractions.html#fraction-bars-and-the-fraction-number-line",
-    "title": "7  Fractions",
-    "section": "7.6 Fraction bars and the fraction number line",
-    "text": "7.6 Fraction bars and the fraction number line\nWith shape bar, each whole is a bar as long as unit length (try 200), and the wholes are laid end to end. Everything the circles show works on bars too: parts of a sum in their own colours, a part taken away in grey, copies for multiplying, and how many fit or sharing for dividing. The uncovered rest of the last whole is a faint outline with faint cuts, not coloured, so 7/4 shows one full bar and three quarters of the next.\nWith shape square, each whole is a square with side unit length, cut into upright strips, and the wholes stand side by side. Sums, differences, copies and dividing work as on bars; labels can be fraction, decimal or %. Angle labels are for circles only: on a bar or square they give a 2-second message.\n\ndraw fraction number line from [0] to [2] split into [4] unit length [200] labels [numbers] draws a number line from one whole number to another (negatives allowed) with every whole split into equal parts. Give it the same unit length and the same x as the bars and the 1s line up, so a strip sits over its point on the line. labels: numbers writes only the whole numbers; fractions writes every mark as a fraction (5/4); mixed fractions as 1 1/4; decimals as 1.25; % as 125%. A range too long for the stage at that unit length gives a 2-second message.",
+    "objectID": "fractions.html#bars-squares-and-the-fraction-number-line",
+    "href": "fractions.html#bars-squares-and-the-fraction-number-line",
+    "title": "9  Drawing fractions",
+    "section": "9.7 Bars, squares and the fraction number line",
+    "text": "9.7 Bars, squares and the fraction number line\nWith shape bar, each whole is a bar as long as unit length (try 200), and the wholes are laid end to end. Everything the circles show works on bars too: parts of a sum in their own colours, a part taken away in grey, copies for multiplying, and how many fit or sharing for dividing. The uncovered rest of the last whole is a faint outline with faint cuts, so 7/4 shows one full bar and three quarters of the next.\nWith shape square, each whole is a square with side unit length, cut into upright strips (or rows, with cut set to rows), and the wholes stand side by side. Sums, differences, copies and dividing work as on bars; labels can be fraction, decimal or %. Angle labels are for circles only: on a bar or square they give a 2-second message.\n\ndraw fraction number line from [0] to [2] split into [4] unit length [200] labels [numbers] draws a number line from one whole number to another (negatives allowed) with every whole split into equal parts. Give it the same unit length and the same x as the bars and the 1s line up, so a strip sits over its point on the line. labels: numbers writes only the whole numbers; fractions writes every mark as a fraction (5/4); mixed fractions as 1 1/4; decimals as 1.25; % as 125%. A range too long for the stage at that unit length gives a 2-second message.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
     "objectID": "fractions.html#labels-on-each-piece",
     "href": "fractions.html#labels-on-each-piece",
-    "title": "7  Fractions",
-    "section": "7.7 Labels on each piece",
-    "text": "7.7 Labels on each piece\nlabel writes on every piece of a circle or bar what it is worth: fraction (1/4), decimal (0.25), % (25%) or, on circles, angle (90°). Text that does not fit a narrow piece is made smaller, and left out if it would be too small to read. none writes nothing, for when learners should work it out.\n\ndraw equivalent fractions [3/4] how many [5] (was DrawEquivalentFractions) draws the fraction and the fractions you get by multiplying the top and bottom by 2, 3, … side by side, gap pixels apart.\n\nwrite fraction (before numbers_v17.xml). is now part of write math: type 3/4 for a fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for a longer top. write simplifying steps and write equivalent fractions write through write math.\n\nwrite simplifying steps [24/36] (was write minimize fraction) writes 24/36 = 12/18 = 6/9 = 2/3, dividing by the smallest common factor each time (tens first).\nwrite equivalent fractions [7/23] how many [6] writes the fraction = the fraction times 2 = times 3, and so on, starting where the sprite is.\nnext equivalent fraction [3/4] reports the next equivalent fraction: it finds the simplest form (the core) and multiplies it by one more. 3/4 → 6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text (3/4) or a list (3, 4) and you get back the same kind. Fractions example 12 draws 3/3 x 3/4 and then three next equivalent fractions.\n\nsimplify once (was lower fraction) and simplest form (was lowest fraction) report the next simpler fraction and the simplest one; tick write to write it too. Type the fraction (24/36 gives 12/18 and 2/3) or give a list; you get back the same kind.\nHCF of [12] [18] (was gcd) reports the highest common factor, also called the greatest common divisor. LCM of (was lcm) reports the lowest common multiple, and smallest common factor of (was smallestFactor) the smallest factor both numbers share, taking 10, 100, … first.",
+    "title": "9  Drawing fractions",
+    "section": "9.8 Labels on each piece",
+    "text": "9.8 Labels on each piece\nlabel writes on every piece of a circle or bar what it is worth: fraction (1/4), decimal (0.25), % (25%) or, on circles, angle (90°). Text that does not fit a narrow piece is made smaller, and left out if it would be too small to read. none writes nothing, for when learners should work it out.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Fractions</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Drawing fractions</span>"
     ]
   },
   {
-    "objectID": "fraction-library.html",
-    "href": "fraction-library.html",
-    "title": "8  Fraction library (older)",
+    "objectID": "fraction-tools.html",
+    "href": "fraction-tools.html",
+    "title": "10  Equivalent and simplest fractions",
     "section": "",
-    "text": "Fraction Library: fraction_library_v1.xml\n\n\nProperFraction Block: This block requires a numerator and denominator to draw a proper fraction. When the 'Unit Visible' button is enabled, it displays a shape divided into equal parts, with the appropriate number of sections shaded to represent the fraction.\n\n****\nWhen the 'Unit Visible' button is disabled, the fraction is still drawn, but the shape does not show the divided parts separately.\n\n\nImproperFraction Block: requires a numerator and denominator, where the numerator should be greater than the denominator. It will then draw a visual representation of the fraction based on these values.\n\n\nWriteFraction Block: This block requires both a numerator and a denominator. Instead of drawing the fraction, it displays them in fraction form as text.\n\n\nThis block calculates the Highest Common Factor (HCF) of two numbers. Enter two Numbers, and it will return the HCF of those numbers.\n\n\nThis block calculates the Least Common Multiple (LCM) of two numbers. Enter two numbers, and it will return the LCM of those numbers.",
+    "text": "10.1 Drawing equivalent fractions\ndraw equivalent fractions [3/4] how many [5] draws the fraction and the fractions you get by multiplying the top and bottom by 2, 3, … side by side, gap pixels apart.",
     "crumbs": [
       "Fractions",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fraction library (older)</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
     ]
   },
   {
-    "objectID": "circles.html",
-    "href": "circles.html",
-    "title": "9  Circle library",
+    "objectID": "fraction-tools.html#writing-fractions",
+    "href": "fraction-tools.html#writing-fractions",
+    "title": "10  Equivalent and simplest fractions",
+    "section": "10.2 Writing fractions",
+    "text": "10.2 Writing fractions\nFractions are written with write math (Chapter 1): type 3/4 for a fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for a longer top.\n\nwrite simplifying steps [24/36] writes 24/36 = 12/18 = 6/9 = 2/3, dividing by the smallest common factor each time (tens first).\nwrite equivalent fractions [7/23] how many [6] writes the fraction = the fraction times 2 = times 3, and so on, starting where the sprite is.",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
+    ]
+  },
+  {
+    "objectID": "fraction-tools.html#reporters",
+    "href": "fraction-tools.html#reporters",
+    "title": "10  Equivalent and simplest fractions",
+    "section": "10.3 Reporters",
+    "text": "10.3 Reporters\nnext equivalent fraction [3/4] reports the next equivalent fraction: it finds the simplest form (the core) and multiplies it by one more. 3/4 → 6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text (3/4) or a list (3, 4) and you get back the same kind. number example [fractions] 12 draws 3/3 x 3/4 and then three next equivalent fractions.\n\nsimplify once and simplest form report the next simpler fraction and the simplest one; tick write to write it too. Type the fraction (24/36 gives 12/18 and 2/3) or give a list; you get back the same kind.\nHCF of and LCM of are in Operators (Chapter 16).",
+    "crumbs": [
+      "Fractions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Equivalent and simplest fractions</span>"
+    ]
+  },
+  {
+    "objectID": "decimals.html",
+    "href": "decimals.html",
+    "title": "11  Decimals",
     "section": "",
-    "text": "Circle Library: circle_perimeter.xml\nLoading this library provides a way to work with perimeter of a circles\n\n\nThe block circle perimeter requires radius, the user has to provide a number, could be at least greater than 30 so the circle is visible bigger. For the given radius, it draws the circle on the centre of the output screen and it returns the perimeter of the circle for the given radius. The centre is the current location.\n\n\n“shape out circle” is the block that draws the polygon of given number of sides outside the circle of a given radius. A circle drawn with the same radius will be inside this shape giving a high bound for the perimeter. “start_angle” decides in which direction the polygon should start drawing, it can be given from 0 to 360. This block returns the perimeter of the polygon. The centre is the current location.\n\n\n” shape in circle” draws a polygon inside the circle of a given radius. This block also requires number of sides. start_angle is the same as shape out circle. This also returns the perimeter of the inner polygon as a lower value than the circle perimeter. The centre is the current location.\n\nThe user can change pen color before the using the blocks to see the drawings in different color. As you can see the perimeters are all larger values, because of the radius is 50. If its needed scale the radius by 10 to get the perimeter in smaller numbers.",
+    "text": "11.1 Zooming in on three places\nshow decimal [number] as [mode] step [step] direction [dir] user input [ ] paper [ ] length [ ] size [20] at [ ] clear stage [✓] shows a decimal in one of three ways. mode is zoom3digits, scale or area. step is auto, 0, 1, 2 or 3; direction is horizontal or vertical. number example [natural number] 20 to 30 shows these (scale 20 to 26, area 27 to 30). Decimals can also be shown as Dienes pieces (Chapter 2) and multiplied on a number grid (Chapter 3).\nWith zoom3digits, a number with 3 digits after the decimal point is shown on three number lines, each a zoom into the one above. For 2.547:\nlength and size set the width of the lines and the size of the numbers. The lines joining one number line to the next are grey.",
     "crumbs": [
-      "Geometry",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Circle library</span>"
+      "Decimals and percent",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
-    "objectID": "triangles.html",
-    "href": "triangles.html",
-    "title": "10  Triangles",
+    "objectID": "decimals.html#zooming-in-on-three-places",
+    "href": "decimals.html#zooming-in-on-three-places",
+    "title": "11  Decimals",
     "section": "",
-    "text": "Triangle: Triangle_v3.xml\n\n\nThe blocks draw SSS triangle, draw ASA triangle, draw SAS triangle draws a triangle for the given information, S-&gt;Side A-&gt;angle, point angle is the direction which it needs to be drawn.\nFor the fixed triangle a original location and angle is set, before using this block, as the draw triangle block takes the current location of the sprite to draw the triangle.\n\nFor the moving triangle, it can be drawn in a different location and in different direction using current angle.\n\nThis project is to understand similar triangles, so game is turning and moving one triangle and fix it on the other to see whether it matches or not. To do that we use the above block track redraw, this needs original location of the first triangle(fixed triangle), error range for the error, like it is okay if the location and direction(angle) of the triangle is not exactly as the original location, angle is the original angle of the fixed triangle. Since, the triangle moves with the mouse pointer it needs to be linked with when I clicked.\nThe moving triangle has a dot sprite at one ends of the triangle, when it’s clicked by the user the sprite and the triangle moves along with the mouse pointer until it is again clicked, this is done by the track redraw.\n\nIt also gives a feedback, when it’s clicked again on the fixed triangle.\n\nThis rotates the moving triangle with in left side when the key ‘l’ is pressed.\n\nThis rotates the triangle in the right side, when ‘r’ is pressed.",
+    "text": "split the length between 2 and 3 into 10 pieces: 2.5 is at the fifth division;\nzoom in and split the length between 2.5 and 2.6 into 10 pieces: 2.54 is at the fourth division;\nzoom in and split the length between 2.54 and 2.55 into 10 pieces: 2.547 is at the seventh division.",
     "crumbs": [
-      "Geometry",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Triangles</span>"
+      "Decimals and percent",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
     ]
   },
   {
-    "objectID": "angles.html",
-    "href": "angles.html",
-    "title": "11  Arc length and angles",
+    "objectID": "decimals.html#a-ruler-scale",
+    "href": "decimals.html#a-ruler-scale",
+    "title": "11  Decimals",
+    "section": "11.2 A ruler: scale",
+    "text": "11.2 A ruler: scale\nscale draws a ruler in cm with a tick every mm, a longer one every 5 mm and the longest every cm. The number (whole mm only, for example 3.6) is drawn as a blue line with its length written on top, then the ruler goes. Step 0 the scale, 1 the blue line, 2 the length, 3 the scale gone; auto plays them one second apart.\nA negative number runs the other way: left of 0 when horizontal, downwards when vertical, with the ruler marked −1, −2…. A number longer than 9.5 cm shows a break in the ruler (0 to 5, a gap, then the last 5 cm); the blue line runs through the break. paper puts green graph paper behind the ruler.\nuser input: tick it and the line follows the mouse, to the nearest mm, until you click; the scale then goes and the block reports the value drawn. The ruler for this runs from −2 to 8 cm and does not grow, and the stage is redrawn at every move.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+    ]
+  },
+  {
+    "objectID": "decimals.html#graph-paper-area",
+    "href": "decimals.html#graph-paper-area",
+    "title": "11  Decimals",
+    "section": "11.3 Graph paper: area",
+    "text": "11.3 Graph paper: area\narea shows the number as pieces on regular green graph paper, one cm box for each one: ones are orange boxes, tenths light-blue strips and hundredths light-green small squares (stacked, at most 9), the Dienes place colours. Every ten is a row of 10 boxes above the ones row. Step 0 the paper only, 1 the loose pieces, 2 packed into the row, 3 merged into one blue bar with a dark outline and the number on top.\nA product with one decimal place each (1.6 x 1.4) is a rectangle split by place like the number grid; a sum (2.3 + 1.45, each under 10) puts the numbers one after the other with a dark outline round both and each labelled.\nThe block reports the scale (pixels per cm); give length to use another scale and line two pictures up. at is the lower left corner of the paper.",
+    "crumbs": [
+      "Decimals and percent",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Decimals</span>"
+    ]
+  },
+  {
+    "objectID": "fill-bar.html",
+    "href": "fill-bar.html",
+    "title": "12  Percent: fill bar",
     "section": "",
-    "text": "11.1 Additional Functions under Pen\nThis function is listed under Pen and Shows Angle in Degrees as the original definition of arc length as a ratio of perimeter divided into 360 parts and how many pieces are covered across many circles. The first input is the angle in degrees, the second input is the inner radius, the third input is the step in radius after the first circle and the fourth input is the number of circles.\nThis script does not need any other code and can be run directly to give\nThis function is listed under Pen and Shows Angle in Radians as the original definition of arc length as a ratio of radius and how many pieces are covered across many circles. The first input is the angle in radian, the second input is the inner radius, the third input is the step in radius after the first circle and the fourth input is the number of circles.\nThis script does not need any other code and can be run directly to give the picture. In addition it marks wherever it crosses radius. So for 1.5 radius it marks where it reaches 1 radian (arc length=radius) and then the remaining 0.5 radius.",
+    "text": "fill bar [bar] denominator [398] action [add] percent [50] as [bar] target [ ] origin [ ] height [280] clear stage [✓] is for finding a percent of a number by adding easy percents: 50% is half, 10% moves the decimal point, 5% is half of 10%, 1% is the number divided by 100. To get close to 236 out of 398, a learner adds 50%, 5% and 1% four times (59%, which is 234.8 out of 398) and sees the bar fill, slice by slice. The working of each step is written (398 x 10 / 100 = 39.8), and every step is listed, six to a line.\nKeeping the bar. The block reports the bar, a list that remembers the denominator and the percents added so far. Leave bar empty to start a new bar; put the bar you got into bar to go on. The denominator, the shape, the origin and the height are fixed by the first call. Because every call makes a new list, an earlier bar is not changed by a later step: keep it in a variable to compare.\naction. add puts percent on top as a coloured slice (50% blue, 10% orange, 5% green, 1% red, 0.5% purple, 0.1% pink; two steps of the same size in a row are in two shades) and writes its size beside it, grouping equal steps (1% x 4). undo takes the last slice off again (keep clear stage ticked so that the slice is removed from the picture). show only draws. The bar is 100% tall: an add that would go above 100% shows a message and changes nothing. Beside the bar it writes the sum so far (234.8 of 398), the percent filled and the steps.\nas. bar, capsule, hundred square, strip or pie: the same list in a different look.\n\nThe capsule is a pill shape, round at both ends. The height of the whole capsule is 100%: 0% is the bottom tip and 100% the top tip, so the first and last slices are narrow.\nThe hundred square (side at most 200) fills in rows of 10 from the bottom left: 1 square is 1%, so per cent really is out of 100, and a step under 1% fills part of a square.\nThe strip has the percent above it and the amount from 0 to the denominator below it, so the quantity can be read off as well.\nThe pie starts at 12 o’clock and goes clockwise; 1% is 3.6 degrees.\n\nFor the hundred square, the strip and the pie, the steps are listed beside the picture with a colour chip, and height is the length of the strip, the side of the square or the width of the pie.\ntarget. Optional, and empty by default, so the learner has to work it out from the numbers. A teacher can type a number such as 236, and a dashed red line shows where it falls on the bar; the target and its percent (59.3%) are written.\n\nbar value [bar] reports list(value, percent): for 50%, 10% and 1% of 398 it reports list(242.78, 61).\nnumber example [fill bar] 1 to 10: 236 of 398, undo, the capsule, the target, bar value, the small steps 0.5% and 0.1%, then the hundred square, the strip, the pie and small steps on the hundred square (with a target).",
     "crumbs": [
-      "Geometry",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Arc length and angles</span>"
+      "Decimals and percent",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Percent: fill bar</span>"
     ]
   },
   {
-    "objectID": "angles.html#arclengthangle-blocks",
-    "href": "angles.html#arclengthangle-blocks",
-    "title": "11  Arc length and angles",
-    "section": "11.2 ArcLengthAngle blocks",
-    "text": "11.2 ArcLengthAngle blocks",
+    "objectID": "plot.html",
+    "href": "plot.html",
+    "title": "13  Graphs",
+    "section": "",
+    "text": "13.1 plot\nplot [list of list(x, y)] as [line] name [ ] on graph [ ] origin [ ] width [340] height [250] x range [auto] y range [auto] x label [ ] y label [ ] grid [✓] legend [ ] keep axes [ ] clear stage [✓] draws a graph and reports it. Give it a list of points, for example list(list(1, 3), list(2, 5), list(3, 4)); a plain list of numbers is plotted at 1, 2, 3…. as is line (the points joined, with a dot at each), line only (joined, no dots) or bar (a bar from the x axis at each point).\nAdding a series. Put the graph you got into on graph: the axes, size, labels and grid are kept, the new series takes the next colour (blue, orange, green, red, purple, teal), and the axes grow to fit it unless keep axes is ticked or you typed an x range or y range. Several bar series stand side by side in each slot; a line can go over bars.\nname is the name in the legend (empty: series 1, 2…). origin is the bottom left corner as a list x, y (empty: −170, −120). x range and y range are auto or start,stop,step such as 0,10,2.",
     "crumbs": [
-      "Geometry",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Arc length and angles</span>"
+      "Graphs and surds",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Graphs</span>"
     ]
   },
   {
-    "objectID": "angles.html#angle-definition",
-    "href": "angles.html#angle-definition",
-    "title": "11  Arc length and angles",
-    "section": "11.3 Angle Definition",
-    "text": "11.3 Angle Definition\nFormal/Faith based maths in the Xth class textbook defines an angle as:\n‘the figure formed when two straight lines meet at a common point, also called the vertex, and the space between those lines represents the measure of the angle; essentially, it's the \"corner\" created by two intersecting lines.’\nThe space between two lines - that does not seem so specific does it? But, when two lines intersect they create a minimum of four angles taken as adjacent pairs. What exactly is one angle then? \nNormal/fact based mathematics uses the old definition of an angle is actually based on circles not lines. \nAn angle is the ratio of the length of an arc to its perimeter (in degree - with the perimeter divided into 360 pieces), or the ratio of the length of the arc to its radius (in radian). \n\nLet us illustrate degree with an example. Take a circle and cut it into 360 parts, what will half the circle correspond to? 180 parts.\nHow about 1/6th of the circle? 360/6=60 parts. \nTake a larger concentric circle again of 360 parts. The parts are of course spaced out as the circle perimeter is bigger. Take 1/6th of the larger circle. How many parts will it have? 60 parts again. \nThese two arc lengths corresponding to the appropriate circles are shown. The number of parts the arc length covers is a ratio of the whole circle (being 360 parts) and is the degree. \nYou can see the points representing the 60 parts of different concentric (with same center) circles all fall on a line and this is why an angle is considered to be an intersection of lines. Even with the formal definition of the angle when it is drawn with two straight line an arc is drawn between the lines indicating the original definition of the angle.\nThe base image of 360 pieces in a circle is available in Snap! in this project.  Let us look at three functions in that project. \nThe first function is DrawCircle which draws the reference frame below. This function takes inputs as the small tick step, big tick step and radius of the circle as inputs and draws these pieces for you. It uses the current location before the function as center of the circle. The ShowValue when turned on displays value of the big ticks.\n.\nThe second function DrawArc allows you to draw an arc of a given length in a circle of a given radius. It also writes out the length of the arc next to the arc length in the same color as that picked for the arc.\n \nLet’s go back to measuring arc lengths. Take various radius and see if you can guess the length of the arc that goes all round the circle i.e. the perimeter. You can see that as the circle grows the length of the perimeter also scales proportionally. As an approximation it helps to remember that a diameter of 7 gives a perimeter of approximately 22 (a ratio accurate to two places of decimal ~ 3.14). \nAll circles are similar, so using the rule of three (proportional)  we can easily estimate the approximate perimeter of any circle say for a radius of 100 or diameter of 200 → (7,22,200,?)\n\\(\\frac{22 \\times 200}{7} \\approx 628.57\\)\nSimilarly, we can estimate the diameter (and hence radius) given a perimeter, say for a circle with a perimeter of 360 we can find the diameter. Appling the rule of three (proportional)\n(22, 7, 360,?)\n\\(\\frac{360 \\times 7}{22} \\approx 114.54\\)\nFor an arc length the same as the e.g. arc length=100, radius=100 or arc length=150 for radius=150, you see the angle is always around 58 degrees (1 radian) for different values of radius.\nIf you don’t have a sense of the arc length with a radius so far, you can get a sense of it using the third function the DrawAngle which takes and angle and a given radius and shows you the arc length you would get.\n \nAs the arc length and the angle scale. You can use the rule of three to get any other angle you want e.g. for angle 100 the radius 100 circle will give (70,122,100,?)\nThis gives \n\\(\\frac{122 \\times 100}{70}\\sim 174\\)",
+    "objectID": "plot.html#tracing-and-zooming",
+    "href": "plot.html#tracing-and-zooming",
+    "title": "13  Graphs",
+    "section": "13.2 Tracing and zooming",
+    "text": "13.2 Tracing and zooming\nplot trace [graph] lets you move along the graph with the mouse or the left and right arrow keys. On a line the point slides along the line between the points; on bars it jumps from bar to bar. The sprite marks the point and a speech bubble shows the series, x and y. n moves to the next series, + (or =) zooms in and - zooms out about the point. Click the mouse or press Enter to stop: a dot stays on the graph with dotted lines to the axes, and the block reports a list of x, y and the graph (changed if you zoomed). Give the sprite a small costume.\nplot zoom [graph] by [2] zooms about the centre (below 1 zooms out) and reports the new graph.\nnumber example [plot] 1 to 9 shows all of this. In the strip below, the first picture is plot zoom, then a trace in progress and the finished trace.",
     "crumbs": [
-      "Geometry",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Arc length and angles</span>"
+      "Graphs and surds",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Graphs</span>"
+    ]
+  },
+  {
+    "objectID": "drawing-tools.html",
+    "href": "drawing-tools.html",
+    "title": "14  Ruler-and-compass constructions",
+    "section": "",
+    "text": "14.1 The tools\ndrawing tools [drawing] tool [line] entry [ ] direction [horizontal] scale [30] working [ ] at [ ] clear stage [✓] draws constructions with a ruler (the same ruler as show decimal scale), one move per call, so a child can build the roots of 2, 3, 4… — the surd spiral. It reports the drawing: a list that remembers the scale, the named points and every line and arc as numbers. Leave drawing empty to start; put the drawing you got into drawing to go on.\nThe points are O (the zero of the ruler), then A, B, C… in the order they are made, or a name you give with as at the end of the entry. last means the last point made. Names of points that sit on top of each other move out on thin leader lines.\nThe dropdown tells you what each tool wants.\nworking. Tick it and every slanted line made from two points writes its working in the colour of the line, for example √(10² + 3²) = √(100 + 9) = √109, then √(109 + 2²) = √113. The added length is written inside the triangle, left of its vertical line, and the root on the slanted line. A perfect square ends with its value (√4 = 2).\nscale is pixels per cm and at is where the zero of the ruler goes (a list x, y); both only matter for the first call. The ruler grows as the drawing does, and is cut short so that it stays on the stage.\ndrawing point [name] of [drawing] reports list(x, y) in cm for a point, for example the point found by intersect after 10, 3: item 1 is 10.4403, √109.\nThe pictures: the roots of 2, 3 and 4 (number example [drawing tools] 1), 10, 3, 2 (example 2), 11, 4, 2, 1 (example 4) and typed commands (example 5). Example 3 is 8, 2, 1, example 6 shows undo and example 7 sets the length with the mouse.\nLimits. The label of a slanted line is written at the top left (it cannot be turned along the line); points close together can overlap their names; working is only written when both sides are whole numbers or roots of whole numbers; the mouse length redraws at every move, so it is slower than the other calls.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ruler-and-compass constructions</span>"
+    ]
+  },
+  {
+    "objectID": "drawing-tools.html#the-tools",
+    "href": "drawing-tools.html#the-tools",
+    "title": "14  Ruler-and-compass constructions",
+    "section": "",
+    "text": "line. entry is a length (10: from the last point, horizontal or vertical as direction says; a negative length goes left or down), a point and a length (B 5: from that point), or two points (O B: a line between them). With entry empty the learner moves the mouse along the ruler, the length snaps to 0.1 cm, and a click fixes it.\nninety. entry is a length (3) or a point and a length (B 3): a line at 90 degrees to the line that ended at that point, or to the ruler if none did. A positive length turns anticlockwise (up), a negative one clockwise (down), and the length is written beside it.\narc. entry is a point, or a centre and a point; a number is the stop angle. It swings about O (or the centre) from that point (the last point if none) down to −5 degrees, a little below the ruler, so the arc crosses it. Two numbers are the start and the stop angle.\nintersect. The arc meets the ruler line. The point is found by calculation (a circle meets the line y = 0 at x = cx ± √(r² − cy²); the one inside the arc is taken), named, and becomes the last point, so the next ninety stands on it. Because the arc is kept as a centre, a radius and two angles, nothing is searched for on the stage.\ncommand. Type the whole move yourself, for example ninety 3 at B as C.\nundo. Takes the last move away.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ruler-and-compass constructions</span>"
+    ]
+  },
+  {
+    "objectID": "pythagoras.html",
+    "href": "pythagoras.html",
+    "title": "15  The Yuktibhasha proof and Baudhāyana triples",
+    "section": "",
+    "text": "15.1 show Yuktibhasha proof\nshow Yuktibhasha proof a [3] b [2] step [auto] pause [1] secs at [ ] clear stage [✓] shows the Yuktibhasha proof that c² = a² + b² for a right triangle with sides a and b.\nOn top it draws the squares a² (blue), b² (green) and c² (yellow). Below, a² and b² stand side by side and are cut from the point b along the bottom. The triangle on the left (sides b and a) slides up and right; the triangle on the right (sides a and b) slides up and left. Their paths cross, and they land on top so that the shape is the tilted square c² on the two cuts. The small triangle on the right carries c = √(a² + b²) and c² = a² + b², written with write math. When the two formulas do not fit beside the figure, they move so that they stay on the stage.\nStep 0 only reports; 1 draws the squares on top; 2 adds a² and b² with the two triangles; 3 slides the left triangle; 4 slides the right one and adds the labels; auto does them all. It reports c and the number of steps.\nThe sliding triangles are copies made with pen trails and stamped where they land, so the finished picture is all on the stage: right-click the stage and choose pic… to save it for a book. Sliding needs clear stage ticked; without it the triangles are drawn in place.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>The Yuktibhasha proof and Baudhāyana triples</span>"
+    ]
+  },
+  {
+    "objectID": "pythagoras.html#baudhāyana-triples",
+    "href": "pythagoras.html#baudhāyana-triples",
+    "title": "15  The Yuktibhasha proof and Baudhāyana triples",
+    "section": "15.2 Baudhāyana triples",
+    "text": "15.2 Baudhāyana triples\nBaudhāyana triples [6] reports the first n primitive Pythagorean triples as a list of lists (n from 1 to 200). Each item has 5 numbers: a = m² − n², b = 2mn, the hypotenuse c = m² + n², then m and n. m runs 2, 3, 4, … and n from 1 up to m − 1, and only the pairs with no common factor where one of them is even are kept, so doubled triples such as 6, 8, 10 do not appear. m is larger than n, so c is always the largest. The legs are not sorted: 15, 8, 17 comes as it is.\nBaudhāyana triples 3 reports [3, 4, 5, 2, 1], [5, 12, 13, 3, 2], [15, 8, 17, 4, 1]. Use item 1 and item 2 of an item as a and b in show Yuktibhasha proof.",
+    "crumbs": [
+      "Graphs and surds",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>The Yuktibhasha proof and Baudhāyana triples</span>"
+    ]
+  },
+  {
+    "objectID": "operators.html",
+    "href": "operators.html",
+    "title": "16  Operators",
+    "section": "",
+    "text": "These reporters are in Snap!’s Operators section. They answer a question without drawing anything, so a script can use them to check a learner’s answer.\nis [13] [prime ▾] reports true or false. The menu has:\n\nprime: a whole number from 2 whose only factors are 1 and itself;\nsquare: a whole number times itself (49);\ncube: a whole number times itself three times (27);\nrecurring decimal: a fraction such as 1/3 whose decimal never ends (3/8 = 0.375 ends, so false: in lowest terms its bottom has only 2s and 5s), or a decimal such as 0.142857142857, judged by its repeating digits.\n\nHCF of [12] [18] reports the highest common factor, also called the greatest common divisor. LCM of reports the lowest common multiple.\nruleof3 [a] [b] [c] direct [ ] reports the answer of the rule of 3 (a, b, c, ?): b × c ÷ a when direct is ticked, b × a ÷ c for inverse proportion. To write the working, use \\sh{ruleof3 …} in write math (Section 1.2).",
+    "crumbs": [
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Operators</span>"
     ]
   },
   {
     "objectID": "sensing.html",
     "href": "sensing.html",
-    "title": "12  Sensing",
+    "title": "17  Sensing",
     "section": "",
-    "text": "ask [What is 7 × 8?] until answer is [56] within [0] limit [10] times asks the question until the answer typed is right, saying Try again. before the question after a wrong answer. With numbers, an answer within the error counts: with ans 3.15 and within 0.1, 3.1 and 3.2 are both right. Text answers must match (capitals do not matter). After limit tries (10 if empty) it says Out of tries for 2 seconds and moves on. It reports a list: item 1 is true if the answer was right and false if the tries ran out; item 2 is the number of tries. So if item 1 of the answer is false, a script can show the working.\npick up and place [costume] lets a learner move a shape. The sprite puts on the costume (for example one drawn with the pen and kept with pen trails in a variable; empty keeps its own costume) and waits for a click on the shape. The shape then follows the mouse by its centre (for a pen-trails costume, where the sprite stood when the costume was made). r turns it 5° clockwise and l 5° anticlockwise; with shift held, 1°. The next click puts it down, and the sprite stays there wearing the shape. It reports a list: x, y and the direction (90 is as drawn). To place several shapes, use a clone or another sprite for each.",
+    "text": "17.1 ask until answer is\nThese blocks are in Snap!’s Sensing section. They help turn a picture into a game or a practice activity.\nask [What is 7 × 8?] until answer is [56] within [0] limit [10] times asks the question until the answer typed is right, saying Try again. before the question after a wrong answer. With numbers, an answer within the error counts: with answer 3.15 and within 0.1, 3.1 and 3.2 are both right. Text answers must match (capitals do not matter). After limit tries (10 if empty) it says Out of tries for 2 seconds and moves on.\nIt reports a list: item 1 is true if the answer was right and false if the tries ran out; item 2 is the number of tries. So if item 1 of the answer is false, a script can show the working.",
     "crumbs": [
-      "Tools",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sensing</span>"
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Sensing</span>"
+    ]
+  },
+  {
+    "objectID": "sensing.html#pick-up-and-place",
+    "href": "sensing.html#pick-up-and-place",
+    "title": "17  Sensing",
+    "section": "17.2 pick up and place",
+    "text": "17.2 pick up and place\npick up and place [costume] lets a learner move a shape. The sprite puts on the costume (for example one drawn with the pen and kept with pen trails in a variable; empty keeps its own costume) and waits for a click on the shape. The shape then follows the mouse by its centre (for a pen-trails costume, where the sprite stood when the costume was made). r turns it 5° clockwise and l 5° anticlockwise; with Shift held, 1°. The next click puts it down, and the sprite stays there wearing the shape.\nIt reports a list: x, y and the direction (90 is as drawn). To place several shapes, use a clone or another sprite for each.",
+    "crumbs": [
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Sensing</span>"
+    ]
+  },
+  {
+    "objectID": "angles.html",
+    "href": "angles.html",
+    "title": "18  Angles and arc length",
+    "section": "",
+    "text": "18.1 Angle blocks under Pen\nTwo blocks in Snap!’s Pen section show the original definition of an angle, as a part of a circle, across several circles at once. Neither needs any other code: run it and it draws the picture.\nShowAngleDegree [60] degrees → [75] ↔︎ [25] ↻ [4] shows an angle in degrees: the arc as a share of the perimeter divided into 360 parts, and how many parts it covers on each circle. The inputs are the angle in degrees, the inner radius, the step in radius from one circle to the next, and the number of circles.\nShowAngleRadian [1.5] radian → [100] ↔︎ [25] ↻ [4] shows an angle in radians: the arc length as a ratio to the radius, on each circle. The inputs are the angle in radians, the inner radius, the step in radius and the number of circles. It also marks wherever the arc reaches a whole radius: for 1.5 it marks where it reaches 1 radian (arc length = radius) and then the remaining 0.5.",
+    "crumbs": [
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
+    ]
+  },
+  {
+    "objectID": "angles.html#what-is-an-angle",
+    "href": "angles.html#what-is-an-angle",
+    "title": "18  Angles and arc length",
+    "section": "18.2 What is an angle?",
+    "text": "18.2 What is an angle?\nFormal, faith-based mathematics, in the Class X textbook, defines an angle as the figure formed when two straight lines meet at a common point, the vertex, with the space between those lines as the measure of the angle: the “corner” made by two intersecting lines.\nThe space between two lines does not seem very specific, does it? When two lines intersect they make four angles, taken as adjacent pairs. What exactly is one angle, then?\nNormal, fact-based mathematics uses an older definition, based on circles, not lines. An angle is the ratio of the length of an arc to its perimeter (in degrees, with the perimeter divided into 360 pieces), or the ratio of the length of the arc to its radius (in radians).\n\nLet us illustrate degrees with an example. Take a circle and cut it into 360 parts. What does half the circle correspond to? 180 parts. How about 1/6 of the circle? 360 ÷ 6 = 60 parts.\nTake a larger circle with the same centre, again cut into 360 parts. The parts are spaced further apart, because its perimeter is bigger. How many parts does 1/6 of the larger circle have? 60 parts again.\nThe number of parts an arc covers, as a share of the whole circle of 360 parts, is the degree. The points marking 60 parts on circles with the same centre all fall on a line, and this is why an angle is drawn with lines. Even with the formal definition, when an angle is drawn with two straight lines, an arc is drawn between them: a trace of the original definition.",
+    "crumbs": [
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
+    ]
+  },
+  {
+    "objectID": "angles.html#exploring-arc-length",
+    "href": "angles.html#exploring-arc-length",
+    "title": "18  Angles and arc length",
+    "section": "18.3 Exploring arc length",
+    "text": "18.3 Exploring arc length\nThe picture of 360 pieces in a circle is in the Snap! project ArcLengthAngle. That project has three blocks.\nDrawCircle draws the reference frame below. Its inputs are the small tick step, the big tick step and the radius; it uses the sprite’s position as the centre of the circle. Turn ShowValue on to write the value of the big ticks.\n \nDrawArc draws an arc of a given length on a circle of a given radius, and writes the length next to the arc in the same colour as the arc.\n \nTry different radii and guess the length of the arc that goes all round the circle, the perimeter. As the circle grows, the perimeter grows in proportion. A diameter of 7 gives a perimeter of about 22 (22/7 ≈ 3.14, correct to two decimal places).\nAll circles are similar, so the rule of three estimates the perimeter of any circle. For a radius of 100, a diameter of 200: (7, 22, 200, ?)\n\\[\\frac{22 \\times 200}{7} \\approx 628.57\\]\nIn the same way we can find the diameter (and so the radius) from a perimeter. For a perimeter of 360: (22, 7, 360, ?)\n\\[\\frac{360 \\times 7}{22} \\approx 114.55\\]\nWhen the arc length equals the radius (arc length 100 with radius 100, or 150 with radius 150), the angle is always about 57.3 degrees, whatever the radius: this is 1 radian.\nDrawAngle takes an angle and a radius and shows the arc length you get, to build a sense of how arc length goes with radius.\n \nArc length and angle scale together, so the rule of three gives any other angle. An angle of 70° on a circle of radius 100 has an arc of about 122; for 100° on the same circle: (70, 122, 100, ?)\n\\[\\frac{122 \\times 100}{70} \\approx 174\\]",
+    "crumbs": [
+      "Operators, Sensing and Pen",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Angles and arc length</span>"
     ]
   },
   {
@@ -256,18 +604,370 @@
     "href": "version-history.html",
     "title": "Appendix A — Version history",
     "section": "",
-    "text": "A.1 What changed in numbers_v13.xml\nThe blocks do the same mathematics as before. These are the changes; every picture in this guide was taken before them, so block names in the pictures are the old ones.\nReadable names. Block names are now ordinary words, such as draw fraction and show dienes. Each section of this guide gives the old name in brackets.\nHidden helpers. Blocks that are only used inside other blocks are hidden from the palette, and their names start with num. Edit a visible block to see and change them.\nWhere and how big. Drawing blocks have an at input that takes a position: a list x, y, for example from Snap!'s position block. Leave it empty to draw where the sprite is; the number line and the staircase keep their old places when it is empty. They also have size inputs and a clear stage box, and the defaults draw the same picture as before.\nDienes blocks are drawn. The pieces are drawn by the program the first time they are needed instead of being stored as pictures, so the file is about half the size. show dienes shows a number, or works out a + b or a − b in three rows (see Dienes blocks: numbers and expressions).\nMessages. When a block cannot do what it is asked, a message shows for 2 seconds and nothing changes.\nThe &gt; block. The project had changed Snap!'s own &gt; block so that it worked as ≥ (greater than or equal). It is an ordinary &gt; again. The one block that relied on the old meaning now uses ≥ itself.\nLook. Fraction circles are shaded clockwise from 12 o'clock with the fraction centred under them; the lines joining the decimal number lines are grey; the grid's ones strips are at least 8 pixels wide; the staircase has a pale fill; the number line's numbers are size 16.\nNew in numbers_v4.xml: fractions you can type. draw fraction now reads text: a fraction (3/4), a mixed number (2 1/3), a sum or difference (1/2 + 1/4), a product (3/4 x 2/3) or a quotient (3/4 / 1/2), each with its own picture. A new reporter, next equivalent fraction, steps 3/4 to 6/8 to 9/12. See Library: Fractions.\nNew in numbers_v5.xml: captions, results and typed fractions everywhere. draw fraction has a caption box (untick it to draw the picture only) and a show result box that adds the answer the way the picture shows it (3/4 × 2/3 = 6/12). Every fraction block takes a typed fraction such as 24/36; a list still works, and the reporters give back the kind they were given. write fraction writes 1/2 / 3/4 with its flip: 1/2 ÷ 3/4 = 1/2 × 4/3.\nNew in numbers_v6.xml: Dienes expressions. One block, show dienes, takes a number (444) or two numbers (444 - 253, 263 + 185). With two numbers it shows the working in three rows and goes column by column from the ones, unbundling and bundling by itself while the pieces move. The step input shows one column at a time. The older move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition and others) are hidden from the palette but still work in older projects.\nNew in numbers_v7.xml: show factors. show factors, in the Numbers category, draws every way of making a number from 1 to 100 as a rectangle of tokens (12: 1 × 12, 2 × 6, 3 × 4). Gaps and coloured brackets show the prime factors. numbers examples 8 and 9 use it.\nNew in numbers_v8.xml: fraction bars. draw fraction has a shape input (circle or bar) and a label input that writes on each piece its fraction, decimal, % or angle. A new block, draw fraction number line, lines up with the bars when it has the same unit length. fractions examples 13 to 15 show them.\nNew in numbers_v9.xml: arithmetic progressions. Three ShowNumbers blocks: AP reports the terms of an arithmetic progression (whole numbers, integers or fractions; leave inputs empty for a random one), show AP ladder draws it as a ladder of bars, and show AP sum turns a copy upside down on top to make a rectangle and works out the sum, step by step. show numbers examples 14 to 16 use them.\nNew in numbers_v10.xml: three shapes for a whole. draw fraction has shape circle, bar or square, and the model input is gone. A square is a whole you can see at once (a rectangle can have any length and breadth, so it is not one whole); any fraction can be drawn on it, in upright strips. Fraction × fraction is drawn the way each shape shows it: of inside a circle, two rows and a number line for a bar, area (strips one way, rows the other) for a square. fractions example 10 shows all three.\nNew in numbers_v11.xml: mixed numbers in ×. Fraction × fraction now takes mixed numbers and improper fractions on every shape: 1 1/2 × 2 1/3 is one copy of 2 1/3 and half of another. A picture too big for the stage is made smaller, with a 2-second message giving the size used. fractions example 16 shows 1 1/2 × 2/3 on all three shapes.\nNew in numbers_v13.xml: show integers. One block shows an integer expression such as 2 - (3 - 5) as red and black tokens, as arrows on a number line, or both, and works it out step by step, brackets first. subtract by take away reads every minus as remove and adds zero pairs when there is not enough to remove; subtract by flip turns the tokens after a minus over. It reports the step captions and the answer. The integer tokens look like Othello pieces now: red for +, black for −, and a faded red-on-black pair with 0 for a zero pair. integer number line, integer go to and integer jump were retired: show integers draws the number line. show AP sum has a pause input (1.5 seconds) for step 0. show numbers examples 8, 17 and 18 use show integers.\nNew in numbers_v24.xml: Roman in \\sh and Dienes division. \\sh{roman 34} writes a number the Roman way and \\sh{roman 23×45} draws the halving and doubling table, with no place colours (Roman numerals have no place value). They use the roman blocks that were already in the library, which are now hidden (roman numeral of, roman multiplication steps, show roman multiplication). show dienes [1210 / 12] shares a number between that many people (a up to 9999, b from 1 to 99) and shows what one person gets; its written side is \\sh{1210/12}{step}, the same division as in write math, and its rows build up step by step.\nNew in numbers_v23.xml: multiplication, division, notes and steps in \\sh. \\sh{102x32} writes a column multiplication (up to 999 × 999) and \\sh{1210/12} a long division (divisor up to 99), coloured by place. A star adds grey notes beside each row (\\sh*{42^2} writes 4² | 2² and 2 × 4 × 2). A second bracket draws up to that step: \\sh{1210/2}{2}. draw number grid now writes its column multiplication with \\sh*.\nNew in numbers_v22.xml: short cuts in write math. \\sh{47^2} in write math draws the short cut for a square (10 to 999) and \\sh{47^3} for a cube (10 to 99), coloured by place, with the carries in red on top of the first row. square short cut and cube short cut now use it, so square short cut also takes three-digit numbers, and the answer keeps its zeros (47² = 2209, 42³ = 74088).\nNew in numbers_v21.xml: the number grid, ask until and pick up and place. draw number grid [23 x 46] (ShowNumbers) is new: type the multiplication as one expression and it draws the grid with its labels and, step by step, the working in long form and the column multiplication, all coloured by place. ask until (Sensing) now has within [0] and limit [10] times and reports whether the answer was right and how many tries it took. pick up and place [costume] (Sensing) lets a learner drag a shape with the mouse and turn it with r and l. The old draw number grid [32] × [44] is hidden.\nNew in numbers_v20.xml: the Yuktibhasha proof. show Yuktibhasha proof a [3] b [2] (ShowNumbers) shows the proof that c² = a² + b²: two triangles cut from a² and b² slide across into the tilted square c². The finished picture can be saved for a book.\nNew in numbers_v19.xml: more marks in write math. write math learns typed shortcuts (&gt;= &lt;= != =&gt;), symbols for comparing, sets and logic (\\union, \\in, \\N, \\therefore, \\pi and more), \\f{name}{ } for any function, \\color{name}{ }, \\box{ }, \\abs{ }, \\matrix{1, 2; 3, 4}, \\d{number}{places} for rounding, \\dot, cube and other roots, ratio and proportion spacing, \\carry{ }, \\borrow{ }, \\cancel{ } and \\\\ for a new line. A backslash before a mark writes the mark; \\[ or \\{ with no partner writes just the bracket; \\t{ } writes anything exactly as typed, a backslash too. {km}/h now stacks as a fraction (km/h stays km/h). is prime is gone: use is [n] [prime] in Operators. write math examples now go to 15.\nNew in numbers_v18.xml: tidier palettes and the staircase. The palettes are tidied. Operators gets is [13] [prime / square / cube / recurring decimal], roman numeral of, HCF of and LCM of; Sensing gets ask until. All the factor blocks move to Fractions: show factors, show factor circles, show divisibility, show common multiples and show HCF and LCM cuboid, with one factors examples block. HCF is called HCF everywhere. show staircase [3 * 5] on stair [0] draws a wooden staircase in 3D for multiplying integers and replaces the three staircase blocks. Hidden (still working in old projects): is prime, idli plate (draw fraction with shape idli plate draws it), draw factor circle (show factor circles [13] does it), show AP ladder (show AP sum step 0 draws it), make staircase, staircase go to, staircase one step, the two integer tokens blocks, draw blocks and smallest common factor. Example sets are merged: natural number examples, integer examples and factors examples. Fraction circles, bars, factor circles and the cuboid now colour their parts with Snap’s fill block instead of many lines, which is quicker.\nNew in numbers_v17.xml: write math, HCF and LCM. write math writes mathematics the way it is printed, from a simple markup a child can type: 3/4 is a fraction, 2^3 a power, [605] colours each digit by its place, and equations go between $ signs, where letters are variables in a maths font ($2x + 3y = 7$). It replaces write wrapped and write fraction, which are gone from the palette (old projects that use them must change to write math). is prime reports whether a number is prime, and three new blocks show the HCF and LCM: show common multiples and show HCF and LCM cuboid (ShowNumbers) and LCM method (Numbers). write expression and write number are gone (write math does both), and the two rule of 3 blocks are now one. Prime factor circles now use the bracket colours of show factors (2 orange, 3 blue, 5 green, 7 purple, bigger primes red). New example sets: write math examples (10) and HCF and LCM examples (8).\nNew in numbers_v16.xml: steps, the idli plate and example sets. Every block that works in steps (show integers, show divisibility, show AP sum, show dienes) now has step auto, 0 and 1, 2, 3…: auto plays every step; 0 shows the question only and reports the number of steps and the answer; a number plays that one step, from the picture of the step before, so a script can call 1, 2, 3 in turn. show AP sum is now a reporter. draw fraction has a fourth shape, idli plate, for a division: the idli plate model of sharing (see Dividing fractions: the idli plate), with blocks to find, move and turn the idli pieces. show dienes no longer fails after the red stop sign, and its global variable dienes sets is visible. The ShowNumbers examples are split into dienes, integer, AP, show factors, show divisibility and number grid examples; the example numbers in the What changed notes below refer to the old show numbers examples.\nNew in numbers_v15.xml: prime factor circles. draw factor circle draws a number as a ring cut into one part for each prime factor, each prime in its own colour. show factor circles takes a question written as you would say it (HCF of 12, 18; LCM of 16, 24; (3 × 4) × 5; 30 ÷ 4; 3 × 5 + 3 × 4) and draws it line by line. show factors has a new as input: rectangles or prime circles. show numbers examples 22 to 26 and numbers example 10 use them.\nNew in numbers_v14.xml: show divisibility. One block shows why the divisibility rules for 2 to 11 work, with Dienes pieces split the way Maker Math Book 1 (Ranganathan, n.d.) splits them, step by step: the pieces, the split, the leftovers and the check. 7 has its own six steps with columns of 7 and a black block that slides onto a strip. It reports the step captions and whether the number is divisible. show numbers examples 19 to 21 use it.\nChanged in numbers_v14.xml: Dienes pieces. show dienes and show divisibility draw their pieces with the same hidden block, so the pieces no longer have dark outlines; light grid lines show the cubes.\nChanged in numbers_v12.xml: old Dienes blocks removed. The older Dienes move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition, show dienes number and their helpers) are gone; show dienes does all of it. The file is smaller and opens a little faster. show numbers example 3 now shows unbundling with show dienes (324 - 50).\nFixed in numbers_v10.xml: dropdown menus. The menus of labels in draw fraction number line, of in AP, step in show AP sum and step in show dienes showed all their choices as one long line. Each choice is now its own item.\nFixes. Captions wrap inside the stage, the labels on the decimal number lines no longer overlap, the Roman multiplication table fits its longest entry, the square and cube short cuts accept 10 and 99, and the label of an improper fraction sits under all its circles.",
+    "text": "A.1 numbers_v40.xml\nChanges to the library, newest first. The pictures in this book were taken at different versions, so some show older colours or block names.\nBaudhāyana triples. Baudhāyana triples [n] (Graphs and surds, next to show Yuktibhasha proof; added in v39 as pythagorean triples [n]) reports the first n primitive Pythagorean triples as lists of 5: a = m² − n², b = 2mn, c = m² + n², m, n.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
     ]
   },
   {
-    "objectID": "version-history.html#what-changed-in-numbers_v13.xml",
-    "href": "version-history.html#what-changed-in-numbers_v13.xml",
+    "objectID": "version-history.html#numbers_v38.xml",
+    "href": "version-history.html#numbers_v38.xml",
     "title": "Appendix A — Version history",
-    "section": "",
-    "text": "Ranganathan, Sanjeev. n.d. Maker Math, Book 1: The Book of Numbers. C3STREAM Land, Auroville.",
+    "section": "A.2 numbers_v38.xml",
+    "text": "A.2 numbers_v38.xml\nThree fixes to the fraction colours. A single circle drawn without labels (and draw equivalent fractions) now has the denominator colour, a pale tint and a coloured caption, like the others. Labels on circle and bar pieces are written in white when the denominator is 5, 7, 8, 9 or 11, so they can be read on the dark colours. When two neighbouring parts of a sum have the same colour (1/5 + 2/5, 15/36 + 14/36) a thick black line shows where one ends and the next begins.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v37.xml",
+    "href": "version-history.html#numbers_v37.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.3 numbers_v37.xml",
+    "text": "A.3 numbers_v37.xml\nFractions are coloured by denominator. draw fraction (for sums, bars and squares, and the captions under them) colours each fraction by its denominator: 2 orange, 3 green, 5 purple, 7 blue, 11 magenta from the Mother’s symbol, with 4, 8, 9, 6, 10, 12 made from their primes and grey above 12. The unshaded part is a pale tint of the same colour and every cut is black. Products and quotients keep their own colours for now.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v36.xml",
+    "href": "version-history.html#numbers_v36.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.4 numbers_v36.xml",
+    "text": "A.4 numbers_v36.xml\nClearer pictures. drawing tools (surds): each working line, the added length (4, 2, 1; written inside the triangle, left of its vertical line) and the root on the slanted line (√137, √141, √142) are written in the colour of their slanted line. Names of points that sit on top of each other (C, E, G ...) move out on thin leader lines. The ruler is cut short so that it stays on the stage. draw number grid with decimals or division: the width is split by place too (1.3 into 1 and 0.3; 13 into 10 and 3), cells are coloured by the place of the product, double arrows mark the total width and the answer, and the totals are written with place-value colours. Integers on the number line: the question frame puts the dot at 0, a zero-length step no longer writes its label over the next one, and the dot is red for an answer of 0 or more and black for a negative answer. The integer tokens are drawn smoother (smooth rim, more shading rings, softer highlight). show Yuktibhasha proof: the two formulas move below the c² square when they would run off the stage. fill bar writes its working (398 x 10 / 100 = 39.8) and lists all the steps, six to a line. plot: as [line only] joins the points with no dots. Also fixed: a square product (draw fraction, shape square) now colours the second fraction fully when the first fraction is 1/2 or more.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v35.xml",
+    "href": "version-history.html#numbers_v35.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.5 numbers_v35.xml",
+    "text": "A.5 numbers_v35.xml\nCubes to 99, steps and cuts. show dienes [n^3] now opens any cube from 11 to 99 whose ones digit is not 0 (23^3, 47^3, 99^3): the purple 10s cube is at the back corner, the orange b cube is nearest you, and the green slabs and blue bars are pulled out towards you. Small cubes show every unit line; big ones show lines at every ten. draw fraction has two new inputs at the end: cut (columns or rows; with shape square a single fraction is cut into upright strips or into rows) and step (for shape idli plate: auto plays every step, 0 shows the question, 1, 2, 3 show that step). A product drawn as a square now cuts the first fraction in columns and the second in rows, over one square. In write math, \\n starts a new line at the same left edge. \\sh{5/12+7/18} with a common factor now crosses on the ladder: 5 is joined to 3 and 7 to 2 (green), the 12 to the 3 by a dashed blue line, and the big cross over the + sign is gone. \\sh{roman 65x53} draws the table lines and first row in fixed dark colours.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v34.xml",
+    "href": "version-history.html#numbers_v34.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.6 numbers_v34.xml",
+    "text": "A.6 numbers_v34.xml\nA library. numbers_v34.xml is now a library file, not a project: File, Import... adds it to any project and Open would replace the project. It has five sections (Numbers, Factors, Fractions, Decimals and percent, Graphs and surds); the eight examples blocks are one block, number example [topic] [number], in Numbers. The integer tokens (red +, black − and the zero pair) are drawn by the code, so the library needs no costumes; the old tokens-as-clones blocks and their example are gone, and the staircase examples use the sprite's own costume. A project that uses the blocks must contain them: import the library into it before you save.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v33.xml",
+    "href": "version-history.html#numbers_v33.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.7 numbers_v33.xml",
+    "text": "A.7 numbers_v33.xml\nDrawing tools. drawing tools draws a line on a ruler, a perpendicular (ninety), an arc and the point where the arc meets the line, one move at a time, so a child can build the roots of 2, 3, 4... (the surd spiral). It keeps the points and the lines and arcs as numbers, so it can carry on from any named point, and finds the intersection by calculation. drawing point reports a point in cm. drawing tools examples 1 to 7 show it.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v32.xml",
+    "href": "version-history.html#numbers_v32.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.8 numbers_v32.xml",
+    "text": "A.8 numbers_v32.xml\nThree more ways to fill. In fill bar, as is now bar, capsule, hundred square (1 square is 1%), strip (percent above, the amount below) or pie (from 12 oclock, clockwise).",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v31.xml",
+    "href": "version-history.html#numbers_v31.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.9 numbers_v31.xml",
+    "text": "A.9 numbers_v31.xml\nThe test tube is now a capsule. In fill bar, as is bar or capsule: a pill shape, round at both ends, so it is symmetric. An old project that says test tube draws a capsule.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v30.xml",
+    "href": "version-history.html#numbers_v30.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.10 numbers_v30.xml",
+    "text": "A.10 numbers_v30.xml\nFill bar and bar value. fill bar fills a bar or a capsule in steps of percent of a denominator (50%, 10%, 5%, 1%, 0.5%, 0.1%, or any percent), to find a percent of a number such as 236 out of 398. It keeps the list of steps in the bar it reports, so a step can be added or the last one taken off (undo). bar value reports the sum so far and the percent filled. fill bar examples show it.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v29.xml",
+    "href": "version-history.html#numbers_v29.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.11 numbers_v29.xml",
+    "text": "A.11 numbers_v29.xml\nPlot, plot trace and plot zoom. plot draws a list of list(x, y) as a line or as bars and reports the graph, so more series can be added to it; plot trace moves along it with the mouse or the arrow keys; plot zoom zooms it. They come from the graph part of the algebra library, without the equations.\nMore \\sh forms, a 3D cube, decimals. \\sh{inplace 1210/2} divides on the digits; \\sh{int 3x(-2)} multiplies integers as repeated addition in red and black; \\sh{5/12+7/18} adds or subtracts two fractions with the LCM ladder and the big X; \\sh{ruleof3 ...} is colour coded and has real steps. show dienes [12^3] builds (10+2)^3 as pieces (11 to 19), and show dienes [2.35 + 1.78] shows decimals to two places. draw number grid takes decimals (1.6 x 1.4) and division (1210/12 digits 3). Write math examples 26 to 32 and natural number examples 14 to 18 and 26 to 29 show them.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v28.xml",
+    "href": "version-history.html#numbers_v28.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.12 numbers_v28.xml",
+    "text": "A.12 numbers_v28.xml\nShow decimal as a scale or as an area. show decimal now has a mode input: zoom3digits (the old number lines), scale (a ruler in cm with a blue line for the number) and area (the number as pieces on green graph paper, or a product or a sum). Both report their scale in pixels per cm.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v26.xml",
+    "href": "version-history.html#numbers_v26.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.13 numbers_v26.xml",
+    "text": "A.13 numbers_v26.xml\nThe Numbers palette is gone. write math is now the first block of ShowNumbers, with write math examples. \\sh{ruleof3 5 40 8 direct=true} writes the rule of 3 (step 0 is the question, auto, the default, the whole working; direct=false is inverse proportion), and \\sh{lcm 12 18 24 factors=2,3} draws the ladder of divisions (factors is optional). A new Operators reporter, ruleof3 [a] [b] [c] direct [ ], reports the answer for checking. The blocks write rule of 3, LCM method, square short cut, cube short cut and numbers examples are hidden or removed: \\sh covers them, so the sections below that describe them are history. Examples: the ones that used hidden blocks (idli plate, draw factor circle, draw blocks, integer tokens, the Roman blocks) are removed; new ones show \\sh for squares, cubes, multiplication, division, roman, ruleof3 and lcm, dienes division, the number grid at, simplify once, simplest form, turn piece, HCF of, LCM of, ask and pick up and place. Counts: natural number examples 20, write math examples 25.\nTyped states in show dienes, place-colour carries, number grid. show dienes accepts a state after an = sign: 264 + 178 = {12} (12 ones), 264 + 178 = {1}2 (a ten bundled), 1234 = 11{13}4 (unbundling), 123{14} = 12{3+1}4 (bundling). A brace round a single digit means a bundled piece arriving; a brace of 10 or more is an overfull count; zeros are written only where they matter. A wrong value gives a 2-second message and no picture; skipped states are played one picture per second. Carries and borrows in \\sh take the colour of the place they move into. The ones in the Dienes pieces have a small gap. The number grid writes [23] × [46] in place colours, and its at is the top left corner of the grid. dienes examples 10 and 11 add 264 + 178 ones first and hundreds first.\nRoman in \\sh and Dienes division. \\sh{roman 34} writes a number the Roman way and \\sh{roman 23×45} draws the halving and doubling table, with no place colours (Roman numerals have no place value). They use the roman blocks that were already in the library, which are now hidden (roman numeral of, roman multiplication steps, show roman multiplication). show dienes [1210 / 12] shares a number between that many people (a up to 9999, b from 1 to 99) and shows what one person gets; its written side is \\sh{1210/12}{step}, the same division as in write math, and its rows build up step by step.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v23.xml",
+    "href": "version-history.html#numbers_v23.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.14 numbers_v23.xml",
+    "text": "A.14 numbers_v23.xml\nMultiplication, division, notes and steps in \\sh. \\sh{102x32} writes a column multiplication (up to 999 × 999) and \\sh{1210/12} a long division (divisor up to 99), coloured by place. A star adds grey notes beside each row (\\sh*{42^2} writes 4² | 2² and 2 × 4 × 2). A second bracket draws up to that step: \\sh{1210/2}{2}. draw number grid now writes its column multiplication with \\sh*.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v22.xml",
+    "href": "version-history.html#numbers_v22.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.15 numbers_v22.xml",
+    "text": "A.15 numbers_v22.xml\nShort cuts in write math. \\sh{47^2} in write math draws the short cut for a square (10 to 999) and \\sh{47^3} for a cube (10 to 99), coloured by place, with the carries in red on top of the first row. square short cut and cube short cut now use it, so square short cut also takes three-digit numbers, and the answer keeps its zeros (47² = 2209, 42³ = 74088).",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v21.xml",
+    "href": "version-history.html#numbers_v21.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.16 numbers_v21.xml",
+    "text": "A.16 numbers_v21.xml\nThe number grid, ask until and pick up and place. draw number grid [23 x 46] (ShowNumbers) is new: type the multiplication as one expression and it draws the grid with its labels and, step by step, the working in long form and the column multiplication, all coloured by place. ask until (Sensing) now has within [0] and limit [10] times and reports whether the answer was right and how many tries it took. pick up and place [costume] (Sensing) lets a learner drag a shape with the mouse and turn it with r and l. The old draw number grid [32] × [44] is hidden.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v20.xml",
+    "href": "version-history.html#numbers_v20.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.17 numbers_v20.xml",
+    "text": "A.17 numbers_v20.xml\nThe Yuktibhasha proof. show Yuktibhasha proof a [3] b [2] (ShowNumbers) shows the proof that c² = a² + b²: two triangles cut from a² and b² slide across into the tilted square c². The finished picture can be saved for a book.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v19.xml",
+    "href": "version-history.html#numbers_v19.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.18 numbers_v19.xml",
+    "text": "A.18 numbers_v19.xml\nMore marks in write math. write math learns typed shortcuts (&gt;= &lt;= != =&gt;), symbols for comparing, sets and logic (\\union, \\in, \\N, \\therefore, \\pi and more), \\f{name}{ } for any function, \\color{name}{ }, \\box{ }, \\abs{ }, \\matrix{1, 2; 3, 4}, \\d{number}{places} for rounding, \\dot, cube and other roots, ratio and proportion spacing, \\carry{ }, \\borrow{ }, \\cancel{ } and \\\\ for a new line. A backslash before a mark writes the mark; \\[ or \\{ with no partner writes just the bracket; \\t{ } writes anything exactly as typed, a backslash too. {km}/h now stacks as a fraction (km/h stays km/h). is prime is gone: use is [n] [prime] in Operators. write math examples now go to 15.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v18.xml",
+    "href": "version-history.html#numbers_v18.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.19 numbers_v18.xml",
+    "text": "A.19 numbers_v18.xml\nTidier palettes and the staircase. The palettes are tidied. Operators gets is [13] [prime / square / cube / recurring decimal], roman numeral of, HCF of and LCM of; Sensing gets ask until. All the factor blocks move to Fractions: show factors, show factor circles, show divisibility, show common multiples and show HCF and LCM cuboid, with one factors examples block. HCF is called HCF everywhere. show staircase [3 * 5] on stair [0] draws a wooden staircase in 3D for multiplying integers and replaces the three staircase blocks. Hidden (still working in old projects): is prime, idli plate (draw fraction with shape idli plate draws it), draw factor circle (show factor circles [13] does it), show AP ladder (show AP sum step 0 draws it), make staircase, staircase go to, staircase one step, the two integer tokens blocks, draw blocks and smallest common factor. Example sets are merged: natural number examples, integer examples and factors examples. Fraction circles, bars, factor circles and the cuboid now colour their parts with Snap’s fill block instead of many lines, which is quicker.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v17.xml",
+    "href": "version-history.html#numbers_v17.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.20 numbers_v17.xml",
+    "text": "A.20 numbers_v17.xml\nWrite math, HCF and LCM. write math writes mathematics the way it is printed, from a simple markup a child can type: 3/4 is a fraction, 2^3 a power, [605] colours each digit by its place, and equations go between $ signs, where letters are variables in a maths font ($2x + 3y = 7$). It replaces write wrapped and write fraction, which are gone from the palette (old projects that use them must change to write math). is prime reports whether a number is prime, and three new blocks show the HCF and LCM: show common multiples and show HCF and LCM cuboid (ShowNumbers) and LCM method (Numbers). write expression and write number are gone (write math does both), and the two rule of 3 blocks are now one. Prime factor circles now use the bracket colours of show factors (2 orange, 3 blue, 5 green, 7 purple, bigger primes red). New example sets: write math examples (10) and HCF and LCM examples (8).",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v16.xml",
+    "href": "version-history.html#numbers_v16.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.21 numbers_v16.xml",
+    "text": "A.21 numbers_v16.xml\nSteps, the idli plate and example sets. Every block that works in steps (show integers, show divisibility, show AP sum, show dienes) now has step auto, 0 and 1, 2, 3…: auto plays every step; 0 shows the question only and reports the number of steps and the answer; a number plays that one step, from the picture of the step before, so a script can call 1, 2, 3 in turn. show AP sum is now a reporter. draw fraction has a fourth shape, idli plate, for a division: the idli plate model of sharing (see Dividing fractions: the idli plate), with blocks to find, move and turn the idli pieces. show dienes no longer fails after the red stop sign, and its global variable dienes sets is visible. The ShowNumbers examples are split into dienes, integer, AP, show factors, show divisibility and number grid examples; the example numbers in the What changed notes below refer to the old show numbers examples.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v15.xml",
+    "href": "version-history.html#numbers_v15.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.22 numbers_v15.xml",
+    "text": "A.22 numbers_v15.xml\nPrime factor circles. draw factor circle draws a number as a ring cut into one part for each prime factor, each prime in its own colour. show factor circles takes a question written as you would say it (HCF of 12, 18; LCM of 16, 24; (3 × 4) × 5; 30 ÷ 4; 3 × 5 + 3 × 4) and draws it line by line. show factors has a new as input: rectangles or prime circles. show numbers examples 22 to 26 and numbers example 10 use them.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v14.xml",
+    "href": "version-history.html#numbers_v14.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.23 numbers_v14.xml",
+    "text": "A.23 numbers_v14.xml\nShow divisibility. One block shows why the divisibility rules for 2 to 11 work, with Dienes pieces split the way Maker Math Book 1 splits them, step by step: the pieces, the split, the leftovers and the check. 7 has its own six steps with columns of 7 and a black block that slides onto a strip. It reports the step captions and whether the number is divisible. show numbers examples 19 to 21 use it.\nDienes pieces. show dienes and show divisibility draw their pieces with the same hidden block, so the pieces no longer have dark outlines; light grid lines show the cubes.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v13.xml",
+    "href": "version-history.html#numbers_v13.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.24 numbers_v13.xml",
+    "text": "A.24 numbers_v13.xml\nThe blocks do the same mathematics as before. These are the changes.\nReadable names. Block names are now ordinary words, such as draw fraction and show dienes.\nHidden helpers. Blocks that are only used inside other blocks are hidden from the palette, and their names start with num. Edit a visible block to see and change them.\nWhere and how big. Drawing blocks have an at input that takes a position: a list x, y, for example from Snap!'s position block. Leave it empty to draw where the sprite is; the number line and the staircase keep their old places when it is empty. They also have size inputs and a clear stage box, and the defaults draw the same picture as before.\nDienes blocks are drawn. The pieces are drawn by the program the first time they are needed instead of being stored as pictures, so the file is about half the size. show dienes shows a number, or works out a + b or a − b in three rows (see Dienes blocks: numbers and expressions).\nMessages. When a block cannot do what it is asked, a message shows for 2 seconds and nothing changes.\nThe &gt; block. The project had changed Snap!'s own &gt; block so that it worked as ≥ (greater than or equal). It is an ordinary &gt; again. The one block that relied on the old meaning now uses ≥ itself.\nLook. Fraction circles are shaded clockwise from 12 o'clock with the fraction centred under them; the lines joining the decimal number lines are grey; the grid's ones strips are at least 8 pixels wide; the staircase has a pale fill; the number line's numbers are size 16.\nShow integers. One block shows an integer expression such as 2 - (3 - 5) as red and black tokens, as arrows on a number line, or both, and works it out step by step, brackets first. subtract by take away reads every minus as remove and adds zero pairs when there is not enough to remove; subtract by flip turns the tokens after a minus over. It reports the step captions and the answer. The integer tokens look like Othello pieces now: red for +, black for −, and a faded red-on-black pair with 0 for a zero pair. integer number line, integer go to and integer jump were retired: show integers draws the number line. show AP sum has a pause input (1.5 seconds) for step 0. show numbers examples 8, 17 and 18 use show integers.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v12.xml",
+    "href": "version-history.html#numbers_v12.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.25 numbers_v12.xml",
+    "text": "A.25 numbers_v12.xml\nOld Dienes blocks removed. The older Dienes move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition, show dienes number and their helpers) are gone; show dienes does all of it. The file is smaller and opens a little faster. show numbers example 3 now shows unbundling with show dienes (324 - 50).",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v11.xml",
+    "href": "version-history.html#numbers_v11.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.26 numbers_v11.xml",
+    "text": "A.26 numbers_v11.xml\nMixed numbers in ×. Fraction × fraction now takes mixed numbers and improper fractions on every shape: 1 1/2 × 2 1/3 is one copy of 2 1/3 and half of another. A picture too big for the stage is made smaller, with a 2-second message giving the size used. fractions example 16 shows 1 1/2 × 2/3 on all three shapes.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v10.xml",
+    "href": "version-history.html#numbers_v10.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.27 numbers_v10.xml",
+    "text": "A.27 numbers_v10.xml\nThree shapes for a whole. draw fraction has shape circle, bar or square, and the model input is gone. A square is a whole you can see at once (a rectangle can have any length and breadth, so it is not one whole); any fraction can be drawn on it, in upright strips. Fraction × fraction is drawn the way each shape shows it: of inside a circle, two rows and a number line for a bar, area (strips one way, rows the other) for a square. fractions example 10 shows all three.\nDropdown menus. The menus of labels in draw fraction number line, of in AP, step in show AP sum and step in show dienes showed all their choices as one long line. Each choice is now its own item.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v9.xml",
+    "href": "version-history.html#numbers_v9.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.28 numbers_v9.xml",
+    "text": "A.28 numbers_v9.xml\nArithmetic progressions. Three ShowNumbers blocks: AP reports the terms of an arithmetic progression (whole numbers, integers or fractions; leave inputs empty for a random one), show AP ladder draws it as a ladder of bars, and show AP sum turns a copy upside down on top to make a rectangle and works out the sum, step by step. show numbers examples 14 to 16 use them.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v8.xml",
+    "href": "version-history.html#numbers_v8.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.29 numbers_v8.xml",
+    "text": "A.29 numbers_v8.xml\nFraction bars. draw fraction has a shape input (circle or bar) and a label input that writes on each piece its fraction, decimal, % or angle. A new block, draw fraction number line, lines up with the bars when it has the same unit length. fractions examples 13 to 15 show them.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v7.xml",
+    "href": "version-history.html#numbers_v7.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.30 numbers_v7.xml",
+    "text": "A.30 numbers_v7.xml\nShow factors. show factors, in the Numbers category, draws every way of making a number from 1 to 100 as a rectangle of tokens (12: 1 × 12, 2 × 6, 3 × 4). Gaps and coloured brackets show the prime factors. numbers examples 8 and 9 use it.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v6.xml",
+    "href": "version-history.html#numbers_v6.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.31 numbers_v6.xml",
+    "text": "A.31 numbers_v6.xml\nDienes expressions. One block, show dienes, takes a number (444) or two numbers (444 - 253, 263 + 185). With two numbers it shows the working in three rows and goes column by column from the ones, unbundling and bundling by itself while the pieces move. The step input shows one column at a time. The older move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition and others) are hidden from the palette but still work in older projects.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v5.xml",
+    "href": "version-history.html#numbers_v5.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.32 numbers_v5.xml",
+    "text": "A.32 numbers_v5.xml\nCaptions, results and typed fractions everywhere. draw fraction has a caption box (untick it to draw the picture only) and a show result box that adds the answer the way the picture shows it (3/4 × 2/3 = 6/12). Every fraction block takes a typed fraction such as 24/36; a list still works, and the reporters give back the kind they were given. write fraction writes 1/2 / 3/4 with its flip: 1/2 ÷ 3/4 = 1/2 × 4/3.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#numbers_v4.xml",
+    "href": "version-history.html#numbers_v4.xml",
+    "title": "Appendix A — Version history",
+    "section": "A.33 numbers_v4.xml",
+    "text": "A.33 numbers_v4.xml\nFractions you can type. draw fraction now reads text: a fraction (3/4), a mixed number (2 1/3), a sum or difference (1/2 + 1/4), a product (3/4 x 2/3) or a quotient (3/4 / 1/2), each with its own picture. A new reporter, next equivalent fraction, steps 3/4 to 6/8 to 9/12. See Library: Fractions.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
+    ]
+  },
+  {
+    "objectID": "version-history.html#other-fixes",
+    "href": "version-history.html#other-fixes",
+    "title": "Appendix A — Version history",
+    "section": "A.34 Other fixes",
+    "text": "A.34 Other fixes\nCaptions wrap inside the stage, the labels on the decimal number lines no longer overlap, the Roman multiplication table fits its longest entry, the square and cube short cuts accept 10 and 99, and the label of an improper fraction sits under all its circles.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Version history</span>"
