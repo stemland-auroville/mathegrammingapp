@@ -106,14 +106,16 @@ git push origin main
 
 ## Publish on GitHub Pages
 
-You need write access to the repository.
+The book is served at <https://stemland-auroville.github.io/aurosnap/>.
+
+It deploys automatically: every push to `main` runs the workflow in `.github/workflows/publish.yml`, which builds the web book and publishes it to the `gh-pages` branch. Watch progress in the repository's **Actions** tab, where you can also start it by hand with **Run workflow**.
+
+To publish from your computer instead (needs write access):
 
 ```bash
 quarto render --to html
 quarto publish gh-pages --no-render
 ```
 
-The first run asks you to confirm and creates the `gh-pages` branch. The book is then served at <https://stemland-auroville.github.io/aurosnap/>.
-
 - If you see a 404, wait a few minutes. Then check **Settings → Pages** on GitHub: the source should be the `gh-pages` branch, root folder.
-- To update the site, run the two commands again. Pushing to `main` alone does not update it.
+- If the workflow fails with a permission error, check **Settings → Actions → General → Workflow permissions**.
