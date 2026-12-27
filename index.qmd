@@ -1,5 +1,22 @@
 # Welcome {.unnumbered}
 
+```{=html}
+<style>
+/* The long logo, above the title on the front page only. */
+#title-block-header::before {
+  content: "";
+  display: block;
+  width: 460px;
+  max-width: 100%;
+  aspect-ratio: 806 / 368;
+  margin: 0 auto 1.5rem;
+  background: url("images/logo/mathegramming-logo-long.svg") center / contain no-repeat;
+}
+/* This text is for link previews; the subtitle already says it here. */
+#title-block-header .description { display: none; }
+</style>
+```
+
 The [Mathegramming App](https://mathegramming.web.app/) is a place to
 play with mathematics by programming. You snap blocks together, run them,
 and see the mathematics on the stage. It is built on Snap!, a visual

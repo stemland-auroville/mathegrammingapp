@@ -54,7 +54,8 @@ Run these from the book folder.
 | `references.qmd`, `references.bib` | Sources cited with `@key` |
 | `images/app/` | Pictures of the app |
 | `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v40. `block-….png` are the blocks shown inside a sentence or a table (`-full`: with all inputs), and `write-….png` are the results in the tables of `write-math.qmd` |
-| `styles.css` | Lines up the block pictures with the text |
+| `images/logo/` | The Mathegramming logo: long (front page), square (menu), `favicon.png` (browser tab) and `link-preview.png` (the picture that messaging apps show with a link) |
+| `styles.css` | Lines up the block pictures with the text, and sets the size of the logo in the menu |
 | `_book/` | Built output, not committed |
 
 ## Add or edit a chapter

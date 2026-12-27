@@ -7,6 +7,22 @@ book:
   author: "Sanjeev Ranganathan"
   date: "2026-12-27"
   date-format: "D MMMM YYYY"
+  description: "Visual Math with programming and creativity. How to use the Mathegramming App: every button and every maths block, with pictures."
+  # The logo: browser tab, menu, and the picture that messaging apps show with a link
+  favicon: images/logo/favicon.png
+  sidebar:
+    logo: images/logo/mathegramming-app-icon.svg
+    logo-alt: "Mathegramming App logo"
+  site-url: https://stemland-auroville.github.io/mathegrammingapp/
+  open-graph:
+    site-name: "Mathegramming App"
+    image: images/logo/link-preview.png
+    image-width: 1200
+    image-height: 630
+    image-alt: "Mathegramming logo: one third times one fourth, drawn as wheels. Visual Math with programming and creativity"
+  twitter-card:
+    card-style: summary_large_image
+    image: images/logo/link-preview.png
   chapters:
     - index.qmd
     - part: "Using the app"

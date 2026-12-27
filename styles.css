@@ -1,2 +1,5 @@
 /* Pictures of blocks inside a sentence or a table */
 img.block-name { vertical-align: middle; margin: 1px 0; }
+
+/* The logo above the menu */
+.sidebar-header .sidebar-logo { max-width: 130px; height: auto; max-height: none; }
