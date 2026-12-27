@@ -6,7 +6,7 @@
 
 ![](images/blocks/fr-circle.png){width="97px" fig-alt="A circle with 3 of its 4 parts shaded"}
 
-`draw fraction` draws a fraction and writes it. You can also type a sum, a
+![draw fraction](images/blocks/block-draw-fraction.png){.block-name width="92px"} draws a fraction and writes it. You can also type a sum, a
 product or a division of fractions, and it draws that.
 
 | Input | What to put in | At first |
@@ -165,12 +165,12 @@ the input `pieces` empty to use the plate you drew last.
 
 | Block | What it does |
 |---|---|
-| `piece at x [ ] y [ ] in [pieces]` | reports the number of the piece at that place, or 0 if there is none |
-| `move piece [1] of [pieces] to x [ ] y [ ]` | puts the middle of the piece there |
-| `turn piece [1] of [pieces] by [180] degrees` | turns the piece around its middle |
+| ![piece at x   y   in pieces](images/blocks/block-piece-at-full.png){.block-name width="175px"} | reports the number of the piece at that place, or 0 if there is none |
+| ![move piece 1 of pieces to x   y  ](images/blocks/block-move-piece-full.png){.block-name width="242px"} | puts the middle of the piece there |
+| ![turn piece 1 of pieces by 180 degrees](images/blocks/block-turn-piece-full.png){.block-name width="248px"} | turns the piece around its middle |
 
-With `mouse x`, `mouse y` and `mouse down?` from **Sensing** you can make a
-game where the player drags the pieces. `number example [fractions] [18]`
+With ![mouse x](images/blocks/block-mouse-x.png){.block-name width="65px"}, ![mouse y](images/blocks/block-mouse-y.png){.block-name width="65px"} and ![mouse down?](images/blocks/block-mouse-down.png){.block-name width="109px"} from **Sensing** you can make a
+game where the player drags the pieces. ![number example fractions 18](images/blocks/block-number-example-fractions-18.png){.block-name width="218px"}
 shows how.
 
 ## draw fraction number line

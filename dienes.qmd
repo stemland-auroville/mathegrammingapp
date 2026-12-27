@@ -6,7 +6,7 @@
 
 ![](images/blocks/di-number.png){width="438px" fig-alt="1444 as one purple cube, 4 green layers, 4 blue rods and 4 orange cubes"}
 
-`show dienes` shows a number as pieces, all drawn to one scale: a thousand
+![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"} shows a number as pieces, all drawn to one scale: a thousand
 is a purple cube, a hundred a green layer, a ten a blue rod and a one an
 orange cube. It also adds, takes away, shares and cubes.
 
@@ -27,9 +27,8 @@ orange cube. It also adds, takes away, shares and cubes.
 | `47^3` | a cube, opened up |
 | `2.35`, `2.35 + 1.78` | decimals |
 
-**It reports** a list. `item answer` is the answer, `item result` is the
-answer so far, and `item number of steps` is the number of steps. `item
-thousands`, `hundreds`, `tens` and `ones` are the pieces themselves. They
+**It reports** a list. ![item answer](images/blocks/block-item-answer.png){.block-name width="140px"} is the answer, ![item result](images/blocks/block-item-result.png){.block-name width="130px"} is the
+answer so far, and ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"} is the number of steps. ![item thousands](images/blocks/block-item-thousands.png){.block-name width="156px"}, ![item hundreds](images/blocks/block-item-hundreds.png){.block-name width="151px"}, ![item tens](images/blocks/block-item-tens.png){.block-name width="124px"} and ![item ones](images/blocks/block-item-ones.png){.block-name width="127px"} are the pieces themselves. They
 are clones, so a script can count, move or delete them. For a cube it
 reports only the answer.
 
@@ -96,7 +95,7 @@ the next smaller size: 1 thousand becomes 10 hundreds. The box shows what
 **one** person gets. The long division is written beside it (@sec-sh).
 
 **Steps.** 0 is the question. After that there is one step for each digit of
-the number. **It reports** `answer`, `remainder` and `number of steps`.
+the number. **It reports** ![item answer](images/blocks/block-item-answer.png){.block-name width="140px"}, ![item remainder](images/blocks/block-item-remainder.png){.block-name width="155px"} and ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"}.
 
 ## Cubes
 
@@ -128,4 +127,4 @@ cannot multiply, share or type states with decimals here.
 |---|---|
 | two numbers only | type one `+` or `-` |
 | whole numbers from 0 to 9999 | use smaller numbers; the answer must also be 9999 or less |
-| the first number must be the bigger one | swap them, or use `show integers` |
+| the first number must be the bigger one | swap them, or use ![show integers](images/blocks/block-show-integers.png){.block-name width="97px"} |

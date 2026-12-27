@@ -6,66 +6,78 @@
 
 | Block | What it does | Read |
 |---|---|---|
-| `number example` | runs a ready-made example | @sec-examples |
-| `write math` | writes text, equations and worked methods | @sec-write-math |
-| `show dienes` | shows place value; adds, takes away, shares and cubes | @sec-dienes |
-| `draw number grid` | multiplies and divides as an area | @sec-number-grid |
-| `show integers` | works out integers with tokens or a number line | @sec-integers |
-| `show staircase` | multiplies integers on a staircase | @sec-integers |
-| `AP` | makes an arithmetic progression | @sec-ap |
-| `show AP sum` | shows why the sum formula works | @sec-ap |
+| ![number example](images/blocks/block-number-example-full.png){.block-name width="222px"} | runs a ready-made example | @sec-examples |
+| ![write math](images/blocks/block-write-math-full.png){.block-name width="308px"} | writes text, equations and worked methods | @sec-write-math |
+| ![show dienes](images/blocks/block-show-dienes-full.png){.block-name width="305px"} | shows place value; adds, takes away, shares and cubes | @sec-dienes |
+| ![draw number grid](images/blocks/block-draw-number-grid-full.png){.block-name width="306px"} | multiplies and divides as an area | @sec-number-grid |
+| ![show integers](images/blocks/block-show-integers-full.png){.block-name width="273px"} | works out integers with tokens or a number line | @sec-integers |
+| ![show staircase](images/blocks/block-show-staircase-full.png){.block-name width="279px"} | multiplies integers on a staircase | @sec-integers |
+| ![AP](images/blocks/block-ap-full.png){.block-name width="230px"} | makes an arithmetic progression | @sec-ap |
+| ![show AP sum](images/blocks/block-show-ap-sum-full.png){.block-name width="300px"} | shows why the sum formula works | @sec-ap |
+
+: {tbl-colwidths="[52,32,16]"}
 
 **Factors**
 
 | Block | What it does | Read |
 |---|---|---|
-| `show factors` | shows the factors of a number as rectangles | @sec-factors |
-| `show factor circles` | shows prime factors, HCF, LCM, × and ÷ as rings | @sec-factors |
-| `show divisibility` | shows why a divisibility rule works | @sec-divisibility |
-| `show common multiples` | shows the LCM with rows of beads | @sec-hcf-lcm |
-| `show HCF and LCM cuboid` | shows the HCF and LCM as a box | @sec-hcf-lcm |
+| ![show factors](images/blocks/block-show-factors-full.png){.block-name width="295px"} | shows the factors of a number as rectangles | @sec-factors |
+| ![show factor circles](images/blocks/block-show-factor-circles-full.png){.block-name width="294px"} | shows prime factors, HCF, LCM, × and ÷ as rings | @sec-factors |
+| ![show divisibility](images/blocks/block-show-divisibility-full.png){.block-name width="287px"} | shows why a divisibility rule works | @sec-divisibility |
+| ![show common multiples](images/blocks/block-show-common-multiples-full.png){.block-name width="285px"} | shows the LCM with rows of beads | @sec-hcf-lcm |
+| ![show HCF and LCM cuboid](images/blocks/block-show-hcf-and-lcm-cuboid-full.png){.block-name width="278px"} | shows the HCF and LCM as a box | @sec-hcf-lcm |
+
+: {tbl-colwidths="[52,32,16]"}
 
 **Fractions**
 
 | Block | What it does | Read |
 |---|---|---|
-| `draw fraction` | draws a fraction, or a sum, product or division of fractions | @sec-fractions |
-| `draw fraction number line` | draws a number line split into parts | @sec-fractions |
-| `piece at`, `move piece`, `turn piece` | move the pieces of the idli plate | @sec-idli |
-| `draw equivalent fractions` | draws 3/4, 6/8, 9/12… side by side | @sec-fraction-tools |
-| `write simplifying steps` | writes 24/36 = 12/18 = 6/9 = 2/3 | @sec-fraction-tools |
-| `write equivalent fractions` | writes 3/4 = 6/8 = 9/12… | @sec-fraction-tools |
-| `simplify once`, `simplest form`, `next equivalent fraction` | report a fraction | @sec-fraction-tools |
+| ![draw fraction](images/blocks/block-draw-fraction-full.png){.block-name width="300px"} | draws a fraction, or a sum, product or division of fractions | @sec-fractions |
+| ![draw fraction number line](images/blocks/block-draw-fraction-number-line-full.png){.block-name width="304px"} | draws a number line split into parts | @sec-fractions |
+| ![piece at](images/blocks/block-piece-at-full.png){.block-name width="175px"} ![move piece](images/blocks/block-move-piece-full.png){.block-name width="242px"} ![turn piece](images/blocks/block-turn-piece-full.png){.block-name width="248px"} | move the pieces of the idli plate | @sec-idli |
+| ![draw equivalent fractions](images/blocks/block-draw-equivalent-fractions-full.png){.block-name width="284px"} | draws 3/4, 6/8, 9/12… side by side | @sec-fraction-tools |
+| ![write simplifying steps](images/blocks/block-write-simplifying-steps-full.png){.block-name width="251px"} | writes 24/36 = 12/18 = 6/9 = 2/3 | @sec-fraction-tools |
+| ![write equivalent fractions](images/blocks/block-write-equivalent-fractions-full.png){.block-name width="297px"} | writes 3/4 = 6/8 = 9/12… | @sec-fraction-tools |
+| ![simplify once](images/blocks/block-simplify-once-full.png){.block-name width="198px"} ![simplest form](images/blocks/block-simplest-form-full.png){.block-name width="200px"} ![next equivalent fraction](images/blocks/block-next-equivalent-fraction-full.png){.block-name width="179px"} | report a fraction | @sec-fraction-tools |
+
+: {tbl-colwidths="[52,32,16]"}
 
 **Decimals and percent**
 
 | Block | What it does | Read |
 |---|---|---|
-| `show decimal` | shows a decimal on number lines, a ruler or graph paper | @sec-decimals |
-| `fill bar` | finds a percent by adding easy percents | @sec-fill-bar |
-| `bar value` | reports how full the bar is | @sec-fill-bar |
+| ![show decimal](images/blocks/block-show-decimal-full.png){.block-name width="310px"} | shows a decimal on number lines, a ruler or graph paper | @sec-decimals |
+| ![fill bar](images/blocks/block-fill-bar-full.png){.block-name width="303px"} | finds a percent by adding easy percents | @sec-fill-bar |
+| ![bar value](images/blocks/block-bar-value-full.png){.block-name width="84px"} | reports how full the bar is | @sec-fill-bar |
+
+: {tbl-colwidths="[52,32,16]"}
 
 **Graphs and surds**
 
 | Block | What it does | Read |
 |---|---|---|
-| `plot` | draws a graph | @sec-plot |
-| `plot trace` | lets you move along the graph | @sec-plot |
-| `plot zoom` | zooms in or out | @sec-plot |
-| `drawing tools` | draws with ruler and compass, for √2, √3… | @sec-drawing-tools |
-| `drawing point` | reports where a point is | @sec-drawing-tools |
-| `show Yuktibhasha proof` | shows that c² = a² + b² | @sec-pythagoras |
-| `Baudhāyana triples` | lists right triangles with whole sides | @sec-pythagoras |
+| ![plot](images/blocks/block-plot-full.png){.block-name width="305px"} | draws a graph | @sec-plot |
+| ![plot trace](images/blocks/block-plot-trace-full.png){.block-name width="85px"} | lets you move along the graph | @sec-plot |
+| ![plot zoom](images/blocks/block-plot-zoom-full.png){.block-name width="137px"} | zooms in or out | @sec-plot |
+| ![drawing tools](images/blocks/block-drawing-tools-full.png){.block-name width="301px"} | draws with ruler and compass, for √2, √3… | @sec-drawing-tools |
+| ![drawing point](images/blocks/block-drawing-point-full.png){.block-name width="154px"} | reports where a point is | @sec-drawing-tools |
+| ![show Yuktibhasha proof](images/blocks/block-show-yuktibhasha-proof-full.png){.block-name width="291px"} | shows that c² = a² + b² | @sec-pythagoras |
+| ![Baudhāyana triples](images/blocks/block-baudhayana-triples-full.png){.block-name width="157px"} | lists right triangles with whole sides | @sec-pythagoras |
+
+: {tbl-colwidths="[52,32,16]"}
 
 **In Snap!'s own groups**
 
 | Block | Group | What it does | Read |
 |---|---|---|---|
-| `is` | Operators | tells if a number is prime, a square, a cube or a recurring decimal | @sec-operators |
-| `HCF of`, `LCM of` | Operators | report the HCF or LCM of two numbers | @sec-operators |
-| `ruleof3` | Operators | reports the answer of a rule of 3 | @sec-operators |
-| `ask until answer is` | Sensing | asks again until the answer is right | @sec-sensing |
-| `pick up and place` | Sensing | lets the player move and turn a shape | @sec-sensing |
+| ![is](images/blocks/block-is.png){.block-name width="113px"} | Operators | tells if a number is prime, a square, a cube or a recurring decimal | @sec-operators |
+| ![HCF of](images/blocks/block-hcf-of.png){.block-name width="88px"} ![LCM of](images/blocks/block-lcm-of.png){.block-name width="89px"} | Operators | report the HCF or LCM of two numbers | @sec-operators |
+| ![ruleof3](images/blocks/block-ruleof3.png){.block-name width="222px"} | Operators | reports the answer of a rule of 3 | @sec-operators |
+| ![ask until answer is](images/blocks/block-ask-until-answer-is-full.png){.block-name width="304px"} | Sensing | asks again until the answer is right | @sec-sensing |
+| ![pick up and place](images/blocks/block-pick-up-and-place-full.png){.block-name width="137px"} | Sensing | lets the player move and turn a shape | @sec-sensing |
+
+: {tbl-colwidths="[50,16,20,14]"}
 
 ## Inputs that many blocks share {#sec-common}
 
@@ -74,7 +86,7 @@ explain them again.
 
 | Input | What to put in | If you leave it |
 |---|---|---|
-| `at` | where to draw: a list with x and y, for example `list -200 100` | the chapter of each block says where |
+| `at` | where to draw: a list with x and y, for example ![list -200 100](images/blocks/block-list-200-100.png){.block-name width="111px"} | the chapter of each block says where |
 | `clear stage` | on: wipes the stage first; off: draws on top | on, in most blocks |
 | `size`, `unit`, `scale` | how big; a picture that does not fit is made smaller | a size that fits most pictures |
 | `step` | `auto`, or the number of one step | `auto`: plays every step |
@@ -86,7 +98,7 @@ show a step, ask a question, and then show the next step.
 
 **Using what a block reports.** Some drawing blocks have round ends. They
 draw, and they also report a list with names and values. Take a value out
-with `item` from **Variables**: type its name, such as `answer`, in the
+with ![item](images/blocks/block-item.png){.block-name width="108px"} from **Variables**: type its name, such as `answer`, in the
 first hole and drop the block or a variable in the second.
 
 ## Place colours
@@ -99,7 +111,7 @@ hundredths a lighter green.
 
 ## All the examples {#sec-examples}
 
-`number example [topic] [number]` runs one example. To see how it is made,
+![number example topic number](images/blocks/block-number-example-full.png){.block-name width="222px"} runs one example. To see how it is made,
 right-click the block and choose **Edit this block**.
 
 ![](images/blocks/nx-script.png){width="254px" fig-alt="number example, natural number, 31"}
@@ -119,29 +131,29 @@ right-click the block and choose **Edit this block**.
 | | 26 to 27 | short division |
 | | 28 to 29 | multiplying integers |
 | | 30 to 32 | adding and subtracting fractions |
-| **natural number** | 1 to 9 | `show dienes`: numbers, adding, taking away |
-| | 10 to 11 | `show dienes`: one state at a time |
-| | 12 to 13 | `show dienes`: sharing |
-| | 14 to 15 | `show dienes`: cubes |
-| | 16 to 18 | `show dienes`: decimals |
+| **natural number** | 1 to 9 | ![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}: numbers, adding, taking away |
+| | 10 to 11 | ![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}: one state at a time |
+| | 12 to 13 | ![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}: sharing |
+| | 14 to 15 | ![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}: cubes |
+| | 16 to 18 | ![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}: decimals |
 | | 19 | zooming in on a decimal |
-| | 20 to 26 | `show decimal`: ruler |
-| | 27 to 30 | `show decimal`: graph paper |
-| | 31 to 33 | `draw number grid`: multiplying |
-| | 34 | `ask until answer is` |
-| | 35 | `pick up and place` |
-| | 36 | `show Yuktibhasha proof` |
-| | 37 to 40 | `draw number grid`: decimals and division |
-| **integer** | 1 to 8 | `show integers` |
-| | 9 to 10 | `show staircase` |
+| | 20 to 26 | ![show decimal](images/blocks/block-show-decimal.png){.block-name width="95px"}: ruler |
+| | 27 to 30 | ![show decimal](images/blocks/block-show-decimal.png){.block-name width="95px"}: graph paper |
+| | 31 to 33 | ![draw number grid](images/blocks/block-draw-number-grid.png){.block-name width="120px"}: multiplying |
+| | 34 | ![ask until answer is](images/blocks/block-ask-until-answer-is-full.png){.block-name width="304px"} |
+| | 35 | ![pick up and place](images/blocks/block-pick-up-and-place.png){.block-name width="121px"} |
+| | 36 | ![show Yuktibhasha proof](images/blocks/block-show-yuktibhasha-proof.png){.block-name width="157px"} |
+| | 37 to 40 | ![draw number grid](images/blocks/block-draw-number-grid.png){.block-name width="120px"}: decimals and division |
+| **integer** | 1 to 8 | ![show integers](images/blocks/block-show-integers.png){.block-name width="97px"} |
+| | 9 to 10 | ![show staircase](images/blocks/block-show-staircase.png){.block-name width="103px"} |
 | | 11 to 17 | arithmetic progressions |
-| **factors** | 1 to 3 | `show factors` |
-| | 4 to 10 | `show factor circles` |
-| | 11 to 15 | `show divisibility` |
-| | 16 to 18 | `show common multiples` |
+| **factors** | 1 to 3 | ![show factors](images/blocks/block-show-factors.png){.block-name width="91px"} |
+| | 4 to 10 | ![show factor circles](images/blocks/block-show-factor-circles.png){.block-name width="127px"} |
+| | 11 to 15 | ![show divisibility](images/blocks/block-show-divisibility.png){.block-name width="109px"} |
+| | 16 to 18 | ![show common multiples](images/blocks/block-show-common-multiples.png){.block-name width="158px"} |
 | | 19 to 21 | the LCM ladder |
-| | 22 to 23 | `show HCF and LCM cuboid` |
-| | 24 | `HCF of` and `LCM of` |
+| | 22 to 23 | ![show HCF and LCM cuboid](images/blocks/block-show-hcf-and-lcm-cuboid.png){.block-name width="177px"} |
+| | 24 | ![HCF of](images/blocks/block-hcf-of.png){.block-name width="88px"} and ![LCM of](images/blocks/block-lcm-of.png){.block-name width="89px"} |
 | **fractions** | 1 to 3 | one fraction |
 | | 4, 7 | equivalent fractions |
 | | 5 to 6, 19 | writing and simplifying |

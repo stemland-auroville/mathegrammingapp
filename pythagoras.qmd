@@ -27,7 +27,7 @@ two triangles.
 | 3 | the left triangle slides to its new place |
 | 4 | the right triangle slides too: together they are now the square c² |
 
-**It reports** a list: `item c` is the long side and `item number of steps` is
+**It reports** a list: ![item c](images/blocks/block-item-c.png){.block-name width="107px"} is the long side and ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"} is
 4.
 
 Try a < b, a = b and a > b. What changes, and what stays the same?
@@ -36,9 +36,8 @@ Try a < b, a = b and a > b. What changes, and what stays the same?
 
 ![](images/blocks/yu-triples-script.png){width="157px" fig-alt="Baudhāyana triples 3"}
 
-Some right triangles have three whole sides, such as 3, 4, 5. `Baudhāyana
-triples` reports a list of them; you choose how many, from 1 to 200.
-`Baudhāyana triples 3` gives:
+Some right triangles have three whole sides, such as 3, 4, 5. ![Baudhāyana triples](images/blocks/block-baudhayana-triples.png){.block-name width="127px"} reports a list of them; you choose how many, from 1 to 200.
+![Baudhāyana triples 3](images/blocks/block-baudhayana-triples-3.png){.block-name width="157px"} gives:
 
 | a | b | c | m | n |
 |---|---|---|---|---|

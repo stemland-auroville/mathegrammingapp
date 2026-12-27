@@ -16,10 +16,10 @@ Then you use it like any other.
 
 | Kind | What it does | Example |
 |---|---|---|
-| **Command** | does something | `draw number grid` |
-| **Reporter** | gives back an answer | `HCF of` |
-| **Predicate** | answers true or false | `is [13] [prime]` |
-| **Hat block** | starts a script | `when flag clicked` |
+| **Command** | does something | ![draw number grid](images/blocks/block-draw-number-grid.png){.block-name width="120px"} |
+| **Reporter** | gives back an answer | ![HCF of](images/blocks/block-hcf-of.png){.block-name width="88px"} |
+| **Predicate** | answers true or false | ![is 13 prime](images/blocks/block-is.png){.block-name width="113px"} |
+| **Hat block** | starts a script | ![when flag clicked](images/blocks/block-when-flag-clicked.png){.block-name width="126px"} |
 
 *For all sprites* means that every sprite can use it. *Only for this one*
 keeps it with the sprite you are working on.
@@ -27,7 +27,7 @@ keeps it with the sprite you are working on.
 ## Say what it does
 
 A new page opens with your block on top. Snap the blocks that it should
-run under it. In a reporter, end with `report` from **Control**.
+run under it. In a reporter, end with ![report](images/blocks/block-report.png){.block-name width="66px"} from **Control**.
 
 | Button | What it does |
 |---|---|

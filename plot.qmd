@@ -6,7 +6,7 @@
 
 ![](images/blocks/pl-line.png){width="386px" fig-alt="A line graph of cups of tea on three days"}
 
-`plot` draws a graph from a list of points.
+![plot](images/blocks/block-plot.png){.block-name width="37px"} draws a graph from a list of points.
 
 | Input | What to put in | At first |
 |---|---|---|
@@ -34,7 +34,7 @@ range such as `0,6,1` to start at 0.
 ### Two lines in one graph
 
 The block reports the graph. Keep it in a variable and put it in `on graph`
-of the next `plot`:
+of the next ![plot](images/blocks/block-plot.png){.block-name width="37px"}:
 
 ![](images/blocks/pl-two-script.png){width="560px" fig-alt="A script that plots two lines in one graph"}
 
@@ -45,7 +45,7 @@ Two bar series stand side by side.
 
 ## plot trace
 
-`plot trace [graph]` lets you walk along the graph and read off the numbers.
+![plot trace graph](images/blocks/block-plot-trace-full.png){.block-name width="85px"} lets you walk along the graph and read off the numbers.
 
 | Do this | What happens |
 |---|---|
@@ -62,5 +62,5 @@ a small costume.
 
 ![](images/blocks/pl-zoom.png){width="383px" fig-alt="The same graph, zoomed in 2 times"}
 
-`plot zoom [graph] by [2]` makes the middle of the graph twice as large. A
+![plot zoom graph by 2](images/blocks/block-plot-zoom-full.png){.block-name width="137px"} makes the middle of the graph twice as large. A
 number below 1 zooms out. It reports the new graph, so you can zoom again.

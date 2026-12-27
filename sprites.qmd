@@ -41,7 +41,7 @@ On the Sprites screen, click the three dots beside a name:
 
 On the Costumes screen, click a costume to put it on, or **Add costume** to
 draw one, choose a picture or take a photo. In a script, use
-`switch to costume` from **Looks**.
+![switch to costume](images/blocks/block-switch-to-costume.png){.block-name width="154px"} from **Looks**.
 
 For the stage, the three dots give **Backgrounds**, and you add them in the
 same way.
@@ -66,4 +66,4 @@ around that point.
 ## The arrow is in the way
 
 Many maths blocks draw where the sprite is, so the arrow can cover a part
-of the picture. Put `hide` from **Looks** at the start of your script.
+of the picture. Put ![hide](images/blocks/block-hide.png){.block-name width="48px"} from **Looks** at the start of your script.

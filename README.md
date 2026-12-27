@@ -53,7 +53,8 @@ Run these from the book folder.
 | `version-history.qmd` | Appendix: changes between library versions, newest first |
 | `references.qmd`, `references.bib` | Sources cited with `@key` |
 | `images/app/` | Pictures of the app |
-| `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v40 |
+| `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v40. `block-….png` are the blocks shown inside a sentence or a table (`-full`: with all inputs) |
+| `styles.css` | Lines up the block pictures with the text |
 | `_book/` | Built output, not committed |
 
 ## Add or edit a chapter
@@ -65,8 +66,9 @@ Run these from the book folder.
    belongs.
 3. Run `quarto preview` to check it.
 
-Write block names and what is typed into them as code, in backticks:
-`` `show dienes [444] step [auto]` ``.
+Show a block as a picture, with its name as the text for screen readers:
+`![show dienes](images/blocks/block-show-dienes.png){.block-name width="89px"}`.
+Write the names of inputs, and what is typed into them, as code in backticks.
 
 ## Save your changes
 

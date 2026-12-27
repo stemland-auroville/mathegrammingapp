@@ -2,14 +2,14 @@
 
 | What you see | What to do |
 |---|---|
-| **Nothing happens** when I click the flag | The flag starts scripts with `when flag clicked`. Without it, it runs your script only if there is just one. Click the script itself. |
+| **Nothing happens** when I click the flag | The flag starts scripts with ![when flag clicked](images/blocks/block-when-flag-clicked.png){.block-name width="126px"}. Without it, it runs your script only if there is just one. Click the script itself. |
 | **My script is gone** | You are probably looking at another sprite. Click the sprite it belongs to, under the stage. |
 | **I deleted a block** | Right-click an empty place in the scripts and choose **Undo**. |
 | **My project is gone** | Look under **More ▸ My Projects**, in the same browser on the same device. Projects are not on a server (@sec-projects). |
-| **The old picture is still there** | Tick `clear stage` in the block, or use `clear` from **Pen**. |
+| **The old picture is still there** | Tick `clear stage` in the block, or use ![clear](images/blocks/block-clear.png){.block-name width="48px"} from **Pen**. |
 | **My new picture wiped the old one** | Untick `clear stage`, and give each block its own place with `at`. |
-| **Part of the picture is off the stage** | Many blocks draw where the sprite is. Use `go to x: y:` from **Motion** first, or fill in `at`. |
-| **The arrow covers the picture** | Put `hide` from **Looks** at the start of the script. |
+| **Part of the picture is off the stage** | Many blocks draw where the sprite is. Use ![go to x: y:](images/blocks/block-go-to-x-y.png){.block-name width="137px"} from **Motion** first, or fill in `at`. |
+| **The arrow covers the picture** | Put ![hide](images/blocks/block-hide.png){.block-name width="48px"} from **Looks** at the start of the script. |
 | **The Dienes pieces disappear** after a few seconds | This happens in a project with changes that are not saved. Click **Save**, then run the script again. |
 | **A message appears for 2 seconds** and nothing is drawn | The block cannot use what you typed. The message says why. Each chapter lists the messages of its blocks. |
 | **The picture is smaller than I asked** | It did not fit. The message tells you the size that was used. |

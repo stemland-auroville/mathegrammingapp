@@ -44,13 +44,13 @@ These give back a fraction and draw nothing.
 
 | Block | What it reports | For example |
 |---|---|---|
-| `simplify once` | one step simpler | 24/36 → 12/18 |
-| `simplest form` | as simple as it gets | 24/36 → 2/3 |
-| `next equivalent fraction` | the next equal one | 3/4 → 6/8, and 6/8 → 9/12 |
+| ![simplify once](images/blocks/block-simplify-once.png){.block-name width="93px"} | one step simpler | 24/36 → 12/18 |
+| ![simplest form](images/blocks/block-simplest-form.png){.block-name width="95px"} | as simple as it gets | 24/36 → 2/3 |
+| ![next equivalent fraction](images/blocks/block-next-equivalent-fraction.png){.block-name width="153px"} | the next equal one | 3/4 → 6/8, and 6/8 → 9/12 |
 
 ![](images/blocks/r-simplest-script.png){width="200px" fig-alt="simplest form of 24/36"}
 
 Turn on `write` in the first two to write the answer on the stage as well.
 
-`next equivalent fraction` starts from the simplest form. So 2/4 gives 3/6,
+![next equivalent fraction](images/blocks/block-next-equivalent-fraction.png){.block-name width="153px"} starts from the simplest form. So 2/4 gives 3/6,
 because 2/4 is 1/2 times 2, and the next is 1/2 times 3.

@@ -7,7 +7,7 @@ have to install anything or sign in.
 
 1. Click **Blocks** on the left, if the list of blocks is not open. Then
    click the blue **Numbers** button.
-2. Click the block `draw number grid`. It jumps to the scripts area in the
+2. Click the block ![draw number grid](images/blocks/block-draw-number-grid.png){.block-name width="120px"}. It jumps to the scripts area in the
    middle. (You can also drag it there.)
 3. Click the block in the middle. This **runs** it. The stage on the right
    shows 23 × 46.
@@ -41,12 +41,12 @@ itself, or drop it into an input of another block.
 
 ![](images/blocks/ap-steps-script.png){width="531px" fig-alt="The reporter AP inside an input of show AP sum"}
 
-Here `AP` makes the list 2, 5, 8, 11, 14, and `show AP sum` draws that
+Here ![AP](images/blocks/block-ap.png){.block-name width="32px"} makes the list 2, 5, 8, 11, 14, and ![show AP sum](images/blocks/block-show-ap-sum.png){.block-name width="97px"} draws that
 list.
 
 ## Start with the green flag
 
-To make a project that starts with the flag, take `when flag clicked` from
+To make a project that starts with the flag, take ![when flag clicked](images/blocks/block-when-flag-clicked.png){.block-name width="126px"} from
 **Control** and snap your blocks under it. If your sprite has just one
 script, the flag also runs it without that block.
 

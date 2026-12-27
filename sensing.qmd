@@ -38,7 +38,7 @@ It lets the player move a shape on the stage.
 | click again | you put it down |
 
 The input is the costume to move. Leave it empty to move the sprite as it
-looks now. To move something you drew with the pen, first keep `pen trails`
+looks now. To move something you drew with the pen, first keep ![pen trails](images/blocks/block-pen-trails.png){.block-name width="70px"}
 (from **Pen**) in a variable, and drop that variable in.
 
 **It reports** a list: x, y and the direction. A direction of 90 means it was

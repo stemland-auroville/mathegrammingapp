@@ -7,7 +7,7 @@ report an answer, so your script can check what a player types.
 
 ![](images/blocks/op-prime-script.png){width="113px" fig-alt="is 13 prime"}
 
-`is` reports true or false. Choose what to test from the menu:
+![is](images/blocks/block-is.png){.block-name width="113px"} reports true or false. Choose what to test from the menu:
 
 | Menu | It is true for | For example |
 |---|---|---|
@@ -29,12 +29,12 @@ of two numbers. To see why, use the blocks in @sec-hcf-lcm.
 
 ![](images/blocks/op-r3-script.png){width="222px" fig-alt="ruleof3 5 40 8"}
 
-If 5 mangoes cost Rs 40, how much do 8 cost? `ruleof3 5 40 8` reports 64.
+If 5 mangoes cost Rs 40, how much do 8 cost? ![ruleof3 5 40 8](images/blocks/block-ruleof3.png){.block-name width="222px"} reports 64.
 
-| `direct` | When | How | `ruleof3 5 40 8` |
+| `direct` | When | How | Answer |
 |---|---|---|---|
 | on | more gives more | 8 × 40 ÷ 5 | 64 |
 | off | more gives less (inverse proportion) | 5 × 40 ÷ 8 | 25 |
 
-To write the working on the stage, use `\sh{ruleof3 5 40 8}` in `write math`
+To write the working on the stage, use `\sh{ruleof3 5 40 8}` in ![write math](images/blocks/block-write-math.png){.block-name width="77px"}
 (@sec-sh).

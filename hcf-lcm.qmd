@@ -6,11 +6,11 @@ both of them divide. The app shows them in five ways:
 
 | Way | Block | Read |
 |---|---|---|
-| rows of beads | `show common multiples` | below |
-| a box | `show HCF and LCM cuboid` | below |
-| rings of prime factors | `show factor circles` | @sec-factors |
-| a ladder of divisions | `write math` with `\sh{lcm 12 18}` | @sec-sh |
-| just the number | `HCF of` and `LCM of` | @sec-operators |
+| rows of beads | ![show common multiples](images/blocks/block-show-common-multiples.png){.block-name width="158px"} | below |
+| a box | ![show HCF and LCM cuboid](images/blocks/block-show-hcf-and-lcm-cuboid.png){.block-name width="177px"} | below |
+| rings of prime factors | ![show factor circles](images/blocks/block-show-factor-circles.png){.block-name width="127px"} | @sec-factors |
+| a ladder of divisions | ![write math](images/blocks/block-write-math.png){.block-name width="77px"} with `\sh{lcm 12 18}` | @sec-sh |
+| just the number | ![HCF of](images/blocks/block-hcf-of.png){.block-name width="88px"} and ![LCM of](images/blocks/block-lcm-of.png){.block-name width="89px"} | @sec-operators |
 
 ## show common multiples
 
@@ -30,7 +30,7 @@ below.
 | `at` | the top left of the beads, a list x, y | empty |
 | `clear stage` | wipe the stage first | on |
 
-**It reports** a list: `item LCM` and `item number of steps`.
+**It reports** a list: ![item LCM](images/blocks/block-item-lcm.png){.block-name width="126px"} and ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"}.
 
 ## show HCF and LCM cuboid
 
@@ -49,4 +49,4 @@ height is the HCF: 6. The smallest box with these two faces is 3 × 2 × 6 =
 | `at` | the top left of the picture, a list x, y | empty |
 | `clear stage` | wipe the stage first | on |
 
-**It reports** a list: `item HCF` and `item LCM`.
+**It reports** a list: ![item HCF](images/blocks/block-item-hcf.png){.block-name width="126px"} and ![item LCM](images/blocks/block-item-lcm.png){.block-name width="126px"}.

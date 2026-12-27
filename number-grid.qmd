@@ -6,7 +6,7 @@
 
 ![](images/blocks/ng-all.png){width="473px" fig-alt="The grid for 23 × 46 with the working beside it"}
 
-`draw number grid` shows a multiplication as an area: 23 across and 46 down.
+![draw number grid](images/blocks/block-draw-number-grid.png){.block-name width="120px"} shows a multiplication as an area: 23 across and 46 down.
 Hundreds are green, tens blue and ones orange.
 
 | Input | What to put in | At first |

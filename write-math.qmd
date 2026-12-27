@@ -6,7 +6,7 @@
 
 ![](images/blocks/wm-fractions.png){width="206px" fig-alt="3/4 + 2 3/4 = 3 1/2, with the fractions written one over the other"}
 
-`write math` writes text and mathematics on the stage, the way you write
+![write math](images/blocks/block-write-math.png){.block-name width="77px"} writes text and mathematics on the stage, the way you write
 it on paper.
 
 | Input | What to put in | At first |
@@ -16,7 +16,7 @@ it on paper.
 | `width` | how wide the lines may be; longer text goes on to a new line | empty: up to the right edge of the stage |
 | `at` | where to start, a list x, y; y is the line the numbers sit on | empty: where the sprite is |
 
-The sprite stops after the last thing it wrote. So the next `write math`
+The sprite stops after the last thing it wrote. So the next ![write math](images/blocks/block-write-math.png){.block-name width="77px"}
 goes on from there.
 
 Three rules explain most of it:
@@ -125,7 +125,7 @@ in both places.
 
 ## Worked methods with \\sh {#sec-sh}
 
-`\sh{ }` inside `write math` writes a whole working, in place colours:
+`\sh{ }` inside ![write math](images/blocks/block-write-math.png){.block-name width="77px"} writes a whole working, in place colours:
 
 ![](images/blocks/sh-square-script.png){width="295px" fig-alt="write math with a worked method for the square of 47"}
 
@@ -222,7 +222,7 @@ days; how long do 8 workers need? This is inverse proportion. Type
 
 ![](images/blocks/sh-inverse.png){width="348px" fig-alt="Inverse proportion for 5, 40 and 8: the answer is 25"}
 
-To check an answer in a script, use the reporter `ruleof3` (@sec-operators).
+To check an answer in a script, use the reporter ![ruleof3](images/blocks/block-ruleof3.png){.block-name width="222px"} (@sec-operators).
 
 ### The LCM ladder
 

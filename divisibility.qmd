@@ -28,8 +28,7 @@ Book 1 [@makermath1].
 | 2 | the leftovers collected in a row |
 | 3 | the leftovers in groups, and the answer: green for yes, red for no |
 
-**It reports** a list. `item divisible` is true or false, `item number of
-steps` is how many steps there are, and `item steps` is what each step says.
+**It reports** a list. ![item divisible](images/blocks/block-item-divisible.png){.block-name width="144px"} is true or false, ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"} is how many steps there are, and ![item steps](images/blocks/block-item-steps.png){.block-name width="130px"} is what each step says.
 
 ## The rules
 

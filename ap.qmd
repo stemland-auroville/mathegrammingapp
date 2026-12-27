@@ -7,7 +7,7 @@ In an **arithmetic progression** (AP) you add the same number each time: 2,
 
 ![](images/blocks/ap-only-script.png){width="329px" fig-alt="AP with first 2, difference 3 and 5 terms"}
 
-`AP` reports the progression as a list. It draws nothing.
+![AP](images/blocks/block-ap.png){.block-name width="32px"} reports the progression as a list. It draws nothing.
 
 | Input | What to put in | At first |
 |---|---|---|
@@ -25,12 +25,12 @@ by chance. So you get a new progression each time.
 
 ![](images/blocks/ap-steps.png){width="720px" fig-alt="The sum of 2, 5, 8, 11, 14 at steps 0 to 6"}
 
-`show AP sum` shows how to add up all the numbers without adding them one by
+![show AP sum](images/blocks/block-show-ap-sum.png){.block-name width="97px"} shows how to add up all the numbers without adding them one by
 one.
 
 | Input | What to put in | At first |
 |---|---|---|
-| the list | an `AP` block, or a list of 2 to 100 numbers | empty |
+| the list | an ![AP](images/blocks/block-ap.png){.block-name width="32px"} block, or a list of 2 to 100 numbers | empty |
 | `step` | `auto`, or 0 to 6 | `auto` |
 | `pause` | seconds between the steps | 1.5 |
 | `at` | the top left of the picture, a list x, y | empty: the top left of the stage |
@@ -48,7 +48,7 @@ one.
 | 5 | the 2 cancels |
 | 6 | the answer: 40 |
 
-**It reports** a list: `item sum` and `item number of steps`.
+**It reports** a list: ![item sum](images/blocks/block-item-sum.png){.block-name width="124px"} and ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"}.
 
 **Long lists.** With more than 12 numbers you see the first 5 and the last 5.
 When the numbers are big, the bars are cut at the bottom, so you can still

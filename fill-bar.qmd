@@ -10,7 +10,7 @@ there.
 
 ![](images/blocks/fb-bar.png){width="448px" fig-alt="A bar of 398, filled up to 59%"}
 
-`fill bar` adds one percent at a time and shows the sum so far. The picture is
+![fill bar](images/blocks/block-fill-bar.png){.block-name width="53px"} adds one percent at a time and shows the sum so far. The picture is
 the script with 1% added four times.
 
 | Input | What to put in | At first |
@@ -29,8 +29,8 @@ the script with 1% added four times.
 a variable and give it back the next time:
 
 1. Make a variable called `bar`.
-2. `set bar to` a `fill bar` with an **empty** first input.
-3. After that, `set bar to` a `fill bar` with `bar` in the first input.
+2. ![set bar to](images/blocks/block-set-bar-to.png){.block-name width="106px"} a ![fill bar](images/blocks/block-fill-bar.png){.block-name width="53px"} with an **empty** first input.
+3. After that, ![set bar to](images/blocks/block-set-bar-to.png){.block-name width="106px"} a ![fill bar](images/blocks/block-fill-bar.png){.block-name width="53px"} with `bar` in the first input.
 
 The first call fixes the denominator, the look, the place and the height.
 
@@ -63,6 +63,6 @@ highest.
 
 ![](images/blocks/fb-value-script.png){width="107px" fig-alt="bar value of the variable bar"}
 
-`bar value` reports a list with two numbers: the amount and the percent. With
+![bar value](images/blocks/block-bar-value.png){.block-name width="69px"} reports a list with two numbers: the amount and the percent. With
 50%, 10% and 1% of 398 it reports 242.78 and 61. Use it to check if a player
 has reached the right number.

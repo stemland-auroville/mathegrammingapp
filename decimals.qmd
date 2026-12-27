@@ -6,7 +6,7 @@
 
 ![](images/blocks/de-scale.png){width="667px" fig-alt="3.6 on a ruler at steps 0, 1, 2 and 3"}
 
-`show decimal` shows a decimal in one of three ways:
+![show decimal](images/blocks/block-show-decimal.png){.block-name width="95px"} shows a decimal in one of three ways:
 
 | `as` | What you see |
 |---|---|
@@ -71,7 +71,7 @@ You can also type a sum or a product:
 - **A product**, such as `1.6 x 1.4`: one decimal place each.
 
 The block reports how many pixels one cm is. Put that number in `length` of
-another `show decimal` to draw both in the same size.
+another ![show decimal](images/blocks/block-show-decimal.png){.block-name width="95px"} to draw both in the same size.
 
 ## Zooming in: zoom3digits
 
@@ -87,4 +87,4 @@ the line above, made ten times larger:
 3. closer still, exactly at 2.547.
 
 It draws to the right of the sprite. So put the sprite on the left first, for
-example with `go to x: -200 y: 90`.
+example with ![go to x: -200 y: 90](images/blocks/block-go-to-x-200-y-90.png){.block-name width="161px"}.

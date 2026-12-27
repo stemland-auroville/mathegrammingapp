@@ -6,7 +6,7 @@
 
 ![](images/blocks/fa-12.png){width="432px" fig-alt="12 as 1 × 12, 2 × 6 and 3 × 4"}
 
-`show factors` shows every way to put a number of tokens in a rectangle. The
+![show factors](images/blocks/block-show-factors.png){.block-name width="91px"} shows every way to put a number of tokens in a rectangle. The
 sides of the rectangles are the factors.
 
 | Input | What to put in | At first |
@@ -69,7 +69,7 @@ all the same size: they count the factors, and do not show how big they are.
 
 You can type `*` or `x` for ×, and `/` or `:` for ÷.
 
-**It reports** a list: `item result` is the answer and `item primes` its prime
+**It reports** a list: ![item result](images/blocks/block-item-result.png){.block-name width="130px"} is the answer and ![item primes](images/blocks/block-item-primes.png){.block-name width="137px"} its prime
 factors.
 
 ### HCF and LCM

@@ -6,7 +6,7 @@
 
 ![](images/blocks/in-takeaway.png){width="666px" fig-alt="3 − 5 by taking away, at steps 0, 1 and 2"}
 
-`show integers` works out a sum with positive and negative numbers, one step
+![show integers](images/blocks/block-show-integers.png){.block-name width="97px"} works out a sum with positive and negative numbers, one step
 at a time. Red tokens (+) are positive and black tokens (−) are negative.
 One red and one black together are a **zero pair**: they are worth 0.
 
@@ -25,8 +25,8 @@ One red and one black together are a **zero pair**: they are worth 0.
 Brackets come first, starting with the innermost. A bracket around one
 number, such as (−2), is just that number.
 
-**It reports** a list. `item result` is the answer, `item number of steps` is
-how many steps there are, and `item steps` is what each step says.
+**It reports** a list. ![item result](images/blocks/block-item-result.png){.block-name width="130px"} is the answer, ![item number of steps](images/blocks/block-item-number-of-steps.png){.block-name width="187px"} is
+how many steps there are, and ![item steps](images/blocks/block-item-steps.png){.block-name width="130px"} is what each step says.
 
 ### Two ways to subtract
 
