@@ -1,209 +1,201 @@
 # Drawing fractions {#sec-fractions}
 
-A fraction can be typed as text, such as 3/4, or given as a list
-(numerator, denominator). `number example [fractions]` 1 to 19 shows the
-fraction blocks at work.
-
 ## draw fraction
 
-`draw fraction [3/4] shape [circle] unit pieces [✓] …` draws circles cut
-into equal pieces with the pieces of the fraction shaded, and writes the
-fraction. An improper fraction draws whole circles and then the rest,
-with its fraction under the middle. The pieces are shaded clockwise from
-12 o'clock. Untick `unit pieces` to hide the cuts. The other inputs are:
+![](images/blocks/fr-circle-script.png){width="536px" fig-alt="draw fraction with 3/4"}
 
-- `at`: a position list; empty means where the sprite is;
-- `shape`: `circle`, `bar` or `square` (what one whole looks like), or
-  `idli plate` for a division;
-- `unit length/radius`: 40, the radius of a circle, the length of one
-  whole bar or the side of a square;
-- `label`: writes on each piece its fraction, decimal, % or, on circles
-  only, angle; `none` writes nothing;
-- `caption`: untick to draw the picture only;
-- `size`: the size of the caption, 20;
-- `show result`: adds = and the answer to the caption;
-- `clear stage`;
-- `cut`: `columns` (the default) or `rows`, how a single square is cut;
-- `step`: `auto`, 0, 1, 2… for the idli plate.
+![](images/blocks/fr-circle.png){width="97px" fig-alt="A circle with 3 of its 4 parts shaded"}
 
-Type more than one fraction to show a sum, difference, product or
-quotient, as below.
+`draw fraction` draws a fraction and writes it. You can also type a sum, a
+product or a division of fractions, and it draws that.
 
-**Colours.** Each fraction takes the colour of its denominator, so the
-same denominator always has the same colour. The primes take the colours
-of the Mother's symbol: 2 orange, 3 green, 5 purple, 7 blue, 11 magenta.
-4 and 8 are darker oranges and 9 is a darker green; 6 (yellow), 10
-(crimson) and 12 (amber) lie between their primes on the wheel.
-Denominators above 12 are grey. The part of a circle that is not shaded
-is a pale tint of the same colour (grey when a sum mixes denominators),
-and every cut is black. Labels are written in white on the dark colours
-(denominators 5, 7, 8, 9 and 11). Products and quotients keep their own
-colours.
+| Input | What to put in | At first |
+|---|---|---|
+| the fraction | see the table below | `3/4` |
+| `shape` | `circle`, `bar`, `square` or `idli plate` (@sec-idli) | `circle` |
+| `unit pieces` | on: shows the cuts between the pieces | on |
+| `at` | where to draw, a list x, y | empty: where the sprite is |
+| `unit length/radius` | the size of one whole: the radius of a circle, or the length of a bar or a side | 40 |
+| `label` | writes on each piece what it is worth: `fraction`, `decimal`, `%`, `angle` or `none` | `none` |
+| `caption` | on: writes the fraction under the picture | on |
+| `size` | the size of the caption | 20 |
+| `show result` | on: also writes = and the answer | off |
+| `clear stage` | wipe the stage first | off |
+| `cut` | `columns` or `rows`: how a square is cut | `columns` |
+| `step` | only for the idli plate | `auto` |
 
-## Adding and subtracting
+| You type | You see |
+|---|---|
+| `3/4` | one fraction |
+| `7/4` or `1 3/4` | more than one whole |
+| `1/2 + 1/4 - 1/8` | adding and taking away, as many parts as you like |
+| `3/4 x 2/3` | 3/4 **of** 2/3 (`*` and `×` also work) |
+| `3/4 / 1/2` | dividing; put a **space** on each side of `/`, or use `÷` |
 
-Type the parts with + and − between them, as many as you like: 1/2 + 1/4
-− 1/8. Each part follows the one before it around the circles, starting
-at 12 o'clock, in the colour of its denominator and with black cuts. When
-two neighbouring parts have the same colour (1/5 + 2/5), a thick black
-line shows where one ends and the next begins. A part taken away is
-greyed from the end of what is shaded. The fraction is written under the
-circles with each part in its colour.
+::: {.callout-tip}
+## Spaces matter
+Without spaces, `/` is the line of a fraction. With spaces, it means divide.
+:::
 
-The empty part of the last circle is cut only when every part fits into
-the largest denominator: 1/2 + 1/4 leaves one quarter, but 1/3 + 1/4
-leaves the rest uncut, because there is no common piece yet. A mixed
-number such as 2 1/3 and an improper fraction such as 7/3 show thirds in
-every circle; a whole number is an uncut circle.
+**Colours.** Each fraction has the colour of its denominator: halves are
+orange, thirds green, fifths purple, sevenths blue and elevenths magenta.
+Quarters and eighths are darker than halves, and ninths darker than thirds.
+Sixths are yellow, tenths crimson and twelfths amber. Above 12 all are grey.
+Products and divisions have colours of their own.
 
-![](images/v40/v2image56.png){width="3.6in"}
-![](images/v40/v2image57.png){width="3.6in"}
+## Three shapes
+
+::: {layout-ncol=2}
+![`circle`](images/blocks/fr-improper.png){width="177px"}
+
+![`bar`](images/blocks/fr-bar.png){width="317px"}
+
+![`square`, cut in `columns`](images/blocks/fr-square.png){width="117px"}
+
+![`square`, cut in `rows`](images/blocks/fr-square-rows.png){width="117px"}
+
+:::
+
+A **circle** starts at 12 o'clock and goes clockwise. A **bar** is as long as
+the unit length for each whole, so make that larger, such as 150.
+
+## Labels
+
+::: {layout-ncol=4}
+![`fraction`](images/blocks/fr-label.png){width="157px"}
+
+![`decimal`](images/blocks/fr-label-dec.png){width="157px"}
+
+![`%`](images/blocks/fr-label-pct.png){width="157px"}
+
+![`angle`](images/blocks/fr-label-ang.png){width="157px"}
+
+:::
+
+The label `angle` works on circles only. A label that does not fit is written
+smaller, or left out.
+
+## Adding and taking away
+
+![](images/blocks/fr-add.png){width="126px" fig-alt="1/2 + 1/4 = 3/4"}
+
+Each part starts where the one before it ends.
+
+![](images/blocks/fr-subtract.png){width="174px" fig-alt="1/2 + 1/4 − 1/8 = 5/8"}
+
+A part that you take away turns grey.
+
+![](images/blocks/fr-same.png){width="126px" fig-alt="1/5 + 2/5 with a thick line between the parts"}
+
+Parts with the same colour have a thick line between them.
+
+Try 1/3 + 1/4. The rest of the circle stays uncut, because thirds and
+quarters have no common piece yet.
 
 ## Multiplying
 
-Type `x`, `*` or `×` between two numbers; the label always shows ×. a × b
-means a *of* b: the first number acts on the second.
+**A whole number times a fraction** is that many copies. Each copy has its
+own colour:
 
-**Whole number × fraction.** 4 x 1/3 is four copies of 1/3 laid one after
-another, each copy in its own colour. Thin lines cut the pieces and thick
-lines show where a copy ends.
+![](images/blocks/fr-times-whole.png){width="197px" fig-alt="4 × 1/3 = 1 1/3"}
 
-**Fraction × fraction.** Each shape shows 3/4 of 2/3 in its own way.
+**A fraction times a fraction** is a part of a part. `3/4 x 2/3` is 3/4 of
+2/3:
 
-- Circle: 2/3 is shaded dull, each third is cut into 4 and 3 of each are
-  bright, so 6 of the 12 pieces.
-- Square: one square, with the first fraction cut in columns and the
-  second in rows; the answer is the purple overlap, 6 of the 12 cells.
-- Bar: the top row is 2/3 of the bar; the row below is 3/4 of that piece,
-  lined up under it; a number line in twelfths underneath shows where the
-  answer ends, with a red dashed line down to 6/12.
+![](images/blocks/fr-times-circle.png){width="138px" fig-alt="3/4 of 2/3 in a circle"}
 
-![](images/v40/v2image58.png){width="3.6in"}
+- **Circle:** 2/3 is light. 3/4 of each third is bright: 6 of the 12 pieces.
 
-**Mixed numbers.** Either number, or both, can be a mixed number or an
-improper fraction. When the first number is more than 1, the picture is
-copies: 1 1/2 × 2/3 is one 2/3 and then half of another 2/3, with thick
-lines where each copy ends; on a bar the number line under the rows reads
-the answer, and on circles the pieces are counted. On a square the grid
-is made of whole squares with thick lines at every 1: 1 1/2 × 2 1/3 is
-2 1/3 wide and 1 1/2 high, and the purple area is the answer, 21/6. When
-the second number is more than 1, its picture simply crosses 1 (2/3 ×
-1 1/2).
+![](images/blocks/fr-times-square.png){width="142px" fig-alt="3/4 of 2/3 in a square"}
 
-![](images/v40/v2image59.png){width="3.6in"}
+- **Square:** the first fraction cuts columns, the second cuts rows. The
+  answer is where they lie over each other, in purple: 6 of 12.
 
-![](images/v40/v2image60.png){width="6.2in"}
+![](images/blocks/fr-times-bar.png){width="221px" fig-alt="3/4 of 2/3 on bars"}
 
-**Splitting a fraction.** Multiplying by n/n, with the n/n first, cuts
-every piece into n: 3/3 x 3/4 cuts each quarter into 3 and keeps them
-all, so 3/4 = 9/12.
+- **Bar:** the top bar is 2/3. The bar below is 3/4 of that piece. The number
+  line shows where it ends.
+
+**Mixed numbers** work too. 1 1/2 × 2 1/3 is a rectangle 1 1/2 wide and 2 1/3
+high. The thick lines are the wholes:
+
+![](images/blocks/fr-times-mixed.png){width="195px" fig-alt="1 1/2 × 2 1/3 = 3 3/6"}
+
+**Cutting pieces smaller.** `3/3 x 3/4` cuts each quarter into 3 and keeps
+them all. So 3/4 = 9/12.
 
 ## Dividing
 
-Put a space on each side of / to divide, or use ÷: 1/3 / 1/4, 1/3 / 4,
-1 1/2 / 1/4. Without spaces, / is the line of a fraction, so 1/3/1/4
-gives the message *put spaces around / to divide*. The label always
-shows ÷.
+**By a fraction: how many fit?**
 
-**÷ a fraction: how many fit?** Copies of the divisor are laid around the
-circles, each in its own colour and numbered 1, 2, 3, …. When the last
-copy only partly fits, the part that fits is coloured and labelled with
-how much of a copy it is (1/2), and the rest of that copy is faint. 3/4 /
-1/2: one half fits, then half of another, so 1 1/2.
+![](images/blocks/fr-div-fit.png){width="150px" fig-alt="3/4 ÷ 1/2 = 1 1/2"}
 
-**÷ a whole number: sharing.** The fraction is shaded dull and cut into
-that many equal shares; the first share is bright and labelled with its
-size. 1/3 / 4 = 1/12. A label too big for its piece is written just
-outside the circle with a short line to the piece.
+How many halves fit in 3/4? One half, and then half of another: 1 1/2.
 
-![](images/v40/v2image61.png){width="3.6in"}
+**By a whole number: sharing.**
 
-Messages: × and ÷ work between two numbers only and not together with +
-or − (there is no order of operations yet); a denominator or a divisor
-of 0 gives a message and nothing is drawn.
+![](images/blocks/fr-div-share.png){width="157px" fig-alt="1/3 ÷ 4 = 1/12"}
 
-## Dividing with the idli plate
+1/3 is shared among 4. The bright piece is one share.
 
-The idli plate model asks how much idli fills one plate. 3/4 ÷ 4/5
-means: 3/4 of an idli is put on 4/5 of a plate; how much fills the whole
-plate? The idli is a circle and the plate a square cut into strips.
-Choose shape `idli plate` in `draw fraction` (for a division only;
-anything else is drawn as circles) and use `step`:
+## The idli plate {#sec-idli}
 
-0. the question: 3/4 of an idli and the plate with 4 of its 5 strips
-   marked;
-1. each quarter is cut into 4, so 12 pieces of 1/16, 3 for each part;
-2. the pieces slide onto the 4 parts: each gets 3/16 (3/4 ÷ 4);
-3. the whole plate has 5 parts, so the 5th needs 3/16 too, drawn faded;
-4. all the pieces slide back together: 5 × 3/16 = 15/16 of an idli.
+What does it mean to divide by 4/5? Put 3/4 of an idli on 4/5 of a plate. How
+much idli would fill the **whole** plate?
 
-So dividing by 4/5 is dividing by 4 and multiplying by 5. `auto` plays
-every step; a number plays that step only. Any a/b ÷ c/d with c/d at most
-one plate works (each 1/b is cut into c), up to 3 idlis.
+![](images/blocks/fr-idli-script.png){width="538px" fig-alt="draw fraction with the shape idli plate"}
 
-![](images/v40/v2image62.png){width="6.2in"}
+![](images/blocks/fr-idli.png){width="720px" fig-alt="3/4 ÷ 4/5 with the idli plate, steps 0 to 4"}
 
-**Moving the pieces.** The idli plate keeps everything it draws as a list
-of pieces: the plate, the texts and each idli piece (wedge, tip x, tip y,
-radius, direction, angle, faded, shade). Leave the `pieces` input of
-these blocks empty to work on the last idli plate drawn:
+| Step | What you see |
+|---|---|
+| 0 | the question |
+| 1 | each quarter is cut into 4: 12 pieces of 1/16, so 3 for each part of the plate |
+| 2 | the pieces go onto the 4 parts: 3/16 each |
+| 3 | the plate has 5 parts, so the fifth needs 3/16 too |
+| 4 | all together: 5 × 3/16 = 15/16 of an idli |
 
-- `piece at x [ ] y [ ] in [pieces]` reports the number of the piece at
-  that point (0 for none);
-- `move piece [i] of [pieces] to x [ ] y [ ]` puts the middle of that
-  piece there and redraws;
-- `turn piece [i] of [pieces] by [180] degrees` turns it about its
-  middle.
+So dividing by 4/5 is dividing by 4 and then multiplying by 5. You can use
+up to 3 idlis and a divisor up to one whole plate.
 
-With `mouse x`, `mouse y` and `mouse down?` a project can let learners
-drag the pieces themselves (`number example [fractions] 18`). The last
-picture above shows a piece moved off the plate and turned.
+### Moving the pieces yourself
 
-## Caption and result
+After the idli plate is drawn, these three blocks work on its pieces. Leave
+the input `pieces` empty to use the plate you drew last.
 
-Untick `caption` to draw only the picture, for example to let learners
-write the fraction themselves. Tick `show result` to add = and the
-answer, written the way the picture shows it and not simplified: 1/3 +
-1/4 = 7/12 (using the lowest common multiple of the denominators), 3/4 ×
-2/3 = 6/12, 3/4 ÷ 1/2 = 1 1/2. The last picture has `caption` unticked.
+| Block | What it does |
+|---|---|
+| `piece at x [ ] y [ ] in [pieces]` | reports the number of the piece at that place, or 0 if there is none |
+| `move piece [1] of [pieces] to x [ ] y [ ]` | puts the middle of the piece there |
+| `turn piece [1] of [pieces] by [180] degrees` | turns the piece around its middle |
 
-![](images/v40/v2image63.png){width="6.2in"}
+With `mouse x`, `mouse y` and `mouse down?` from **Sensing** you can make a
+game where the player drags the pieces. `number example [fractions] [18]`
+shows how.
 
-## Bars, squares and the fraction number line
+## draw fraction number line
 
-With shape `bar`, each whole is a bar as long as `unit length` (try 200),
-and the wholes are laid end to end. Everything the circles show works on
-bars too: parts of a sum in their own colours, a part taken away in grey,
-copies for multiplying, and how many fit or sharing for dividing. The
-uncovered rest of the last whole is a faint outline with faint cuts, so
-7/4 shows one full bar and three quarters of the next.
+![](images/blocks/fr-line-script.png){width="511px" fig-alt="draw fraction number line from 0 to 2 split into 4"}
 
-With shape `square`, each whole is a square with side `unit length`, cut
-into upright strips (or rows, with `cut` set to `rows`), and the wholes
-stand side by side. Sums, differences, copies and dividing work as on
-bars; labels can be fraction, decimal or %. Angle labels are for circles
-only: on a bar or square they give a 2-second message.
+![](images/blocks/fr-line.png){width="420px" fig-alt="A number line from 0 to 2 in quarters"}
 
-![](images/v40/v2image64.png){width="4.0in"}
+| Input | What to put in | At first |
+|---|---|---|
+| `from`, `to` | whole numbers; they can be negative | 0 and 2 |
+| `split into` | how many parts each whole has | 4 |
+| `unit length` | the length of one whole | 200 |
+| `labels` | `numbers` (only 0, 1, 2), `fractions` (5/4), `mixed fractions` (1 1/4), `decimals` or `%` | `numbers` |
+| `at` | the left end, a list x, y | empty: where the sprite is |
 
-`draw fraction number line from [0] to [2] split into [4] unit length [200] labels [numbers]`
-draws a number line from one whole number to another (negatives allowed)
-with every whole split into equal parts. Give it the same unit length and
-the same x as the bars and the 1s line up, so a strip sits over its point
-on the line. `labels`: `numbers` writes only the whole numbers;
-`fractions` writes every mark as a fraction (5/4); `mixed fractions` as
-1 1/4; `decimals` as 1.25; `%` as 125%. A range too long for the stage at
-that unit length gives a 2-second message.
+Draw a bar with the same unit length above it, starting at the same x. Then
+the end of the bar is above its place on the line.
 
-![](images/v40/v2image65.png){width="3.6in"}
-![](images/v40/v2image66.png){width="3.6in"}
+## Messages
 
-## Labels on each piece
-
-`label` writes on every piece of a circle or bar what it is worth:
-fraction (1/4), decimal (0.25), % (25%) or, on circles, angle (90°). Text
-that does not fit a narrow piece is made smaller, and left out if it
-would be too small to read. `none` writes nothing, for when learners
-should work it out.
-
-![](images/v40/v2image67.png){width="3.6in"}
+| Message is about | What to do |
+|---|---|
+| put spaces around / to divide | type `1/3 / 1/4` and not `1/3/1/4` |
+| × and ÷ with + or − | use one × or ÷, between two numbers |
+| a denominator or divisor of 0 | choose another number |
+| angle labels | choose the shape `circle` |
+| a number line that is too long | make the unit length smaller |

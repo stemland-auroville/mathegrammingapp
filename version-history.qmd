@@ -1,6 +1,6 @@
 # Version history {#sec-history}
 
-Changes to the library, newest first. The pictures in this book were taken at different versions, so some show older colours or block names.
+Changes to the maths blocks, newest first. You do not need this to use the app. Older entries name blocks and colours as they were then.
 
 ## numbers_v40.xml
 

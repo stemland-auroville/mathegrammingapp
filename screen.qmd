@@ -1,0 +1,125 @@
+# The screen, button by button {#sec-screen}
+
+![](images/app/main-numbered.png){width="720px" fig-alt="The app with numbers 1 to 6 on its parts"}
+
+1. **The bar on top**: the name of your project and the buttons for it.
+2. **The bar on the left**: Blocks, Sprites, Output and More.
+3. **The blocks** you can use.
+4. **The scripts**: here you put your blocks together.
+5. **The stage**: here you see what your scripts do.
+6. **The sprites** in your project.
+
+## The bar on top
+
+| Button | What it does |
+|---|---|
+| name and *Not saved* | the name of the project, and if it is saved |
+| **New** | starts an empty project |
+| **Open** | opens a project file from your computer |
+| **Download** | puts the project on your computer as a file (`.xml`) |
+| **Save** | saves the project in this browser; you can also press Ctrl + S (⌘ + S on a Mac) |
+
+Projects that you saved in the browser are not under **Open** but under
+**More ▸ My Projects**. @sec-projects explains the difference.
+
+## The bar on the left
+
+| Button | What it does |
+|---|---|
+| **Blocks** | opens or closes the list of blocks |
+| **Sprites** | shows all sprites and the stage, to add, rename, copy, hide or delete them |
+| **Output** | shows the stage as large as the screen; click it again, or the ✕, to go back |
+| **More** | New project, Import project, My Projects and About |
+
+**About** has the version of the app, the privacy policy, the terms, the
+licences and a link to *Mathegramming, Book 1*.
+
+## The list of blocks
+
+Click a coloured button to see the blocks of that group. The first eight
+groups come from Snap!: Motion, Control, Looks, Sound, Pen, Sensing,
+Operators and Variables. The other five are the maths blocks of this app:
+
+| Group | What it is for | Chapters |
+|---|---|---|
+| Numbers | writing maths, place value, multiplying, integers, progressions | @sec-write-math to @sec-ap |
+| Factors | factors, divisibility, HCF and LCM | @sec-factors to @sec-hcf-lcm |
+| Fractions | drawing, comparing and simplifying fractions | @sec-fractions, @sec-fraction-tools |
+| Decimals and percent | rulers, graph paper, percent bars | @sec-decimals, @sec-fill-bar |
+| Graphs and surds | graphs, constructions, the Yuktibhasha proof | @sec-plot to @sec-pythagoras |
+
+- **Click** a block to put it in the scripts area, or **drag** it to the
+  place you want.
+- Drag the **purple handle** to make the list wider or narrower. The button
+  with **two arrows** does the same in one click.
+- The **✕** closes the list, so you have more room for your scripts.
+
+In **Variables** you also find *Make a variable*, *Delete a variable* and
+*Make a block*, and the blocks for lists.
+
+## The scripts
+
+- **Click** a script to run it.
+- **Drag** a block to move it. The blocks under it move along.
+- **Right-click** a block for its menu. On a phone, press it and hold.
+- **Right-click** an empty place for *Tidy up the blocks*, *Add a comment*,
+  *Save all as a picture* and *Make a block*. After a change you also find
+  *Undo* here.
+- The buttons at the bottom make the scripts smaller (**−**) or larger
+  (**+**). The last one shows all scripts at once.
+
+### The menu of a block
+
+![](images/app/block-menu.png){width="304px" fig-alt="The menu of a block"}
+
+| Choice | What it does |
+|---|---|
+| **Duplicate** | makes a copy of the block and the blocks under it |
+| **Comment** | adds a note to the block |
+| **Change** | puts another block of the same kind in its place |
+| **Delete** | takes the block away |
+| **Help** | explains the block |
+| **Save as a picture** | saves a picture of the script |
+| **Save a picture with the result** | saves the script and its answer in one picture (reporters only) |
+| **Export this script** | saves the script as a file |
+| **Edit this block** | opens a maths block, or one of your own, to see how it is made |
+| **More** | choices from Snap! for experienced programmers |
+
+## The stage
+
+| Button | What it does |
+|---|---|
+| **green flag** | starts the project |
+| **red stop sign** | stops everything |
+| *Stopped* / *Running* | shows if a script is still busy |
+| **four corners** | makes the stage as large as the screen |
+
+The middle of the stage is x = 0, y = 0. It is 480 steps wide (x from −240
+to 240) and 360 steps high (y from −180 to 180).
+
+Right-click an empty place on the stage and choose **Pic** to save the
+stage as a picture. **Pen trails** makes a costume of everything that is
+drawn. **Show all** brings back sprites that are hidden or have left the
+stage.
+
+Right-click a sprite to duplicate, clone, move, rotate, edit, export or
+delete it.
+
+## On a phone or tablet
+
+The website also works on a small screen. The buttons are the same, with a
+few differences:
+
+![](images/app/phone-blocks.png){width="300px" fig-alt="The app on a phone, with the list of blocks open"}
+
+- The stage has no room beside the scripts. Tap the **green flag** to run
+  the project and see it on the whole screen, or tap **Output**.
+- **Save** and **Export** are above the scripts. Export takes the project
+  out of the app as a file.
+- New project, Import project and My Projects are under **More**.
+- **Tap** a block in the list to add it. Tap a script to run it.
+- **Press and hold** a block to pick it up. Move it, or let go without
+  moving to open its menu.
+- While you hold a block, a **bin** appears. Drop the block on it to delete
+  it. *Undo* stays on the screen for a few seconds.
+- Drag an empty place to move around, and use two fingers to zoom.

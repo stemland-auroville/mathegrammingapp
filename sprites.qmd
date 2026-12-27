@@ -1,0 +1,69 @@
+# Sprites, costumes and backgrounds {#sec-sprites}
+
+A **sprite** is a character on the stage. Each sprite has its own scripts
+and **costumes**, which are its pictures. The stage has **backgrounds**. A
+new project has one sprite that looks like an arrow.
+
+Click **Sprites** on the left to see them all.
+
+## Adding a sprite
+
+Click **Add sprite**, or the **+** under the stage.
+
+![](images/app/add-sprite.png){width="640px" fig-alt="Four ways to add a sprite"}
+
+| Choice | What you get |
+|---|---|
+| **Arrow** | the arrow of Snap! |
+| **Draw** | an empty page to draw your own |
+| **Photos** | a picture from your device |
+| **Camera** | a photo you take now; the browser asks if the app may use the camera |
+
+## Whose script is it?
+
+A script belongs to one sprite. **Click a sprite** under the stage to see
+its scripts. If your script seems to be gone, you are probably looking at
+another sprite.
+
+## The menu of a sprite
+
+On the Sprites screen, click the three dots beside a name:
+
+| Choice | What it does |
+|---|---|
+| **Costumes** | shows its costumes |
+| **Rename** | gives it another name |
+| **Make a copy** | makes a second one with the same scripts and costumes |
+| **Hide** / **Show** | takes it off the stage, or brings it back |
+| **Delete** | removes it |
+
+## Costumes and backgrounds
+
+On the Costumes screen, click a costume to put it on, or **Add costume** to
+draw one, choose a picture or take a photo. In a script, use
+`switch to costume` from **Looks**.
+
+For the stage, the three dots give **Backgrounds**, and you add them in the
+same way.
+
+## Drawing
+
+![](images/app/draw.png){width="720px" fig-alt="The drawing page, with a line drawn"}
+
+| Tool | What it does |
+|---|---|
+| **Brush** | draws where you move |
+| **Line** | draws a straight line |
+| **Fill** | fills an area with the colour |
+| **Eraser** | takes away what is under it |
+| the **colours** and **Thickness** | for the brush and the line |
+| **Undo** | takes back the last thing you did |
+| **Done** | keeps the drawing; the **✕** leaves without it |
+
+The middle of the page is the middle of the costume. The sprite turns
+around that point.
+
+## The arrow is in the way
+
+Many maths blocks draw where the sprite is, so the arrow can cover a part
+of the picture. Put `hide` from **Looks** at the start of your script.

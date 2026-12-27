@@ -1,66 +1,71 @@
-# Ruler-and-compass constructions {#sec-drawing-tools}
+# Drawing with ruler and compass {#sec-drawing-tools}
 
-`drawing tools [drawing] tool [line] entry [ ] direction [horizontal] scale [30] working [ ] at [ ] clear stage [✓]`
-draws constructions with a ruler (the same ruler as `show decimal`
-scale), one move per call, so a child can build the roots of 2, 3, 4… —
-the surd spiral. It reports the drawing: a list that remembers the scale,
-the named points and every line and arc as numbers. Leave `drawing` empty
-to start; put the drawing you got into `drawing` to go on.
+How long is √2? You can draw it: it is the longest side of a right triangle
+with two sides of 1. From there you can draw √3, √4 and so on.
 
-The points are O (the zero of the ruler), then A, B, C… in the order they
-are made, or a name you give with `as` at the end of the entry. `last`
-means the last point made. Names of points that sit on top of each other
-move out on thin leader lines.
+## drawing tools
 
-## The tools
+![](images/blocks/dr-root2-script.png){width="560px" fig-alt="A script that draws a triangle with the sides 1, 1 and √2"}
 
-The dropdown tells you what each tool wants.
+![](images/blocks/dr-root2.png){width="396px" fig-alt="A right triangle on a ruler, with √2 on its longest side"}
 
-- **line.** `entry` is a length (`10`: from the last point, horizontal or
-  vertical as `direction` says; a negative length goes left or down), a
-  point and a length (`B 5`: from that point), or two points (`O B`: a
-  line between them). With `entry` empty the learner moves the mouse
-  along the ruler, the length snaps to 0.1 cm, and a click fixes it.
-- **ninety.** `entry` is a length (`3`) or a point and a length (`B 3`):
-  a line at 90 degrees to the line that ended at that point, or to the
-  ruler if none did. A positive length turns anticlockwise (up), a
-  negative one clockwise (down), and the length is written beside it.
-- **arc.** `entry` is a point, or a centre and a point; a number is the
-  stop angle. It swings about O (or the centre) from that point (the last
-  point if none) down to −5 degrees, a little below the ruler, so the arc
-  crosses it. Two numbers are the start and the stop angle.
-- **intersect.** The arc meets the ruler line. The point is found by
-  calculation (a circle meets the line y = 0 at x = cx ± √(r² − cy²);
-  the one inside the arc is taken), named, and becomes the last point, so
-  the next `ninety` stands on it. Because the arc is kept as a centre, a
-  radius and two angles, nothing is searched for on the stage.
-- **command.** Type the whole move yourself, for example
-  `ninety 3 at B as C`.
-- **undo.** Takes the last move away.
+Each `drawing tools` block makes **one move**: a line, a line at 90 degrees or
+an arc. The block reports the drawing. Keep it in a variable and give it back
+for the next move, as in the script.
 
-**working.** Tick it and every slanted line made from two points writes
-its working in the colour of the line, for example √(10² + 3²) = √(100 +
-9) = √109, then √(109 + 2²) = √113. The added length is written inside
-the triangle, left of its vertical line, and the root on the slanted
-line. A perfect square ends with its value (√4 = 2).
+| Input | What to put in | At first |
+|---|---|---|
+| `drawing tools` | the drawing so far; empty starts a new one | empty |
+| `tool` | the move; see below | `line` |
+| `entry` | lengths and points; see below | empty |
+| `direction` | `horizontal` or `vertical`, for a line with a length | `horizontal` |
+| `scale` | how many pixels one cm is; only the first move uses it | 30 |
+| `working` | on: writes how the length of a slanted line is found | off |
+| `at` | where the 0 of the ruler is, a list x, y; only the first move uses it | empty |
+| `clear stage` | wipe the stage first | on |
 
-`scale` is pixels per cm and `at` is where the zero of the ruler goes (a
-list x, y); both only matter for the first call. The ruler grows as the
-drawing does, and is cut short so that it stays on the stage.
+**Points have names.** The start is O. New points are called A, B, C and so
+on. `last` is the newest point.
 
-`drawing point [name] of [drawing]` reports list(x, y) in cm for a point,
-for example the point found by intersect after 10, 3: item 1 is 10.4403,
-√109.
+| `tool` | What to type in `entry` | What it does |
+|---|---|---|
+| `line` | `10` | a line of 10 cm from the last point; a negative number goes left or down |
+| | `B 5` | a line of 5 cm from B |
+| | `O B` | a line from O to B |
+| | nothing | you draw the length with the mouse, and click to stop |
+| `ninety` | `3` | a line of 3 cm at 90 degrees; a negative number goes down |
+| | `B 3` | the same, from B |
+| `arc` | `B` | swings B around O, down to the ruler |
+| | `A B` | swings B around A; add a number for the angle where it stops |
+| `intersect` | nothing | makes a point where the arc meets the ruler |
+| `command` | `ninety 3 at B as P` | types the whole move; `as P` gives the new point a name |
+| `undo` | nothing | takes the last move away |
 
-![](images/v40/v2image17.png){width="6.4in"}
+## From √2 to √3
 
-The pictures: the roots of 2, 3 and 4 (`number example [drawing tools]
-1`), 10, 3, 2 (example 2), 11, 4, 2, 1 (example 4) and typed commands
-(example 5). Example 3 is 8, 2, 1, example 6 shows undo and example 7
-sets the length with the mouse.
+![](images/blocks/dr-root3.png){width="720px" fig-alt="√2 as a line, as an arc down to the ruler, and then √3"}
 
-**Limits.** The label of a slanted line is written at the top left (it
-cannot be turned along the line); points close together can overlap
-their names; working is only written when both sides are whole numbers
-or roots of whole numbers; the mouse length redraws at every move, so it
-is slower than the other calls.
+1. `line` 1, `ninety` 1, `line` O B: the slanted line is √2.
+2. `arc` B and `intersect`: swing √2 down to the ruler. The new point C is at
+   √2 cm.
+3. `ninety` 1 and `line` O last: the new slanted line is √3.
+
+Go on, and you have √4. Is it 2?
+
+## drawing point
+
+![](images/blocks/dr-point-script.png){width="204px" fig-alt="drawing point last of the variable drawing"}
+
+`drawing point` reports where a point is, in cm from O, as a list x, y. Type
+the name of the point, or `last`.
+
+![](images/blocks/dr-point.png){width="401px" fig-alt="√109 swung down to the ruler"}
+
+Here the last point, C, is at 10.4403. That is √109, and you can read it on the
+ruler as a bit less than 10.5.
+
+## Good to know
+
+- Names of points that are close together can cover each other.
+- `working` appears only if the two sides are whole numbers or roots of whole
+  numbers.

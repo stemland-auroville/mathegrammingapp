@@ -2,207 +2,245 @@
 
 ## write math
 
-`write math [3/4 + 2 3/4 = 3 1/2] size [20] width [ ] at [ ]` writes text
-and mathematics at `at`, a position (a list x, y), or, when `at` is
-empty, from where the sprite is. The sprite's y is the line the numbers
-sit on, and the sprite ends after the last thing written, so the next
-`write math` carries on. `width` (empty: to the right edge of the stage)
-starts a new line at a space; `\n` in the text starts a new line at the
-same left edge as the first.
+![](images/blocks/wm-fractions-script.png){width="338px" fig-alt="write math with 3/4 + 2 3/4 = 3 1/2"}
 
-Text is the default; put equations between `$` signs. A mark works on
-the next number or word, and `{ }` groups anything longer. The table
-lists every mark; `number example [write math]` 1 to 15 shows them on the
-stage.
+![](images/blocks/wm-fractions.png){width="206px" fig-alt="3/4 + 2 3/4 = 3 1/2, with the fractions written one over the other"}
+
+`write math` writes text and mathematics on the stage, the way you write
+it on paper.
+
+| Input | What to put in | At first |
+|---|---|---|
+| the text | what to write; the marks are in the tables below | `3/4 + 2 3/4 = 3 1/2` |
+| `size` | the size of the letters | 20 |
+| `width` | how wide the lines may be; longer text goes on to a new line | empty: up to the right edge of the stage |
+| `at` | where to start, a list x, y; y is the line the numbers sit on | empty: where the sprite is |
+
+The sprite stops after the last thing it wrote. So the next `write math`
+goes on from there.
+
+Three rules explain most of it:
+
+1. **Everything is plain text**, until you put it between two `$` signs.
+   Between `$` signs, letters are variables and look like *x* and *y*.
+2. **A mark works on the next number or word.** `2^3` writes 2³.
+3. **Braces `{ }` keep things together** and are not written. `2^{n+1}`
+   puts all of n + 1 on top.
+
+![](images/blocks/wm-algebra.png){width="341px" fig-alt="Letters between dollar signs are written as variables"}
+
+![](images/blocks/wm-roots.png){width="344px" fig-alt="Roots and a bar over a recurring digit"}
+
+## What you can type {#sec-marks}
+
+The column *Where* says if a mark works between `$` signs, outside them, or
+in both places.
+
+### Fractions and brackets
 
 | You type | It writes | Where |
 |---|---|---|
-| `the sum is 7` | plain text | outside `$ $` (the default) |
-| `$2x + 3y = 7$` | 2𝑥 + 3𝑦 = 7: between `$` signs letters are variables, in a maths font | starts and ends maths |
-| `$A = \t{length} * \t{width}$` | 𝐴 = length × width: `\t{ }` writes words | inside `$ $` |
 | `3/4` | a fraction, 3 over 4 (no spaces around /) | both |
 | `2 3/4` | a mixed number | both |
 | `3/4 / 4/5` | 3/4 ÷ 4/5 (spaces around /) | both |
 | `{3+4}/7` | 3+4 over 7; braces group and are never written | both |
 | `{(3+4)}/7` | (3+4) over 7, brackets shown | both |
-| `$x/2$` `${a+b}/c$` | 𝑥 over 2, 𝑎+𝑏 over 𝑐 | inside `$ $` |
 | `km/h` | km/h: a slash between words stays a slash (`{km}/h` stacks) | outside `$ $` |
+| `(1/2 + 3/4) * 4` | round brackets that grow to fit what is inside | both |
+| `\[1/2 + 1\]` `\{x\}` | square and curly brackets that grow to fit | both |
+| `\matrix{1, 2; 3, 4}` | a matrix in tall square brackets: commas between items, `;` between rows | both |
+
+### Powers, roots and signs
+
+| You type | It writes | Where |
+|---|---|---|
 | `2^3` `10^12` | 2³, 10¹²: `^` raises the whole next number or word | both |
 | `2^{n+1}` | 2 to the n+1: `{ }` for more than one piece | both |
 | `x_1` `101_2` | x₁, 101₂: `_` writes below | both |
 | `3 * 4` | 3 × 4 | both |
 | `5 - 2` | 5 − 2 (a real minus sign) | both |
-| `~12` `~{12 hundreds}` | 12 struck out with a red line | both |
-| `(1/2 + 3/4) * 4` | round brackets that grow to fit what is inside | both |
-| `\[1/2 + 1\]` `\{x\}` | square and curly brackets that grow to fit | both |
-| `$[a + b] * 2$` | [𝑎 + 𝑏] × 2: plain square brackets | inside `$ $` |
-| `[605]` `[4.56]` | each digit in its place colour | outside `$ $` |
-| `[615]{10}` `[12]{H}` | the whole number in that place's colour: 615 tens, 12 hundreds (`{1}`, `{10}`, `{100}`, `{1000}`, `{0.1}`… or O, T, H, Th, t, h, th) | outside `$ $` |
-| `[12 hundreds]` `[1 ten]` | the number and the word in that place's colour | outside `$ $` |
 | `\sqrt 16` `\sqrt {x^2}` | √16: a root over the next number or `{ }` | both |
 | `\cbrt 27` `\sqrt[4]{16}` | ∛27, and a root with any index | both |
 | `0.\bar 3` | 0.3 with a bar over the 3 | both |
 | `0.\dot 3` | 0.3 with a dot over the 3 (recurring) | both |
-| `\$5 \^ \~ \/ \[` | the mark itself: $5, ^, ~, /, [ | both |
-| `it costs $5` | a single `$` with no partner is written as it is | outside `$ $` |
 | `>= <= != =>` | ≥ ≤ ≠ ⇒ (typed shortcuts; `\gte` `\lte` `\becomes` also work) | both |
+| `\pm \approx \pi \infinity \deg \to \iff` | ± ≈ π ∞ ° → ⇔ | both |
+| `\abs{-3}` | \|−3\|, bars that grow | both |
+| `\d{3.14159}{2}` | 3.14: rounded to that many decimals; zeros at the end are dropped (`\d{2.5}{2}` is 2.5) | both |
+
+### Place colours
+
+| You type | It writes | Where |
+|---|---|---|
+| `[605]` `[4.56]` | each digit in its place colour | outside `$ $` |
+| `[615]{10}` `[12]{H}` | the whole number in that place's colour: 615 tens, 12 hundreds (`{1}`, `{10}`, `{100}`, `{1000}`, `{0.1}`… or O, T, H, Th, t, h, th) | outside `$ $` |
+| `[12 hundreds]` `[1 ten]` | the number and the word in that place's colour | outside `$ $` |
+
+### Equations and algebra
+
+| You type | It writes | Where |
+|---|---|---|
+| `$2x + 3y = 7$` | 2𝑥 + 3𝑦 = 7: between `$` signs letters are variables, in a maths font | starts and ends maths |
+| `$A = \t{length} * \t{width}$` | 𝐴 = length × width: `\t{ }` writes words | inside `$ $` |
+| `$x/2$` `${a+b}/c$` | 𝑥 over 2, 𝑎+𝑏 over 𝑐 | inside `$ $` |
+| `$[a + b] * 2$` | [𝑎 + 𝑏] × 2: plain square brackets | inside `$ $` |
+| `\f{sin}{x}` `\f{HCF}{12, 18}` | sin(x), HCF(12, 18): any name upright, the rest in brackets that grow | both |
+| `2:3 :: 4:6` | 2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in `$ $`) | both |
+
+### Marks and colours
+
+| You type | It writes | Where |
+|---|---|---|
+| `~12` `~{12 hundreds}` | 12 struck out with a red line | both |
+| `\color{red}{5}` `\color{tens}{30}` | in that colour: red, blue, green, orange, purple, grey, black, or a place name | both |
+| `\box{x = 7}` | the expression in a box | both |
+| `4\carry{1}7` `6\borrow{1}2` | a small red carried digit, a small blue borrowed digit | both |
+| `\cancel{2}` | 2 with a red diagonal stroke, for cancelling | both |
+
+### Sets and symbols
+
+| You type | It writes | Where |
+|---|---|---|
 | `\union \intersection \symmetric` | ∪ ∩ △ | both |
 | `\in \notin \subset \empty` | ∈ ∉ ⊂ ∅ | both |
 | `\N \Z \Q \R` | ℕ ℤ ℚ ℝ | both |
 | `\therefore \because` | ∴ ∵ | both |
-| `\pm \approx \pi \infinity \deg \to \iff` | ± ≈ π ∞ ° → ⇔ | both |
 | `\alpha \beta \theta` | α β θ | both |
-| `\f{sin}{x}` `\f{HCF}{12, 18}` | sin(x), HCF(12, 18): any name upright, the rest in brackets that grow | both |
-| `\color{red}{5}` `\color{tens}{30}` | in that colour: red, blue, green, orange, purple, grey, black, or a place name | both |
-| `\box{x = 7}` | the expression in a box | both |
-| `\abs{-3}` | \|−3\|, bars that grow | both |
-| `\matrix{1, 2; 3, 4}` | a matrix in tall square brackets: commas between items, `;` between rows | both |
-| `\d{3.14159}{2}` | 3.14: rounded to that many decimals; zeros at the end are dropped (`\d{2.5}{2}` is 2.5) | both |
-| `2:3 :: 4:6` | 2 : 3 :: 4 : 6, ratio and proportion spaced (after a number, or in `$ $`) | both |
-| `4\carry{1}7` `6\borrow{1}2` | a small red carried digit, a small blue borrowed digit | both |
-| `\cancel{2}` | 2 with a red diagonal stroke, for cancelling | both |
+
+### Text and new lines
+
+| You type | It writes | Where |
+|---|---|---|
+| `the sum is 7` | plain text | outside `$ $` (the default) |
+| `\$5 \^ \~ \/ \[` | the mark itself: $5, ^, ~, /, [ | both |
+| `it costs $5` | a single `$` with no partner is written as it is | outside `$ $` |
 | `first\\second` | a new line | both |
 | `\t{\sqrt}` | \\sqrt: `\t{ }` writes anything exactly as typed | both |
-| `\sh{…}` | worked methods: see [Worked methods with \\sh](#sec-sh) | both |
 
-![](images/v40/v2image35.png){width="3.6in"}
-![](images/v40/v2image36.png){width="3.6in"}
+![](images/blocks/wm-brackets.png){width="296px" fig-alt="Brackets that grow, and a number that is struck out"}
 
-![](images/v40/v2image37.png){width="3.6in"}
-![](images/v40/v2image38.png){width="3.6in"}
+![](images/blocks/wm-place.png){width="335px" fig-alt="605, 615 tens and 12 hundreds in place colours"}
 
-![](images/v40/v2image39.png){width="3.6in"}
-![](images/v40/v2image40.png){width="3.6in"}
-
-![](images/v40/v2image41.png){width="3.6in"}
-![](images/v40/v2image42.png){width="3.6in"}
-
-![](images/v40/v2image43.png){width="3.6in"}
-![](images/v40/v2image44.png){width="3.6in"}
-
-![](images/v40/v2image45.png){width="3.6in"}
-![](images/v40/v2image46.png){width="3.6in"}
-
-**Place colours.** `[605]` colours each digit by its place, and
-`[615]{10}` or `[12]{H}` writes the whole number in one place's colour
-(615 tens, 12 hundreds). Place labels are not written.
-
-![](images/v40/v2image47.png){width="3.6in"}
+![](images/blocks/wm-extras.png){width="239px" fig-alt="A box, a matrix and the size of −3"}
 
 ## Worked methods with \\sh {#sec-sh}
 
-`\sh{ }` inside `write math` draws a worked method, coloured by place.
-Add a star, `\sh*{ }`, for grey notes beside each row. Add a second
-bracket to draw only up to a step: `\sh{1210/2}{2}`, `\sh{47^2}{1}`.
-Without it everything is drawn. `number example [write math]` 16 to 32
-show these forms.
+`\sh{ }` inside `write math` writes a whole working, in place colours:
 
-![](images/v40/v2image4.png){width="6.4in"}
+![](images/blocks/sh-square-script.png){width="295px" fig-alt="write math with a worked method for the square of 47"}
+
+| You type | It shows |
+|---|---|
+| `\sh{47^2}` | the short cut for a square, 10 to 999 |
+| `\sh{47^3}` | the short cut for a cube, 10 to 99 |
+| `\sh{102x32}` | long multiplication, up to 999 × 999 |
+| `\sh{1210/12}` | long division, by a number up to 99 |
+| `\sh{inplace 1210/2}` | short division, by one digit |
+| `\sh{int 3x(-2)}` | multiplying integers as adding again and again |
+| `\sh{5/12+7/18}` | adding (or `-`, subtracting) two fractions |
+| `\sh{ruleof3 5 40 8}` | the rule of 3 |
+| `\sh{lcm 12 18}` | the ladder of divisions, for the HCF and LCM |
+| `\sh{roman 34}` | a Roman numeral, 1 to 3999 |
+| `\sh{roman 23×45}` | the old Roman way to multiply, up to 999 |
+
+- **Add a star for notes.** `\sh*{47^2}` writes in grey what each row is.
+- **Add a number to stop at a step.** `\sh{1210/2}{2}` shows the working up
+  to step 2. `{0}` shows only the question. Without a number you see
+  everything.
 
 ### Squares and cubes
 
-`\sh{47^2}` draws the short cut for a square (10 to 999) and `\sh{47^3}`
-the short cut for a cube (10 to 99), in rows under the line with the
-answer.
+![](images/blocks/sh-square.png){width="165px" fig-alt="The square of 47 with notes"}
 
-**How the square works.** For 47, the first row is the squares of the
-digits as pairs: 16 \| 49 (4² = 16 hundreds, green; 7² = 49 ones,
-orange). Under it comes 2 × 4 × 7 = 56, shifted one place, so it is 56
-tens (blue). Adding the columns from the right, the carries are written
-small on top of the first row, and the answer 2209 is coloured digit by
-digit. For three digits, 123: 01 \| 04 \| 09, then 2bc = 12 shifted one
-place, 2ac = 6 shifted two and 2ab = 4 shifted three: 15129. Each part
-keeps the colour of its place until it is added up.
+**The square.** The first row has the squares of the digits: 4² = 16 and
+7² = 49. The second row is 2 × 4 × 7 = 56, moved one place to the left,
+because it is 56 tens. Add the rows: 2209.
 
-**How the cube works.** For 10a + b the first row is a³ and then b³ as
-three digits (64 \| 343 for 47), then 3ab² shifted one place (588) and
-3a²b shifted two (336), added with the carries on top: 103823. The
-answer keeps its zeros, so 42³ is 74088.
+For three digits, such as 123, the first row is 01 | 04 | 09. Under it come
+2bc = 12 moved one place, 2ac = 6 moved two places and 2ab = 4 moved three
+places. The answer is 15129.
 
-`\sh*{42^2}` writes the notes 4² \| 2² and 2 × 4 × 2; `\sh*{42^3}`
-writes 4³ \| 2³, 3 × 4 × 2² and 3 × 4² × 2. In a square or a cube each
-row is a step and the answer is the last.
+![](images/blocks/sh-cube.png){width="194px" fig-alt="The cube of 47 with notes"}
 
-![](images/v40/v2image48.png){width="6.2in"}
+**The cube.** The first row has 4³ = 64 and 7³ = 343. Then come
+3 × 4 × 7² = 588, moved one place, and 3 × 4² × 7 = 336, moved two places.
+Add the rows: 103823.
 
-You can make a project out of these that lets people practise squares
-and cubes, and shows the working when they get one wrong.
+Each row is a step, and the answer is the last step.
 
-### Multiplication and long division
+### Long multiplication
 
-`\sh{102x32}` writes 102 over × 32 and one row for each digit of 32 that
-is not 0: 204 (102 × 2) and + 3060 (102 × 30), then the answer 3264. The
-carries of each row are written small on top of the first number, the
-first row's nearest; once a later row is written, the earlier carries
-are crossed out. The carries of the adding go on top of the first row.
-Numbers up to 999 × 999. Each row is a step.
+![](images/blocks/sh-times.png){width="91px" fig-alt="102 times 32 in columns"}
 
-`\sh{1210/12}` writes a long division: the divisor, the bracket and the
-dividend, with the quotient on top, each digit over its place. A place
-too small to share is turned into the next place (1 thousand becomes 10
-hundreds: a small 1 before the next digit). Each place then has two
-rows: what is shared (12) and what is taken away (− 12), with a line
-under them; what is left is carried into the next place. The last row is
-the remainder, and the final line is 1210 ÷ 12 = 100 r 10. The divisor
-can be up to 99. Each place is a step, so `\sh{1210/2}{1}` turns the
-thousand into hundreds, `{2}` shares the hundreds and `{3}` the tens.
+There is one row for each digit of 32: 102 × 2 = 204 and 102 × 30 = 3060. A
+digit 0 gets no row. The small numbers on top are the carries. When a new
+row starts, the old carries are crossed out. Each row is a step.
 
-`\sh*{1210/12}` writes 1 Th = 10 H, 1 × 12, 1 T = 10 O, 0 × 12 and
-remainder 10 beside the rows.
+### Long division
 
-![](images/v40/v2image49.png){width="6.2in"}
+![](images/blocks/sh-long.png){width="251px" fig-alt="1210 divided by 12 with notes"}
 
-![](images/v40/v2image50.png){width="6.2in"}
+Each place is a step. When a place is too small to share, it is turned into
+the next place: 1 thousand becomes 10 hundreds. Then you see what is shared
+(12), what is taken away (− 12) and what is left. The last line is the
+answer with its remainder.
 
-### Short division, integers and fractions
+### Short division
 
-`\sh{inplace 1210/2}` divides on the digits: the quotient digits are
-written above the digits they come from, in place colours. The carry is a
-small digit at the top left of the digit it moves to, in that digit's
-place colour; a carried digit is struck off, and at the end the divisor
-is struck and a 1 written beside it. The divisor has one digit (a larger
-one shows the long division).
+![](images/blocks/sh-inplace.png){width="77px" fig-alt="1210 divided by 2, written on the digits"}
 
-`\sh{int 3x(-2)}` multiplies integers as repeated addition: 0 + (−2) +
-(−2) + (−2) = −6, with negative terms in red.
+The answer is written above the digits. What is left over is a small digit
+in front of the next one. The divisor has one digit; a larger one shows the
+long division.
 
-`\sh{5/12+7/18}` (and minus) finds the largest common factor up to 11
-with the LCM ladder, then the big X (numerators, green) and the small x
-(denominators, blue). Steps 1 to 6 are the ladder, the denominator, the
-numerators, the sum, the result and the simplest form. With a common
-factor, 5 is joined to 3 and 7 to 2 (green), and the 12 to the 3 by a
-dashed blue line.
+### Multiplying integers
 
-![](images/v40/v2image7.png){width="6.0in"}
+![](images/blocks/sh-int.png){width="432px" fig-alt="3 times −2 as adding −2 three times"}
 
-### Rule of 3 and the LCM ladder
+### Adding fractions
 
-The rule of 3 from Indian mathematics has three known numbers and finds
-the fourth: if 5 mangoes cost Rs 25, how much do 7 cost? It is written
-(5, 25, 7, ?) and solved as 25 × 7 / 5 = 35.
+![](images/blocks/sh-fraction.png){width="433px" fig-alt="5/12 + 7/18 with the ladder and the cross"}
 
-`\sh{ruleof3 5 40 8 direct=true}` writes the rule of 3. The question is
-in two colours (1st and 3rd numbers blue, 2nd and the answer orange).
-Step 0 is the question, steps 1, 2 and 3 add the working one stage at a
-time, and `auto` (the default) writes the whole working; the cancelled
-numbers keep their colour. `direct=false` is inverse proportion. To check
-an answer in a script, use the `ruleof3` reporter in Operators
-(@sec-operators).
+First the ladder divides 12 and 18 by 6, a factor they share. Then the lines
+show which numbers to multiply: 5 × 3 and 7 × 2 on top, 12 × 3 below. The
+steps are: 1 the ladder, 2 the denominator, 3 the numerators, 4 the sum,
+5 the result, 6 the simplest form. The working is wide, so use a size of
+about 16.
 
-![](images/v40/v2image8.png){width="6.0in"}
+### The rule of 3
 
-`\sh{lcm 12 18 24 factors=2,3}` draws the ladder of divisions: all the
-numbers are divided by a factor they share, row by row. `factors` is
-optional; without it the ladder divides by 100 or 10 first when all the
-numbers end in zeros, otherwise by the largest common factor up to 11.
-The HCF is the factors on the left multiplied; when no two numbers on the
-bottom row share a factor, the LCM is the left side times the bottom row.
+If 5 mangoes cost Rs 40, how much do 8 cost? In Indian mathematics this is
+the **rule of 3**: you know three numbers and find the fourth.
+
+![](images/blocks/sh-ruleof3.png){width="349px" fig-alt="The rule of 3 for 5, 40 and 8: the answer is 64"}
+
+Step 0 is the question. Steps 1, 2 and 3 add the working.
+
+Sometimes *more* of one thing means *less* of the other. 5 workers need 40
+days; how long do 8 workers need? This is inverse proportion. Type
+`\sh{ruleof3 5 40 8 direct=false}`:
+
+![](images/blocks/sh-inverse.png){width="348px" fig-alt="Inverse proportion for 5, 40 and 8: the answer is 25"}
+
+To check an answer in a script, use the reporter `ruleof3` (@sec-operators).
+
+### The LCM ladder
+
+![](images/blocks/sh-lcm.png){width="434px" fig-alt="The ladder for 12 and 18"}
+
+All the numbers are divided by a factor they share. The numbers on the left,
+multiplied, are the HCF. When no two numbers at the bottom share a factor,
+the left side times the bottom row is the LCM: 6 × 2 × 3 = 36.
+
+You can choose the factors yourself: `\sh{lcm 12 18 24 factors=2,3}`. If
+you do not, it first divides by 100 or 10 when all numbers end in zeros, and
+otherwise by the largest shared factor up to 11.
 
 ### Roman numerals
 
-`\sh{roman 34}` writes XXXIV, and `\sh{roman 23×45}` draws the old Roman
-way of multiplying: halve the left number and double the right one, row
-by row, and strike out the rows whose left number is even; the rows not
-struck out add up to the answer. The numerals are not coloured, because
-they have no place value. A single number can be from 1 to 3999; the
-multiplication takes numbers up to 999.
+![](images/blocks/sh-roman.png){width="283px" fig-alt="23 times 45 the old Roman way"}
+
+Halve the left number and double the right one, row by row. Strike out the
+rows with an even number on the left. Add up what remains on the right: 45 +
+90 + 180 + 720 = 1035. Roman numerals have no places, so they have no place
+colours.

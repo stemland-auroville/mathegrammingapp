@@ -1,57 +1,68 @@
-# Percent: fill bar {#sec-fill-bar}
+# Percent with a bar {#sec-fill-bar}
 
-`fill bar [bar] denominator [398] action [add] percent [50] as [bar] target [ ] origin [ ] height [280] clear stage [✓]`
-is for finding a percent of a number by adding easy percents: 50% is
-half, 10% moves the decimal point, 5% is half of 10%, 1% is the number
-divided by 100. To get close to 236 out of 398, a learner adds 50%, 5%
-and 1% four times (59%, which is 234.8 out of 398) and sees the bar fill,
-slice by slice. The working of each step is written (398 x 10 / 100 =
-39.8), and every step is listed, six to a line.
+What is 59% of 398? You can find it with easy percents: 50% is half, 10% is a
+tenth, 5% is half of that and 1% is a hundredth. Add them up until you get
+there.
 
-**Keeping the bar.** The block reports the bar, a list that remembers the
-denominator and the percents added so far. Leave `bar` empty to start a
-new bar; put the bar you got into `bar` to go on. The denominator, the
-shape, the origin and the height are fixed by the first call. Because
-every call makes a new list, an earlier bar is not changed by a later
-step: keep it in a variable to compare.
+## fill bar
 
-**action.** `add` puts `percent` on top as a coloured slice (50% blue,
-10% orange, 5% green, 1% red, 0.5% purple, 0.1% pink; two steps of the
-same size in a row are in two shades) and writes its size beside it,
-grouping equal steps (1% x 4). `undo` takes the last slice off again
-(keep `clear stage` ticked so that the slice is removed from the
-picture). `show` only draws. The bar is 100% tall: an add that would go
-above 100% shows a message and changes nothing. Beside the bar it writes
-the sum so far (234.8 of 398), the percent filled and the steps.
+![](images/blocks/fb-bar-script.png){width="554px" fig-alt="A script that adds 50%, 5% and 1% to a bar"}
 
-**as.** `bar`, `capsule`, `hundred square`, `strip` or `pie`: the same
-list in a different look.
+![](images/blocks/fb-bar.png){width="448px" fig-alt="A bar of 398, filled up to 59%"}
 
-- The capsule is a pill shape, round at both ends. The height of the
-  whole capsule is 100%: 0% is the bottom tip and 100% the top tip, so
-  the first and last slices are narrow.
-- The hundred square (side at most 200) fills in rows of 10 from the
-  bottom left: 1 square is 1%, so per cent really is out of 100, and a
-  step under 1% fills part of a square.
-- The strip has the percent above it and the amount from 0 to the
-  denominator below it, so the quantity can be read off as well.
-- The pie starts at 12 o'clock and goes clockwise; 1% is 3.6 degrees.
+`fill bar` adds one percent at a time and shows the sum so far. The picture is
+the script with 1% added four times.
 
-For the hundred square, the strip and the pie, the steps are listed
-beside the picture with a colour chip, and `height` is the length of the
-strip, the side of the square or the width of the pie.
+| Input | What to put in | At first |
+|---|---|---|
+| `fill bar` | the bar you got before; empty starts a new one | empty |
+| `denominator` | the number that is 100% | 398 |
+| `action` | `add`, `undo` (takes the last one off) or `show` (only draws) | `add` |
+| `percent` | how many percent to add | 50 |
+| `as` | how it looks: `bar`, `capsule`, `hundred square`, `strip` or `pie` | `bar` |
+| `target` | a number to aim at; a dashed line shows where it is | empty |
+| `origin` | where to draw, a list x, y | empty |
+| `height` | the height of the bar | 280 |
+| `clear stage` | wipe the stage first; keep it on for `undo` | on |
 
-**target.** Optional, and empty by default, so the learner has to work
-it out from the numbers. A teacher can type a number such as 236, and a
-dashed red line shows where it falls on the bar; the target and its
-percent (59.3%) are written.
+**The bar remembers.** The block draws the bar and also reports it. Keep it in
+a variable and give it back the next time:
 
-![](images/v40/v2image16.png){width="6.4in"}
+1. Make a variable called `bar`.
+2. `set bar to` a `fill bar` with an **empty** first input.
+3. After that, `set bar to` a `fill bar` with `bar` in the first input.
 
-`bar value [bar]` reports list(value, percent): for 50%, 10% and 1% of
-398 it reports list(242.78, 61).
+The first call fixes the denominator, the look, the place and the height.
 
-`number example [fill bar]` 1 to 10: 236 of 398, undo, the capsule, the
-target, bar value, the small steps 0.5% and 0.1%, then the hundred
-square, the strip, the pie and small steps on the hundred square (with a
-target).
+**Message:** the bar cannot go above 100%. If you add too much, nothing
+changes.
+
+::: {.callout-note}
+## Note to adults
+A `target` gives away the answer. Leave it empty when learners should use the
+sum to see how close they are.
+:::
+
+## Five looks
+
+::: {layout-ncol=2}
+![`capsule`](images/blocks/fb-capsule.png){width="458px"}
+
+![`hundred square`: one small square is 1%](images/blocks/fb-hundred.png){width="417px"}
+
+![`strip`: percents above, amounts below](images/blocks/fb-strip.png){width="321px"}
+
+![`pie`: 1% is 3.6 degrees](images/blocks/fb-pie.png){width="453px"}
+
+:::
+
+In the **capsule** the ends are round, so 0% is the lowest point and 100% the
+highest.
+
+## bar value
+
+![](images/blocks/fb-value-script.png){width="107px" fig-alt="bar value of the variable bar"}
+
+`bar value` reports a list with two numbers: the amount and the percent. With
+50%, 10% and 1% of 398 it reports 242.78 and 61. Use it to check if a player
+has reached the right number.

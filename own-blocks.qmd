@@ -1,0 +1,62 @@
+# Making your own blocks {#sec-own-blocks}
+
+When you use the same few blocks again and again, make one block of them.
+Then you use it like any other.
+
+## Make a block
+
+1. Open **Variables** and click **Make a block**. You can also right-click
+   an empty place in the scripts.
+2. Type a name.
+3. Choose the group where you want to find it, and what kind of block it
+   is.
+4. Click **Create**.
+
+![](images/app/make-block.png){width="620px" fig-alt="The window Make a block"}
+
+| Kind | What it does | Example |
+|---|---|---|
+| **Command** | does something | `draw number grid` |
+| **Reporter** | gives back an answer | `HCF of` |
+| **Predicate** | answers true or false | `is [13] [prime]` |
+| **Hat block** | starts a script | `when flag clicked` |
+
+*For all sprites* means that every sprite can use it. *Only for this one*
+keeps it with the sprite you are working on.
+
+## Say what it does
+
+A new page opens with your block on top. Snap the blocks that it should
+run under it. In a reporter, end with `report` from **Control**.
+
+| Button | What it does |
+|---|---|
+| **Done** | keeps your changes and closes the page |
+| **Apply** | keeps your changes and stays on the page |
+| **Cancel** | closes without your changes |
+| the **arrow** | undoes the last change |
+
+## Add an input
+
+An input is a hole where you can type a number or drop another block. Click
+a small **+** in the name of your block.
+
+![](images/app/new-input.png){width="712px" fig-alt="The window to add an input"}
+
+1. Choose **Input**. (**Words** adds more words to the name.)
+2. Give it a name, such as `a`.
+3. Choose what goes in: a number, text, yes or no, a list and so on.
+4. *Starts with* is the value it has when you take it from the list.
+5. Click **Done**.
+
+The input appears as an orange block in the name. Drag a copy of it to
+where you need it.
+
+Under **How many?**, *Several* makes an input that can grow, and *A
+variable* gives the user a variable to use. **More options** lets you give
+the input a menu.
+
+## Look inside the maths blocks
+
+Every maths block is made in the same way. Right-click one in your scripts
+and choose **Edit this block** to see how it works, or to change it.

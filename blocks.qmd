@@ -1,0 +1,162 @@
+# All the maths blocks {#sec-blocks}
+
+## Find a block
+
+**Numbers**
+
+| Block | What it does | Read |
+|---|---|---|
+| `number example` | runs a ready-made example | @sec-examples |
+| `write math` | writes text, equations and worked methods | @sec-write-math |
+| `show dienes` | shows place value; adds, takes away, shares and cubes | @sec-dienes |
+| `draw number grid` | multiplies and divides as an area | @sec-number-grid |
+| `show integers` | works out integers with tokens or a number line | @sec-integers |
+| `show staircase` | multiplies integers on a staircase | @sec-integers |
+| `AP` | makes an arithmetic progression | @sec-ap |
+| `show AP sum` | shows why the sum formula works | @sec-ap |
+
+**Factors**
+
+| Block | What it does | Read |
+|---|---|---|
+| `show factors` | shows the factors of a number as rectangles | @sec-factors |
+| `show factor circles` | shows prime factors, HCF, LCM, × and ÷ as rings | @sec-factors |
+| `show divisibility` | shows why a divisibility rule works | @sec-divisibility |
+| `show common multiples` | shows the LCM with rows of beads | @sec-hcf-lcm |
+| `show HCF and LCM cuboid` | shows the HCF and LCM as a box | @sec-hcf-lcm |
+
+**Fractions**
+
+| Block | What it does | Read |
+|---|---|---|
+| `draw fraction` | draws a fraction, or a sum, product or division of fractions | @sec-fractions |
+| `draw fraction number line` | draws a number line split into parts | @sec-fractions |
+| `piece at`, `move piece`, `turn piece` | move the pieces of the idli plate | @sec-idli |
+| `draw equivalent fractions` | draws 3/4, 6/8, 9/12… side by side | @sec-fraction-tools |
+| `write simplifying steps` | writes 24/36 = 12/18 = 6/9 = 2/3 | @sec-fraction-tools |
+| `write equivalent fractions` | writes 3/4 = 6/8 = 9/12… | @sec-fraction-tools |
+| `simplify once`, `simplest form`, `next equivalent fraction` | report a fraction | @sec-fraction-tools |
+
+**Decimals and percent**
+
+| Block | What it does | Read |
+|---|---|---|
+| `show decimal` | shows a decimal on number lines, a ruler or graph paper | @sec-decimals |
+| `fill bar` | finds a percent by adding easy percents | @sec-fill-bar |
+| `bar value` | reports how full the bar is | @sec-fill-bar |
+
+**Graphs and surds**
+
+| Block | What it does | Read |
+|---|---|---|
+| `plot` | draws a graph | @sec-plot |
+| `plot trace` | lets you move along the graph | @sec-plot |
+| `plot zoom` | zooms in or out | @sec-plot |
+| `drawing tools` | draws with ruler and compass, for √2, √3… | @sec-drawing-tools |
+| `drawing point` | reports where a point is | @sec-drawing-tools |
+| `show Yuktibhasha proof` | shows that c² = a² + b² | @sec-pythagoras |
+| `Baudhāyana triples` | lists right triangles with whole sides | @sec-pythagoras |
+
+**In Snap!'s own groups**
+
+| Block | Group | What it does | Read |
+|---|---|---|---|
+| `is` | Operators | tells if a number is prime, a square, a cube or a recurring decimal | @sec-operators |
+| `HCF of`, `LCM of` | Operators | report the HCF or LCM of two numbers | @sec-operators |
+| `ruleof3` | Operators | reports the answer of a rule of 3 | @sec-operators |
+| `ask until answer is` | Sensing | asks again until the answer is right | @sec-sensing |
+| `pick up and place` | Sensing | lets the player move and turn a shape | @sec-sensing |
+
+## Inputs that many blocks share {#sec-common}
+
+These inputs work in the same way everywhere. The other chapters do not
+explain them again.
+
+| Input | What to put in | If you leave it |
+|---|---|---|
+| `at` | where to draw: a list with x and y, for example `list -200 100` | the chapter of each block says where |
+| `clear stage` | on: wipes the stage first; off: draws on top | on, in most blocks |
+| `size`, `unit`, `scale` | how big; a picture that does not fit is made smaller | a size that fits most pictures |
+| `step` | `auto`, or the number of one step | `auto`: plays every step |
+| `pause` | how many seconds to wait between steps, with `auto` | 1 or 1.5 |
+
+**Using steps.** `0` is the start: most blocks then show the question
+without the answer. `1`, `2`, `3`… shows that step only. So a script can
+show a step, ask a question, and then show the next step.
+
+**Using what a block reports.** Some drawing blocks have round ends. They
+draw, and they also report a list with names and values. Take a value out
+with `item` from **Variables**: type its name, such as `answer`, in the
+first hole and drop the block or a variable in the second.
+
+## Place colours
+
+The blocks use the same colours for the same place everywhere:
+thousands are [purple]{style="color:#6E3CBE"}, hundreds are
+[green]{style="color:#1E961E"}, tens are [blue]{style="color:#1978DC"} and
+ones are [orange]{style="color:#C96F00"}. Tenths are a lighter blue and
+hundredths a lighter green.
+
+## All the examples {#sec-examples}
+
+`number example [topic] [number]` runs one example. To see how it is made,
+right-click the block and choose **Edit this block**.
+
+![](images/blocks/nx-script.png){width="254px" fig-alt="number example, natural number, 31"}
+
+| Topic | Numbers | What they show |
+|---|---|---|
+| **write math** | 1 to 3 | fractions, brackets, powers and roots |
+| | 4 to 5 | place colours |
+| | 6 | the primes up to 50 |
+| | 7 to 10 | equations between $ signs |
+| | 11 to 15 | signs, sets, functions, matrices, carries |
+| | 16 | squares and cubes with `\sh` |
+| | 17 to 18 | long multiplication and long division |
+| | 19 | Roman numerals |
+| | 20 to 22, 25 | the rule of 3 |
+| | 23 to 24 | the LCM ladder |
+| | 26 to 27 | short division |
+| | 28 to 29 | multiplying integers |
+| | 30 to 32 | adding and subtracting fractions |
+| **natural number** | 1 to 9 | `show dienes`: numbers, adding, taking away |
+| | 10 to 11 | `show dienes`: one state at a time |
+| | 12 to 13 | `show dienes`: sharing |
+| | 14 to 15 | `show dienes`: cubes |
+| | 16 to 18 | `show dienes`: decimals |
+| | 19 | zooming in on a decimal |
+| | 20 to 26 | `show decimal`: ruler |
+| | 27 to 30 | `show decimal`: graph paper |
+| | 31 to 33 | `draw number grid`: multiplying |
+| | 34 | `ask until answer is` |
+| | 35 | `pick up and place` |
+| | 36 | `show Yuktibhasha proof` |
+| | 37 to 40 | `draw number grid`: decimals and division |
+| **integer** | 1 to 8 | `show integers` |
+| | 9 to 10 | `show staircase` |
+| | 11 to 17 | arithmetic progressions |
+| **factors** | 1 to 3 | `show factors` |
+| | 4 to 10 | `show factor circles` |
+| | 11 to 15 | `show divisibility` |
+| | 16 to 18 | `show common multiples` |
+| | 19 to 21 | the LCM ladder |
+| | 22 to 23 | `show HCF and LCM cuboid` |
+| | 24 | `HCF of` and `LCM of` |
+| **fractions** | 1 to 3 | one fraction |
+| | 4, 7 | equivalent fractions |
+| | 5 to 6, 19 | writing and simplifying |
+| | 8 to 9 | adding and mixed numbers |
+| | 10, 12, 16 | multiplying |
+| | 11 | dividing |
+| | 13 to 14 | bars and the number line |
+| | 15 | labels on the pieces |
+| | 17 to 18 | the idli plate |
+| **plot** | 1 to 6 | drawing graphs |
+| | 7 | zooming |
+| | 8 to 9 | tracing |
+| **fill bar** | 1 to 6 | the bar, undo, capsule, target, value, small steps |
+| | 7 to 10 | hundred square, strip, pie |
+| **drawing tools** | 1 to 4 | roots with ruler and compass |
+| | 5 | typed commands |
+| | 6 | undo |
+| | 7 | drawing with the mouse |

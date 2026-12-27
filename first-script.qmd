@@ -1,0 +1,56 @@
+# Your first script {#sec-first-script}
+
+You need only a browser. Open <https://mathegramming.web.app/>. You do not
+have to install anything or sign in.
+
+## Draw a number
+
+1. Click **Blocks** on the left, if the list of blocks is not open. Then
+   click the blue **Numbers** button.
+2. Click the block `draw number grid`. It jumps to the scripts area in the
+   middle. (You can also drag it there.)
+3. Click the block in the middle. This **runs** it. The stage on the right
+   shows 23 × 46.
+
+![](images/app/main.png){width="720px" fig-alt="The block draw number grid, after a click on it"}
+
+## Change it
+
+1. Click on `23 x 46` in the block and type `12 x 13`.
+2. Guess what the picture will look like. How many green squares? How many
+   orange ones?
+3. Click the block to check.
+
+You have just done what this app is for: guess, run and check.
+
+## See ready-made examples
+
+The first block in **Numbers** runs an example of any topic. Choose a topic
+from its menu, type a number and click the block.
+
+![](images/blocks/nx-script.png){width="254px" fig-alt="number example, natural number, 31"}
+
+There are 158 examples. @sec-examples lists them all.
+
+## Put blocks together
+
+Blocks with a notch at the top and a bump at the bottom are **commands**.
+They snap together under each other and run from top to bottom. Blocks with
+round ends are **reporters**: they give back an answer. You can run one by
+itself, or drop it into an input of another block.
+
+![](images/blocks/ap-steps-script.png){width="531px" fig-alt="The reporter AP inside an input of show AP sum"}
+
+Here `AP` makes the list 2, 5, 8, 11, 14, and `show AP sum` draws that
+list.
+
+## Start with the green flag
+
+To make a project that starts with the flag, take `when flag clicked` from
+**Control** and snap your blocks under it. If your sprite has just one
+script, the flag also runs it without that block.
+
+## Get help on a block
+
+Right-click a block in the scripts area and choose **Help**. On a phone,
+press it and hold. A short explanation opens.

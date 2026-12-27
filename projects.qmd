@@ -1,0 +1,78 @@
+# Saving, opening and sharing {#sec-projects}
+
+## Two ways to keep your work
+
+| | **Save** | **Download** (computer) / **Export** (phone) |
+|---|---|---|
+| Where it goes | into this browser, on this device | into a file (`.xml`) |
+| Where you find it | **More ▸ My Projects** | among your downloads |
+| Good for | going on with your work | a safe copy, another device, a friend |
+
+::: {.callout-important}
+## Saved in this browser only
+There is no account, and nothing is sent to a server. If you clear the
+data of your browser, use another browser or sit at another computer, your
+saved projects are not there. **Download a copy of work you care about.**
+:::
+
+The first time you save, the app asks for a name. After that, **Save**
+saves under the same name. The words under the name tell you if there are
+changes that are not saved.
+
+If the page closes before you save, the app tries to bring your work back
+the next time you open it. Do not count on this: save.
+
+## My Projects
+
+![](images/app/projects.png){width="720px" fig-alt="My Projects, with the example Frog on the number line"}
+
+Click a project to open it. The three dots beside its name give:
+
+| Choice | What it does |
+|---|---|
+| **Open** | opens the project |
+| **Save a copy…** | saves it as a file |
+| **Rename** | gives it another name |
+| **Delete** | removes it from this browser; this cannot be undone |
+
+*Frog on the number line* is a game that comes with the app. Open it, press
+the green flag and play. Then look at its scripts, change something and see
+what happens.
+
+## Opening a file
+
+Click **Open** (or **More ▸ Import project**) and choose the file. You can
+open files from the Mathegramming App and projects made in Snap!.
+
+If you have changes that are not saved, the app asks what to do with them
+before it opens something else.
+
+## Sharing with a friend
+
+1. Click **Download** (on a phone: **Export**).
+2. Send the file, for example by e-mail.
+3. Your friend opens the app, clicks **Open** and chooses the file.
+
+Only what you made goes into the file, and not the maths blocks. So it is
+small. This also means that your friend should open it in this app, where
+the maths blocks are built in.
+
+## Examples from the book
+
+In *Mathegramming, Book 1*, the pictures of scripts are links. Click one
+and it opens here, ready to run with the green flag. The words *Example
+from the book* are then under the name.
+
+You can change the example as much as you like. Save it to keep your own
+version.
+
+## Using the maths blocks in Snap!
+
+You can also use the blocks in [Snap!](https://snap.berkeley.edu/) itself.
+They are in the library file `numbers_v40.xml`. Open Snap!, choose **Import…** in
+the file menu and pick the file, or drag it onto the page. (**Open** would
+replace your project.)
+
+You have to import the library into each new project, and Snap! saves the
+whole library (about 2 MB) with it. In this app you do not need any of
+that.

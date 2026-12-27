@@ -2,42 +2,65 @@
 
 ## plot
 
-`plot [list of list(x, y)] as [line] name [ ] on graph [ ] origin [ ] width [340] height [250] x range [auto] y range [auto] x label [ ] y label [ ] grid [✓] legend [ ] keep axes [ ] clear stage [✓]`
-draws a graph and reports it. Give it a list of points, for example
-`list(list(1, 3), list(2, 5), list(3, 4))`; a plain list of numbers is
-plotted at 1, 2, 3…. `as` is `line` (the points joined, with a dot at
-each), `line only` (joined, no dots) or `bar` (a bar from the x axis at
-each point).
+![](images/blocks/pl-line-script.png){width="532px" fig-alt="plot with the points (1, 3), (2, 5) and (3, 4)"}
 
-**Adding a series.** Put the graph you got into `on graph`: the axes,
-size, labels and grid are kept, the new series takes the next colour
-(blue, orange, green, red, purple, teal), and the axes grow to fit it
-unless `keep axes` is ticked or you typed an `x range` or `y range`.
-Several bar series stand side by side in each slot; a line can go over
-bars.
+![](images/blocks/pl-line.png){width="386px" fig-alt="A line graph of cups of tea on three days"}
 
-`name` is the name in the legend (empty: series 1, 2…). `origin` is the
-bottom left corner as a list x, y (empty: −170, −120). `x range` and
-`y range` are `auto` or start,stop,step such as `0,10,2`.
+`plot` draws a graph from a list of points.
 
-![](images/v40/v2image14.png){width="6.4in"}
+| Input | What to put in | At first |
+|---|---|---|
+| the points | a list of lists x, y; or just a list of numbers, which go at 1, 2, 3… | empty |
+| `as` | `line` (with dots), `line only` or `bar` | `line` |
+| `name` | a name for the legend | empty |
+| `on graph` | a graph you made before, to add to it | empty: a new graph |
+| `origin` | the bottom left corner, a list x, y | empty: −170, −120 |
+| `width`, `height` | the size of the graph | 340 and 250 |
+| `x range`, `y range` | `auto`, or start,stop,step such as `0,10,2` | `auto` |
+| `x label`, `y label` | words beside the axes | empty |
+| `grid` | on: light lines behind the graph | on |
+| `legend` | on: shows the names and colours | off |
+| `keep axes` | on: the axes do not grow when you add a series | off |
+| `clear stage` | wipe the stage first | on |
 
-## Tracing and zooming
+::: {.callout-tip}
+## Where do the axes start?
+With `auto`, the axes just fit the points, so they may not start at 0. Type a
+range such as `0,6,1` to start at 0.
+:::
 
-`plot trace [graph]` lets you move along the graph with the mouse or the
-left and right arrow keys. On a line the point slides along the line
-between the points; on bars it jumps from bar to bar. The sprite marks
-the point and a speech bubble shows the series, x and y. `n` moves to the
-next series, `+` (or `=`) zooms in and `-` zooms out about the point.
-Click the mouse or press Enter to stop: a dot stays on the graph with
-dotted lines to the axes, and the block reports a list of x, y and the
-graph (changed if you zoomed). Give the sprite a small costume.
+![](images/blocks/pl-bar.png){width="378px" fig-alt="The same points with bar"}
 
-`plot zoom [graph] by [2]` zooms about the centre (below 1 zooms out) and
-reports the new graph.
+### Two lines in one graph
 
-`number example [plot]` 1 to 9 shows all of this. In the strip below, the
-first picture is `plot zoom`, then a trace in progress and the finished
-trace.
+The block reports the graph. Keep it in a variable and put it in `on graph`
+of the next `plot`:
 
-![](images/v40/v2image15.png){width="6.4in"}
+![](images/blocks/pl-two-script.png){width="560px" fig-alt="A script that plots two lines in one graph"}
+
+![](images/blocks/pl-two.png){width="385px" fig-alt="Distance after 1, 2 and 3 hours at 60 and at 40 km/h"}
+
+Each new series gets the next colour: blue, orange, green, red, purple, teal.
+Two bar series stand side by side.
+
+## plot trace
+
+`plot trace [graph]` lets you walk along the graph and read off the numbers.
+
+| Do this | What happens |
+|---|---|
+| move the mouse, or press ← and → | the point moves; a bubble shows x and y |
+| `n` | goes to the next line |
+| `+` or `=` | zooms in |
+| `-` | zooms out |
+| click, or press Enter | stops, and leaves a dot with lines to the axes |
+
+It reports a list with x, y and the graph. The sprite is the point, so give it
+a small costume.
+
+## plot zoom
+
+![](images/blocks/pl-zoom.png){width="383px" fig-alt="The same graph, zoomed in 2 times"}
+
+`plot zoom [graph] by [2]` makes the middle of the graph twice as large. A
+number below 1 zooms out. It reports the new graph, so you can zoom again.
