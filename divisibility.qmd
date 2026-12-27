@@ -1,0 +1,68 @@
+# Divisibility rules {#sec-divisibility}
+
+A rule for divisibility says which part of a number to look at instead
+of dividing. The reason can be seen with Dienes pieces: split every piece
+into groups of the divisor, and only what is left over has to be
+checked. This follows Maker Math Book 1 [@makermath1].
+
+`show divisibility [1236] by [3] step [auto] pause [1.5] secs at [ ] clear stage [✓]`
+draws every piece of the number in 3D (thousands purple, hundreds green,
+tens blue, ones orange) and splits each piece into groups of the divisor
+the book's way, in a lighter and a darker shade of its colour. What is
+left over is a +1 (an orange cube) or a −1 (a black cube). Whole numbers
+from 1 to 9999; divisor 2 to 11 from the menu.
+
+**Steps.** 0 the question: the pieces; 1 the split; 2 the leftovers
+collected in a row; 3 the check: the leftovers grouped by the divisor,
+with the answer in green (divisible) or red (not). For 3 a hundred is 3
+bands of 3 rows and a last row 3 + 3 + 3 + 1, a ten is 3 + 3 + 3 + 1, and
+the thousand's 10 leftover ones regroup as 3 + 3 + 3, so 1 is left: the
+leftovers add up the digits.
+
+The pictures in this chapter use an older numbering that counts the
+pieces as step 1. Below: 1236 by 3, steps 0 to 3.
+
+![](images/v40/v2image29.png){width="6.2in"}
+
+**The other rules.**
+
+- 2 and 5: thousands, hundreds and tens split into 2s (5s), only the ones
+  are left. 10: only the ones. 9: like 3, in 9s.
+- 4: a hundred is four quarters of 25, a ten is 4 + 4 + 2, and tens pair
+  into 20s.
+- 8: a thousand is 8 blocks of 125, a hundred is 10 columns of 8 and two
+  4 × 2 groups with 2 × 2 left, a ten is 8 + 2.
+- 11: a one is +1, a ten is 11 − 1 (an orange +1 completes 11, a black −1
+  is left), a hundred is 99 + 1, a thousand is 10 hundreds, so 11 − 1;
+  the +1s and −1s pair off as zeros.
+- 6 does the 2 test, then the 3 test (6 steps).
+
+Below: 2136 by 8, 1342 by 11, 1316 by 4 and 1235 by 5, at the last step.
+
+![](images/v40/v2image30.png){width="6.2in"}
+
+**Divisible by 7.** Step 0 is the pieces. Then five steps:
+
+1. every column of 10 is 7 + 3; each one gets 6 more ones below it to
+   make a column of 7, and the zeros added for them are a black −1 block,
+   as wide as the ones and 6 high;
+2. what is divisible by 7 fades away, leaving a strip 3 high and the
+   black block;
+3. the black block splits into two halves 3 high;
+4. the halves go side by side and slide down onto the end of the strip;
+5. the strip is 3 high and 3 is not divisible by 7, so its length must
+   be: the tens take away 2 × the ones (47 − 12 = 35 = 5 × 7 for 476).
+
+If that length is 70 or more, a new round starts with it (3496, then
+337, then 19), with its pieces as a step of its own.
+
+![](images/v40/v2image31.png){width="6.2in"}
+
+**What it reports.** A list of pairs: `item steps of it` is the list of
+step captions, `item number of steps of it` is how many there are, and
+`item divisible of it` is true or false. `at` is the top left of the
+picture, as a list x, y; empty means the top left of the stage. A big
+number is drawn smaller, on more than one row.
+
+Messages: a whole number from 1 to 9999; a divisor from 2 to 11; a step
+past the end shows the last picture and says how many steps there are.

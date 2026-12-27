@@ -1,62 +1,93 @@
 # Introduction {.unnumbered}
 
-When you have an environment like polypad to play with visual
-manipulatives why use Snap! for visualization? In essence, what can you
-do in Snap! that can't be done in polypad?
+When you have an environment like Polypad to play with visual
+manipulatives, why use Snap! for visualization? In essence, what can you
+do in Snap! that can't be done in Polypad?
 
-1)  Variables: Polypad allows for very nice visualizations with fixed
-    values, however, making the e.g. sum of fractions change each time
-    with variables is unavailable. This brings up situations beyond what
-    you designed it with making it fun for you as well.
+1.  **Variables.** Polypad allows very nice visualizations with fixed
+    values, but making, for example, a sum of fractions change each time
+    with variables is not possible. This brings up situations beyond the
+    ones you designed, which makes it fun for you as well.
+2.  **Animation.** Snap! lets you make things happen in animation,
+    limited only by your imagination.
+3.  **Interactivity.** You can make games in Snap! that are not just
+    demonstrations or presentations but things to interact with.
 
-2)  Animation: Snap allows for making things happen in animation limited
-    only by your imagination.
-
-3)  Interactivity: You can make games in snap that are not just about
-    demonstration or presentations but about interacting with what you
-    make.
-
-Of course, programming also helps you think logically and improve
-problem-solving, debugging. The longer you stay with a problem
-meaningfully the deeper learning and insights you develop about the
-problem or programming.
+Of course, programming also helps you think logically and improves
+problem-solving and debugging. The longer you stay with a problem
+meaningfully, the deeper the learning and insights you develop about the
+problem and about programming.
 
 To make building projects easier you don't have to start from Scratch
-(pun intended). We have created a starting xml which has many helpful
-functions that you can use. This file is the user guide for functions
-related to visualizing and working with numbers. When you load
-numbers_v24.xml in Snap! 12, the following special categories appear on
-the left side beyond the regular ones you see in Snap!
+(pun intended). The library `numbers_v40.xml` has many helpful blocks
+that you can use. This book is the guide to those blocks.
 
-Fractions
+## Loading the library
 
-Numbers
+`numbers_v40.xml` is a library file, not a project. To use it, open
+Snap! 12 (a new project or one of your own), choose **File ▸ Import…**
+and pick `numbers_v40.xml`, or drag the file onto Snap!. (**File ▸
+Open** would replace your project instead.) A project that uses the
+blocks must contain them, so import the library into it before you save.
 
-ShowNumbers
+The library adds five sections to the palette, beside the regular ones
+in Snap!:
 
-When you click on a category the functions related to that category
-appear under it. The first function in each category has Examples on how
-to use the blocks under that section in the program itself. This
-function will be called \<library\> examples \[n\] that can be checked
-and experimented with. Its name was Examples_of\_\<Library\> example#:
-before numbers_v13.xml; the pictures in this guide still show the old
-names.
+| Section | Blocks |
+|---|---|
+| Numbers | `number example`, `write math`, `show dienes`, `draw number grid`, `show integers`, `show staircase`, `AP`, `show AP sum` |
+| Factors | `show factors`, `show factor circles`, `show divisibility`, `show common multiples`, `show HCF and LCM cuboid` |
+| Fractions | `draw fraction` and the blocks that go with it |
+| Decimals and percent | `show decimal`, `fill bar`, `bar value` |
+| Graphs and surds | `plot`, `plot trace`, `plot zoom`, `drawing tools`, `drawing point`, `show Yuktibhasha proof`, `Baudhāyana triples` |
 
-This function has only one input the example number you want to use. You
-can put numbers from 1 upto the max number described The examples are
-natural number examples (13: Dienes 1 to 9, number grid 10 to 12, the
-Yuktibhasha proof 13) and integer examples (18: integers and the
-staircase 1 to 11, APs 12 to 18) in ShowNumbers, numbers examples (5)
-and write math examples (15) in Numbers, and fractions examples (18) and
-factors examples (24: show factors and factor circles 1 to 11,
-divisibility 12 to 16, HCF and LCM 17 to 24) in Fractions; a number
-outside the range writes a reminder on the stage. You can see what all
-can be done by testing the examples by changing the input number.
+A few blocks sit in Snap!'s own sections: `HCF of`, `LCM of`, `is` and
+`ruleof3` in **Operators**; `ask until answer is` and `pick up and
+place` in **Sensing**; and the angle blocks in **Pen**.
 
-This allows you a chance to see the functions and one example of a
-context of where and how they can be used.
+The Dienes blocks keep a variable called `dienes sets`. It comes with the
+library, like the other hidden variables, so you do not make it
+yourself. Blocks that are only used inside other blocks are hidden from
+the palette; edit a visible block to see and change them.
 
-You can then use it in a project or game, etc of your own. We touch upon
-the higher level functions. If you need something a little different
-then as you edit the functions you will find lower-level functions that
-you can change.
+## Examples
+
+The first block in Numbers, `number example [topic] [number]`, runs a
+working example of any topic. The numbers go up to:
+
+| Topic | Examples |
+|---|---|
+| natural number | 1 to 40 |
+| write math | 1 to 32 |
+| integer | 1 to 17 |
+| factors | 1 to 24 |
+| fractions | 1 to 19 |
+| plot | 1 to 9 |
+| fill bar | 1 to 10 |
+| drawing tools | 1 to 7 |
+
+A number that is too big shows the range. Right-click a block an example
+uses and choose **help**, or edit `number example` to see the script.
+This gives you a chance to see each block in one context, and to copy
+from it when you start a project or game of your own.
+
+This guide covers the higher-level blocks. If you need something a
+little different, edit a block and you will find lower-level blocks
+inside that you can change.
+
+## How the blocks behave
+
+- **Where and how big.** Drawing blocks have an `at` input that takes a
+  position: a list x, y, for example from Snap!'s `position` block.
+  Leave it empty to draw where the sprite is. Most also have a size input
+  and a `clear stage` box.
+- **Steps.** Blocks that work in steps have a `step` input. `auto` plays
+  every step; `0` shows the question only and reports the number of steps
+  and the answer; a number plays that one step, from the picture of the
+  step before, so a script can call 1, 2, 3 in turn.
+- **Messages.** When a block cannot do what it is asked, a message shows
+  for 2 seconds and nothing changes. A picture too big for the stage is
+  made smaller, with a 2-second message giving the size used.
+- **Place colours.** Everywhere in the library, thousands are purple,
+  hundreds green, tens blue and ones orange; tenths and hundredths are
+  lighter shades.

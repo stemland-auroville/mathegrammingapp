@@ -2,32 +2,43 @@ project:
   type: book
 
 book:
-  title: "Auro Snap"
+  title: "Mathegramming App"
+  subtitle: "Help for the Snap! maths library numbers_v40.xml"
   author: "Sanjeev Ranganathan"
-  date: "2026-12-23"
+  date: "2026-12-27"
   date-format: "D MMMM YYYY"
   chapters:
     - index.qmd
-    - part: "Numbers and patterns"
+    - part: "Numbers"
       chapters:
+        - write-math.qmd
         - dienes.qmd
         - number-grid.qmd
         - integers.qmd
-        - patterns.qmd
+        - ap.qmd
+    - part: "Factors"
+      chapters:
         - factors.qmd
-        - write-math.qmd
+        - divisibility.qmd
+        - hcf-lcm.qmd
     - part: "Fractions"
       chapters:
         - fractions.qmd
-        - fraction-library.qmd
-    - part: "Geometry"
+        - fraction-tools.qmd
+    - part: "Decimals and percent"
       chapters:
-        - circles.qmd
-        - triangles.qmd
-        - angles.qmd
-    - part: "Tools"
+        - decimals.qmd
+        - fill-bar.qmd
+    - part: "Graphs and surds"
       chapters:
+        - plot.qmd
+        - drawing-tools.qmd
+        - pythagoras.qmd
+    - part: "Operators, Sensing and Pen"
+      chapters:
+        - operators.qmd
         - sensing.qmd
+        - angles.qmd
     - references.qmd
   appendices:
     - version-history.qmd

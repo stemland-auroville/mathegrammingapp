@@ -1,0 +1,65 @@
+# Arithmetic progressions {#sec-ap}
+
+An arithmetic progression (AP) starts at a number and adds the same
+difference each time: 2, 5, 8, 11, 14 starts at 2 with difference 3.
+Drawn as bars side by side it is a ladder, each step one difference
+higher. A copy of the ladder turned upside down fits on top of it, and
+the two together make a rectangle: as wide as the number of terms, n,
+and as high as first + last. The ladder is half of that rectangle, so the
+sum is n × (first + last) ÷ 2.
+
+## Making an AP
+
+`AP first [3] difference [1] terms [19] of [whole numbers]` reports the
+AP as a list of its terms. `of` is `whole numbers`, `integers` or
+`fractions`; a fraction is typed as 1/2 and its terms come back as text
+such as 3/2. Leave `first`, `difference` or `terms` empty and that one is
+chosen at random for the kind asked (terms from 5 to 12), so a class can
+practise with new ones. Up to 100 terms.
+
+## The ladder and its sum
+
+`show AP sum [list] step [auto] pause [1.5] secs at [ ] clear stage [✓]`
+draws the list as a ladder of bars on a floor line, each bar labelled
+with its term and the first step marked with the difference (+3), then
+works out the sum:
+
+0. the question: the ladder;
+1. a copy turned upside down beside it;
+2. the copy on top of the ladder makes the rectangle, with measurement
+   arrows for its width (n = 5) and its height (2 + 14 = 16);
+3. Sum = n × (first + last) ÷ 2;
+4. the numbers put in, over 2;
+5. the 2 cancels against n or first + last, struck through in red;
+6. the result.
+
+`auto` shows the steps one after another, waiting `pause` seconds between
+them; 1 to 6 shows that step only. Negative terms hang below the floor,
+to scale. `at` is the top left of the picture as a list x, y; empty means
+the top left of the stage. The block reports `item number of steps of it`
+(6) and `item sum of it`. (The pictures below use an older numbering
+that counts the question as step 1.)
+
+![](images/v40/v2image25.png){width="6.2in"}
+
+![](images/v40/v2image26.png){width="3.4in"}
+
+**Long and big APs.** With more than 12 terms the ladder shows the first
+5 terms, three dots and the last 5; n still counts all of them. Strips
+are at most 30 pixels wide, so a short AP is not stretched. When the
+terms are big compared with the difference (100, 103, …, 136) the bars
+are cut near the floor with a white zigzag, so the steps can still be
+seen and the working fits below.
+
+**Negative terms and fractions.** With negative terms the copy hangs from
+the top of the rectangle; where a positive and a negative part overlap
+they cancel, and those parts are hatched. For fractions the working keeps
+the denominator: 6 × 7/2 over 2 becomes 3 × 7/2 = 21/2.
+
+![](images/v40/v2image27.png){width="3.2in"}
+![](images/v40/v2image28.png){width="3.2in"}
+
+Messages: an AP needs 2 to 100 terms; a list whose differences are not
+all the same is not an AP; step is 0 to 6; terms must be a whole number;
+whole numbers or integers that a fraction or negative difference would
+break say which kind to use instead.

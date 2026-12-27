@@ -1,241 +1,165 @@
-# Version history
+# Version history {#sec-history}
 
-## What changed in numbers_v13.xml
+Changes to the library, newest first. The pictures in this book were taken at different versions, so some show older colours or block names.
 
-The blocks do the same mathematics as before. These are the changes;
-every picture in this guide was taken before them, so block names in the
-pictures are the old ones.
+## numbers_v40.xml
 
-**Readable names.** Block names are now ordinary words, such as draw
-fraction and show dienes. Each section of this guide gives the old name
-in brackets.
+**Baudhāyana triples.** Baudhāyana triples \[n\] (Graphs and surds, next to show Yuktibhasha proof; added in v39 as pythagorean triples \[n\]) reports the first n primitive Pythagorean triples as lists of 5: a = m² − n², b = 2mn, c = m² + n², m, n.
 
-**Hidden helpers.** Blocks that are only used inside other blocks are
-hidden from the palette, and their names start with num. Edit a visible
-block to see and change them.
+## numbers_v38.xml
 
-**Where and how big.** Drawing blocks have an at input that takes a
-position: a list x, y, for example from Snap!\'s position block. Leave
-it empty to draw where the sprite is; the number line and the staircase
-keep their old places when it is empty. They also have size inputs and a
-clear stage box, and the defaults draw the same picture as before.
+**Three fixes to the fraction colours.** A single circle drawn without labels (and draw equivalent fractions) now has the denominator colour, a pale tint and a coloured caption, like the others. Labels on circle and bar pieces are written in white when the denominator is 5, 7, 8, 9 or 11, so they can be read on the dark colours. When two neighbouring parts of a sum have the same colour (1/5 + 2/5, 15/36 + 14/36) a thick black line shows where one ends and the next begins.
 
-**Dienes blocks are drawn.** The pieces are drawn by the program the
-first time they are needed instead of being stored as pictures, so the
-file is about half the size. show dienes shows a number, or works out
-a + b or a − b in three rows (see Dienes blocks: numbers and
-expressions).
+## numbers_v37.xml
 
-**Messages.** When a block cannot do what it is asked, a message shows
-for 2 seconds and nothing changes.
+**Fractions are coloured by denominator.** draw fraction (for sums, bars and squares, and the captions under them) colours each fraction by its denominator: 2 orange, 3 green, 5 purple, 7 blue, 11 magenta from the Mother's symbol, with 4, 8, 9, 6, 10, 12 made from their primes and grey above 12. The unshaded part is a pale tint of the same colour and every cut is black. Products and quotients keep their own colours for now.
 
-**The \> block.** The project had changed Snap!\'s own \> block so that
-it worked as ≥ (greater than or equal). It is an ordinary \> again. The
-one block that relied on the old meaning now uses ≥ itself.
+## numbers_v36.xml
 
-**Look.** Fraction circles are shaded clockwise from 12 o\'clock with
-the fraction centred under them; the lines joining the decimal number
-lines are grey; the grid\'s ones strips are at least 8 pixels wide; the
-staircase has a pale fill; the number line\'s numbers are size 16.
+**Clearer pictures.** drawing tools (surds): each working line, the added length (4, 2, 1; written inside the triangle, left of its vertical line) and the root on the slanted line (√137, √141, √142) are written in the colour of their slanted line. Names of points that sit on top of each other (C, E, G \...) move out on thin leader lines. The ruler is cut short so that it stays on the stage. draw number grid with decimals or division: the width is split by place too (1.3 into 1 and 0.3; 13 into 10 and 3), cells are coloured by the place of the product, double arrows mark the total width and the answer, and the totals are written with place-value colours. Integers on the number line: the question frame puts the dot at 0, a zero-length step no longer writes its label over the next one, and the dot is red for an answer of 0 or more and black for a negative answer. The integer tokens are drawn smoother (smooth rim, more shading rings, softer highlight). show Yuktibhasha proof: the two formulas move below the c² square when they would run off the stage. fill bar writes its working (398 x 10 / 100 = 39.8) and lists all the steps, six to a line. plot: as \[line only\] joins the points with no dots. Also fixed: a square product (draw fraction, shape square) now colours the second fraction fully when the first fraction is 1/2 or more.
 
-**New in numbers_v4.xml: fractions you can type.** draw fraction now
-reads text: a fraction (3/4), a mixed number (2 1/3), a sum or
-difference (1/2 + 1/4), a product (3/4 x 2/3) or a quotient (3/4 / 1/2),
-each with its own picture. A new reporter, next equivalent fraction,
-steps 3/4 to 6/8 to 9/12. See Library: Fractions.
+## numbers_v35.xml
 
-**New in numbers_v5.xml: captions, results and typed fractions
-everywhere.** draw fraction has a caption box (untick it to draw the
-picture only) and a show result box that adds the answer the way the
-picture shows it (3/4 × 2/3 = 6/12). Every fraction block takes a typed
-fraction such as 24/36; a list still works, and the reporters give back
-the kind they were given. write fraction writes 1/2 / 3/4 with its flip:
-1/2 ÷ 3/4 = 1/2 × 4/3.
+**Cubes to 99, steps and cuts.** show dienes \[n\^3\] now opens any cube from 11 to 99 whose ones digit is not 0 (23\^3, 47\^3, 99\^3): the purple 10s cube is at the back corner, the orange b cube is nearest you, and the green slabs and blue bars are pulled out towards you. Small cubes show every unit line; big ones show lines at every ten. draw fraction has two new inputs at the end: cut (columns or rows; with shape square a single fraction is cut into upright strips or into rows) and step (for shape idli plate: auto plays every step, 0 shows the question, 1, 2, 3 show that step). A product drawn as a square now cuts the first fraction in columns and the second in rows, over one square. In write math, \\n starts a new line at the same left edge. \\sh{5/12+7/18} with a common factor now crosses on the ladder: 5 is joined to 3 and 7 to 2 (green), the 12 to the 3 by a dashed blue line, and the big cross over the + sign is gone. \\sh{roman 65x53} draws the table lines and first row in fixed dark colours.
 
-**New in numbers_v6.xml: Dienes expressions.** One block, show dienes,
-takes a number (444) or two numbers (444 - 253, 263 + 185). With two
-numbers it shows the working in three rows and goes column by column
-from the ones, unbundling and bundling by itself while the pieces move.
-The step input shows one column at a time. The older move blocks
-(unbundle one from, bundle ten in, take away, add, simplify dienes, show
-subtraction, show addition and others) are hidden from the palette but
-still work in older projects.
+## numbers_v34.xml
 
-**New in numbers_v7.xml: show factors.** show factors, in the Numbers
-category, draws every way of making a number from 1 to 100 as a
-rectangle of tokens (12: 1 × 12, 2 × 6, 3 × 4). Gaps and coloured
-brackets show the prime factors. numbers examples 8 and 9 use it.
+**A library.** numbers_v34.xml is now a library file, not a project: File, Import\... adds it to any project and Open would replace the project. It has five sections (Numbers, Factors, Fractions, Decimals and percent, Graphs and surds); the eight examples blocks are one block, number example \[topic\] \[number\], in Numbers. The integer tokens (red +, black − and the zero pair) are drawn by the code, so the library needs no costumes; the old tokens-as-clones blocks and their example are gone, and the staircase examples use the sprite\'s own costume. A project that uses the blocks must contain them: import the library into it before you save.
 
-**New in numbers_v8.xml: fraction bars.** draw fraction has a shape
-input (circle or bar) and a label input that writes on each piece its
-fraction, decimal, % or angle. A new block, draw fraction number line,
-lines up with the bars when it has the same unit length. fractions
-examples 13 to 15 show them.
+## numbers_v33.xml
 
-**New in numbers_v9.xml: arithmetic progressions.** Three ShowNumbers
-blocks: AP reports the terms of an arithmetic progression (whole
-numbers, integers or fractions; leave inputs empty for a random one),
-show AP ladder draws it as a ladder of bars, and show AP sum turns a
-copy upside down on top to make a rectangle and works out the sum, step
-by step. show numbers examples 14 to 16 use them.
+**Drawing tools.** drawing tools draws a line on a ruler, a perpendicular (ninety), an arc and the point where the arc meets the line, one move at a time, so a child can build the roots of 2, 3, 4\... (the surd spiral). It keeps the points and the lines and arcs as numbers, so it can carry on from any named point, and finds the intersection by calculation. drawing point reports a point in cm. drawing tools examples 1 to 7 show it.
 
-**New in numbers_v10.xml: three shapes for a whole.** draw fraction has
-shape circle, bar or square, and the model input is gone. A square is a
-whole you can see at once (a rectangle can have any length and breadth,
-so it is not one whole); any fraction can be drawn on it, in upright
-strips. Fraction × fraction is drawn the way each shape shows it: of
-inside a circle, two rows and a number line for a bar, area (strips one
-way, rows the other) for a square. fractions example 10 shows all three.
+## numbers_v32.xml
 
-**New in numbers_v11.xml: mixed numbers in ×.** Fraction × fraction now
-takes mixed numbers and improper fractions on every shape: 1 1/2 × 2 1/3
-is one copy of 2 1/3 and half of another. A picture too big for the
-stage is made smaller, with a 2-second message giving the size used.
-fractions example 16 shows 1 1/2 × 2/3 on all three shapes.
+**Three more ways to fill.** In fill bar, as is now bar, capsule, hundred square (1 square is 1%), strip (percent above, the amount below) or pie (from 12 oclock, clockwise).
 
-**New in numbers_v13.xml: show integers.** One block shows an integer
-expression such as 2 - (3 - 5) as red and black tokens, as arrows on a
-number line, or both, and works it out step by step, brackets first.
-subtract by take away reads every minus as remove and adds zero pairs
-when there is not enough to remove; subtract by flip turns the tokens
-after a minus over. It reports the step captions and the answer. The
-integer tokens look like Othello pieces now: red for +, black for −, and
-a faded red-on-black pair with 0 for a zero pair. integer number line,
-integer go to and integer jump were retired: show integers draws the
-number line. show AP sum has a pause input (1.5 seconds) for step 0.
-show numbers examples 8, 17 and 18 use show integers.
+## numbers_v31.xml
 
-**New in numbers_v24.xml: Roman in \\sh and Dienes division.**
-\\sh{roman 34} writes a number the Roman way and \\sh{roman 23×45} draws
-the halving and doubling table, with no place colours (Roman numerals
-have no place value). They use the roman blocks that were already in the
-library, which are now hidden (roman numeral of, roman multiplication
-steps, show roman multiplication). show dienes \[1210 / 12\] shares a
-number between that many people (a up to 9999, b from 1 to 99) and shows
-what one person gets; its written side is \\sh{1210/12}{step}, the same
-division as in write math, and its rows build up step by step.
+**The test tube is now a capsule.** In fill bar, as is bar or capsule: a pill shape, round at both ends, so it is symmetric. An old project that says test tube draws a capsule.
 
-**New in numbers_v23.xml: multiplication, division, notes and steps in
-\\sh.** \\sh{102x32} writes a column multiplication (up to 999 × 999)
-and \\sh{1210/12} a long division (divisor up to 99), coloured by place.
-A star adds grey notes beside each row (\\sh\*{42\^2} writes 4² \| 2²
-and 2 × 4 × 2). A second bracket draws up to that step: \\sh{1210/2}{2}.
-draw number grid now writes its column multiplication with \\sh\*.
+## numbers_v30.xml
 
-**New in numbers_v22.xml: short cuts in write math.** \\sh{47\^2} in
-write math draws the short cut for a square (10 to 999) and \\sh{47\^3}
-for a cube (10 to 99), coloured by place, with the carries in red on top
-of the first row. square short cut and cube short cut now use it, so
-square short cut also takes three-digit numbers, and the answer keeps
-its zeros (47² = 2209, 42³ = 74088).
+**Fill bar and bar value.** fill bar fills a bar or a capsule in steps of percent of a denominator (50%, 10%, 5%, 1%, 0.5%, 0.1%, or any percent), to find a percent of a number such as 236 out of 398. It keeps the list of steps in the bar it reports, so a step can be added or the last one taken off (undo). bar value reports the sum so far and the percent filled. fill bar examples show it.
 
-**New in numbers_v21.xml: the number grid, ask until and pick up and
-place.** draw number grid \[23 x 46\] (ShowNumbers) is new: type the
-multiplication as one expression and it draws the grid with its labels
-and, step by step, the working in long form and the column
-multiplication, all coloured by place. ask until (Sensing) now has
-within \[0\] and limit \[10\] times and reports whether the answer was
-right and how many tries it took. pick up and place \[costume\]
-(Sensing) lets a learner drag a shape with the mouse and turn it with r
-and l. The old draw number grid \[32\] × \[44\] is hidden.
+## numbers_v29.xml
 
-**New in numbers_v20.xml: the Yuktibhasha proof.** show Yuktibhasha
-proof a \[3\] b \[2\] (ShowNumbers) shows the proof that c² = a² + b²:
-two triangles cut from a² and b² slide across into the tilted square c².
-The finished picture can be saved for a book.
+**Plot, plot trace and plot zoom.** plot draws a list of list(x, y) as a line or as bars and reports the graph, so more series can be added to it; plot trace moves along it with the mouse or the arrow keys; plot zoom zooms it. They come from the graph part of the algebra library, without the equations.
 
-**New in numbers_v19.xml: more marks in write math.** write math learns
-typed shortcuts (\>= \<= != =\>), symbols for comparing, sets and logic
-(\\union, \\in, \\N, \\therefore, \\pi and more), \\f{name}{ } for any
-function, \\color{name}{ }, \\box{ }, \\abs{ }, \\matrix{1, 2; 3, 4},
-\\d{number}{places} for rounding, \\dot, cube and other roots, ratio and
-proportion spacing, \\carry{ }, \\borrow{ }, \\cancel{ } and \\\\ for a
-new line. A backslash before a mark writes the mark; \\\[ or \\{ with no
-partner writes just the bracket; \\t{ } writes anything exactly as
-typed, a backslash too. {km}/h now stacks as a fraction (km/h stays
-km/h). is prime is gone: use is \[n\] \[prime\] in Operators. write math
-examples now go to 15.
+**More \\sh forms, a 3D cube, decimals.** \\sh{inplace 1210/2} divides on the digits; \\sh{int 3x(-2)} multiplies integers as repeated addition in red and black; \\sh{5/12+7/18} adds or subtracts two fractions with the LCM ladder and the big X; \\sh{ruleof3 \...} is colour coded and has real steps. show dienes \[12\^3\] builds (10+2)\^3 as pieces (11 to 19), and show dienes \[2.35 + 1.78\] shows decimals to two places. draw number grid takes decimals (1.6 x 1.4) and division (1210/12 digits 3). Write math examples 26 to 32 and natural number examples 14 to 18 and 26 to 29 show them.
 
-**New in numbers_v18.xml: tidier palettes and the staircase.** The
-palettes are tidied. Operators gets is \[13\] \[prime / square / cube /
-recurring decimal\], roman numeral of, HCF of and LCM of; Sensing gets
-ask until. All the factor blocks move to Fractions: show factors, show
-factor circles, show divisibility, show common multiples and show HCF
-and LCM cuboid, with one factors examples block. HCF is called HCF
-everywhere. show staircase \[3 \* 5\] on stair \[0\] draws a wooden
-staircase in 3D for multiplying integers and replaces the three
-staircase blocks. Hidden (still working in old projects): is prime, idli
-plate (draw fraction with shape idli plate draws it), draw factor circle
-(show factor circles \[13\] does it), show AP ladder (show AP sum step 0
-draws it), make staircase, staircase go to, staircase one step, the two
-integer tokens blocks, draw blocks and smallest common factor. Example
-sets are merged: natural number examples, integer examples and factors
-examples. Fraction circles, bars, factor circles and the cuboid now
-colour their parts with Snap's fill block instead of many lines, which
-is quicker.
+## numbers_v28.xml
 
-**New in numbers_v17.xml: write math, HCF and LCM.** write math writes
-mathematics the way it is printed, from a simple markup a child can
-type: 3/4 is a fraction, 2\^3 a power, \[605\] colours each digit by its
-place, and equations go between \$ signs, where letters are variables in
-a maths font (\$2x + 3y = 7\$). It replaces write wrapped and write
-fraction, which are gone from the palette (old projects that use them
-must change to write math). is prime reports whether a number is prime,
-and three new blocks show the HCF and LCM: show common multiples and
-show HCF and LCM cuboid (ShowNumbers) and LCM method (Numbers). write
-expression and write number are gone (write math does both), and the two
-rule of 3 blocks are now one. Prime factor circles now use the bracket
-colours of show factors (2 orange, 3 blue, 5 green, 7 purple, bigger
-primes red). New example sets: write math examples (10) and HCF and LCM
-examples (8).
+**Show decimal as a scale or as an area.** show decimal now has a mode input: zoom3digits (the old number lines), scale (a ruler in cm with a blue line for the number) and area (the number as pieces on green graph paper, or a product or a sum). Both report their scale in pixels per cm.
 
-**New in numbers_v16.xml: steps, the idli plate and example sets.**
-Every block that works in steps (show integers, show divisibility, show
-AP sum, show dienes) now has step auto, 0 and 1, 2, 3...: auto plays
-every step; 0 shows the question only and reports the number of steps
-and the answer; a number plays that one step, from the picture of the
-step before, so a script can call 1, 2, 3 in turn. show AP sum is now a
-reporter. draw fraction has a fourth shape, idli plate, for a division:
-the idli plate model of sharing (see Dividing fractions: the idli
-plate), with blocks to find, move and turn the idli pieces. show dienes
-no longer fails after the red stop sign, and its global variable dienes
-sets is visible. The ShowNumbers examples are split into dienes,
-integer, AP, show factors, show divisibility and number grid examples;
-the example numbers in the What changed notes below refer to the old
-show numbers examples.
+## numbers_v26.xml
 
-**New in numbers_v15.xml: prime factor circles.** draw factor circle
-draws a number as a ring cut into one part for each prime factor, each
-prime in its own colour. show factor circles takes a question written as
-you would say it (HCF of 12, 18; LCM of 16, 24; (3 × 4) × 5; 30 ÷ 4; 3 ×
-5 + 3 × 4) and draws it line by line. show factors has a new as input:
-rectangles or prime circles. show numbers examples 22 to 26 and numbers
-example 10 use them.
+**The Numbers palette is gone.** write math is now the first block of ShowNumbers, with write math examples. \\sh{ruleof3 5 40 8 direct=true} writes the rule of 3 (step 0 is the question, auto, the default, the whole working; direct=false is inverse proportion), and \\sh{lcm 12 18 24 factors=2,3} draws the ladder of divisions (factors is optional). A new Operators reporter, ruleof3 \[a\] \[b\] \[c\] direct \[ \], reports the answer for checking. The blocks write rule of 3, LCM method, square short cut, cube short cut and numbers examples are hidden or removed: \\sh covers them, so the sections below that describe them are history. Examples: the ones that used hidden blocks (idli plate, draw factor circle, draw blocks, integer tokens, the Roman blocks) are removed; new ones show \\sh for squares, cubes, multiplication, division, roman, ruleof3 and lcm, dienes division, the number grid at, simplify once, simplest form, turn piece, HCF of, LCM of, ask and pick up and place. Counts: natural number examples 20, write math examples 25.
 
-**New in numbers_v14.xml: show divisibility.** One block shows why the
-divisibility rules for 2 to 11 work, with Dienes pieces split the way
-Maker Math Book 1 [@makermath1] splits them, step by step: the pieces, the split, the
-leftovers and the check. 7 has its own six steps with columns of 7 and a
-black block that slides onto a strip. It reports the step captions and
-whether the number is divisible. show numbers examples 19 to 21 use it.
+**Typed states in show dienes, place-colour carries, number grid.** show dienes accepts a state after an = sign: 264 + 178 = {12} (12 ones), 264 + 178 = {1}2 (a ten bundled), 1234 = 11{13}4 (unbundling), 123{14} = 12{3+1}4 (bundling). A brace round a single digit means a bundled piece arriving; a brace of 10 or more is an overfull count; zeros are written only where they matter. A wrong value gives a 2-second message and no picture; skipped states are played one picture per second. Carries and borrows in \\sh take the colour of the place they move into. The ones in the Dienes pieces have a small gap. The number grid writes \[23\] × \[46\] in place colours, and its at is the top left corner of the grid. dienes examples 10 and 11 add 264 + 178 ones first and hundreds first.
 
-**Changed in numbers_v14.xml: Dienes pieces.** show dienes and show
-divisibility draw their pieces with the same hidden block, so the pieces
-no longer have dark outlines; light grid lines show the cubes.
+**Roman in \\sh and Dienes division.** \\sh{roman 34} writes a number the Roman way and \\sh{roman 23×45} draws the halving and doubling table, with no place colours (Roman numerals have no place value). They use the roman blocks that were already in the library, which are now hidden (roman numeral of, roman multiplication steps, show roman multiplication). show dienes \[1210 / 12\] shares a number between that many people (a up to 9999, b from 1 to 99) and shows what one person gets; its written side is \\sh{1210/12}{step}, the same division as in write math, and its rows build up step by step.
 
-**Changed in numbers_v12.xml: old Dienes blocks removed.** The older
-Dienes move blocks (unbundle one from, bundle ten in, take away, add,
-simplify dienes, show subtraction, show addition, show dienes number and
-their helpers) are gone; show dienes does all of it. The file is smaller
-and opens a little faster. show numbers example 3 now shows unbundling
-with show dienes (324 - 50).
+## numbers_v23.xml
 
-**Fixed in numbers_v10.xml: dropdown menus.** The menus of labels in
-draw fraction number line, of in AP, step in show AP sum and step in
-show dienes showed all their choices as one long line. Each choice is
-now its own item.
+**Multiplication, division, notes and steps in \\sh.** \\sh{102x32} writes a column multiplication (up to 999 × 999) and \\sh{1210/12} a long division (divisor up to 99), coloured by place. A star adds grey notes beside each row (\\sh\*{42\^2} writes 4² \| 2² and 2 × 4 × 2). A second bracket draws up to that step: \\sh{1210/2}{2}. draw number grid now writes its column multiplication with \\sh\*.
 
-**Fixes.** Captions wrap inside the stage, the labels on the decimal
-number lines no longer overlap, the Roman multiplication table fits its
-longest entry, the square and cube short cuts accept 10 and 99, and the
-label of an improper fraction sits under all its circles.
+## numbers_v22.xml
+
+**Short cuts in write math.** \\sh{47\^2} in write math draws the short cut for a square (10 to 999) and \\sh{47\^3} for a cube (10 to 99), coloured by place, with the carries in red on top of the first row. square short cut and cube short cut now use it, so square short cut also takes three-digit numbers, and the answer keeps its zeros (47² = 2209, 42³ = 74088).
+
+## numbers_v21.xml
+
+**The number grid, ask until and pick up and place.** draw number grid \[23 x 46\] (ShowNumbers) is new: type the multiplication as one expression and it draws the grid with its labels and, step by step, the working in long form and the column multiplication, all coloured by place. ask until (Sensing) now has within \[0\] and limit \[10\] times and reports whether the answer was right and how many tries it took. pick up and place \[costume\] (Sensing) lets a learner drag a shape with the mouse and turn it with r and l. The old draw number grid \[32\] × \[44\] is hidden.
+
+## numbers_v20.xml
+
+**The Yuktibhasha proof.** show Yuktibhasha proof a \[3\] b \[2\] (ShowNumbers) shows the proof that c² = a² + b²: two triangles cut from a² and b² slide across into the tilted square c². The finished picture can be saved for a book.
+
+## numbers_v19.xml
+
+**More marks in write math.** write math learns typed shortcuts (\>= \<= != =\>), symbols for comparing, sets and logic (\\union, \\in, \\N, \\therefore, \\pi and more), \\f{name}{ } for any function, \\color{name}{ }, \\box{ }, \\abs{ }, \\matrix{1, 2; 3, 4}, \\d{number}{places} for rounding, \\dot, cube and other roots, ratio and proportion spacing, \\carry{ }, \\borrow{ }, \\cancel{ } and \\\\ for a new line. A backslash before a mark writes the mark; \\\[ or \\{ with no partner writes just the bracket; \\t{ } writes anything exactly as typed, a backslash too. {km}/h now stacks as a fraction (km/h stays km/h). is prime is gone: use is \[n\] \[prime\] in Operators. write math examples now go to 15.
+
+## numbers_v18.xml
+
+**Tidier palettes and the staircase.** The palettes are tidied. Operators gets is \[13\] \[prime / square / cube / recurring decimal\], roman numeral of, HCF of and LCM of; Sensing gets ask until. All the factor blocks move to Fractions: show factors, show factor circles, show divisibility, show common multiples and show HCF and LCM cuboid, with one factors examples block. HCF is called HCF everywhere. show staircase \[3 \* 5\] on stair \[0\] draws a wooden staircase in 3D for multiplying integers and replaces the three staircase blocks. Hidden (still working in old projects): is prime, idli plate (draw fraction with shape idli plate draws it), draw factor circle (show factor circles \[13\] does it), show AP ladder (show AP sum step 0 draws it), make staircase, staircase go to, staircase one step, the two integer tokens blocks, draw blocks and smallest common factor. Example sets are merged: natural number examples, integer examples and factors examples. Fraction circles, bars, factor circles and the cuboid now colour their parts with Snap's fill block instead of many lines, which is quicker.
+
+## numbers_v17.xml
+
+**Write math, HCF and LCM.** write math writes mathematics the way it is printed, from a simple markup a child can type: 3/4 is a fraction, 2\^3 a power, \[605\] colours each digit by its place, and equations go between \$ signs, where letters are variables in a maths font (\$2x + 3y = 7\$). It replaces write wrapped and write fraction, which are gone from the palette (old projects that use them must change to write math). is prime reports whether a number is prime, and three new blocks show the HCF and LCM: show common multiples and show HCF and LCM cuboid (ShowNumbers) and LCM method (Numbers). write expression and write number are gone (write math does both), and the two rule of 3 blocks are now one. Prime factor circles now use the bracket colours of show factors (2 orange, 3 blue, 5 green, 7 purple, bigger primes red). New example sets: write math examples (10) and HCF and LCM examples (8).
+
+## numbers_v16.xml
+
+**Steps, the idli plate and example sets.** Every block that works in steps (show integers, show divisibility, show AP sum, show dienes) now has step auto, 0 and 1, 2, 3...: auto plays every step; 0 shows the question only and reports the number of steps and the answer; a number plays that one step, from the picture of the step before, so a script can call 1, 2, 3 in turn. show AP sum is now a reporter. draw fraction has a fourth shape, idli plate, for a division: the idli plate model of sharing (see Dividing fractions: the idli plate), with blocks to find, move and turn the idli pieces. show dienes no longer fails after the red stop sign, and its global variable dienes sets is visible. The ShowNumbers examples are split into dienes, integer, AP, show factors, show divisibility and number grid examples; the example numbers in the What changed notes below refer to the old show numbers examples.
+
+## numbers_v15.xml
+
+**Prime factor circles.** draw factor circle draws a number as a ring cut into one part for each prime factor, each prime in its own colour. show factor circles takes a question written as you would say it (HCF of 12, 18; LCM of 16, 24; (3 × 4) × 5; 30 ÷ 4; 3 × 5 + 3 × 4) and draws it line by line. show factors has a new as input: rectangles or prime circles. show numbers examples 22 to 26 and numbers example 10 use them.
+
+## numbers_v14.xml
+
+**Show divisibility.** One block shows why the divisibility rules for 2 to 11 work, with Dienes pieces split the way Maker Math Book 1 splits them, step by step: the pieces, the split, the leftovers and the check. 7 has its own six steps with columns of 7 and a black block that slides onto a strip. It reports the step captions and whether the number is divisible. show numbers examples 19 to 21 use it.
+
+**Dienes pieces.** show dienes and show divisibility draw their pieces with the same hidden block, so the pieces no longer have dark outlines; light grid lines show the cubes.
+
+## numbers_v13.xml
+
+The blocks do the same mathematics as before. These are the changes.
+
+**Readable names.** Block names are now ordinary words, such as draw fraction and show dienes.
+
+**Hidden helpers.** Blocks that are only used inside other blocks are hidden from the palette, and their names start with num. Edit a visible block to see and change them.
+
+**Where and how big.** Drawing blocks have an at input that takes a position: a list x, y, for example from Snap!\'s position block. Leave it empty to draw where the sprite is; the number line and the staircase keep their old places when it is empty. They also have size inputs and a clear stage box, and the defaults draw the same picture as before.
+
+**Dienes blocks are drawn.** The pieces are drawn by the program the first time they are needed instead of being stored as pictures, so the file is about half the size. show dienes shows a number, or works out a + b or a − b in three rows (see Dienes blocks: numbers and expressions).
+
+**Messages.** When a block cannot do what it is asked, a message shows for 2 seconds and nothing changes.
+
+**The \> block.** The project had changed Snap!\'s own \> block so that it worked as ≥ (greater than or equal). It is an ordinary \> again. The one block that relied on the old meaning now uses ≥ itself.
+
+**Look.** Fraction circles are shaded clockwise from 12 o\'clock with the fraction centred under them; the lines joining the decimal number lines are grey; the grid\'s ones strips are at least 8 pixels wide; the staircase has a pale fill; the number line\'s numbers are size 16.
+
+**Show integers.** One block shows an integer expression such as 2 - (3 - 5) as red and black tokens, as arrows on a number line, or both, and works it out step by step, brackets first. subtract by take away reads every minus as remove and adds zero pairs when there is not enough to remove; subtract by flip turns the tokens after a minus over. It reports the step captions and the answer. The integer tokens look like Othello pieces now: red for +, black for −, and a faded red-on-black pair with 0 for a zero pair. integer number line, integer go to and integer jump were retired: show integers draws the number line. show AP sum has a pause input (1.5 seconds) for step 0. show numbers examples 8, 17 and 18 use show integers.
+
+## numbers_v12.xml
+
+**Old Dienes blocks removed.** The older Dienes move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition, show dienes number and their helpers) are gone; show dienes does all of it. The file is smaller and opens a little faster. show numbers example 3 now shows unbundling with show dienes (324 - 50).
+
+## numbers_v11.xml
+
+**Mixed numbers in ×.** Fraction × fraction now takes mixed numbers and improper fractions on every shape: 1 1/2 × 2 1/3 is one copy of 2 1/3 and half of another. A picture too big for the stage is made smaller, with a 2-second message giving the size used. fractions example 16 shows 1 1/2 × 2/3 on all three shapes.
+
+## numbers_v10.xml
+
+**Three shapes for a whole.** draw fraction has shape circle, bar or square, and the model input is gone. A square is a whole you can see at once (a rectangle can have any length and breadth, so it is not one whole); any fraction can be drawn on it, in upright strips. Fraction × fraction is drawn the way each shape shows it: of inside a circle, two rows and a number line for a bar, area (strips one way, rows the other) for a square. fractions example 10 shows all three.
+
+**Dropdown menus.** The menus of labels in draw fraction number line, of in AP, step in show AP sum and step in show dienes showed all their choices as one long line. Each choice is now its own item.
+
+## numbers_v9.xml
+
+**Arithmetic progressions.** Three ShowNumbers blocks: AP reports the terms of an arithmetic progression (whole numbers, integers or fractions; leave inputs empty for a random one), show AP ladder draws it as a ladder of bars, and show AP sum turns a copy upside down on top to make a rectangle and works out the sum, step by step. show numbers examples 14 to 16 use them.
+
+## numbers_v8.xml
+
+**Fraction bars.** draw fraction has a shape input (circle or bar) and a label input that writes on each piece its fraction, decimal, % or angle. A new block, draw fraction number line, lines up with the bars when it has the same unit length. fractions examples 13 to 15 show them.
+
+## numbers_v7.xml
+
+**Show factors.** show factors, in the Numbers category, draws every way of making a number from 1 to 100 as a rectangle of tokens (12: 1 × 12, 2 × 6, 3 × 4). Gaps and coloured brackets show the prime factors. numbers examples 8 and 9 use it.
+
+## numbers_v6.xml
+
+**Dienes expressions.** One block, show dienes, takes a number (444) or two numbers (444 - 253, 263 + 185). With two numbers it shows the working in three rows and goes column by column from the ones, unbundling and bundling by itself while the pieces move. The step input shows one column at a time. The older move blocks (unbundle one from, bundle ten in, take away, add, simplify dienes, show subtraction, show addition and others) are hidden from the palette but still work in older projects.
+
+## numbers_v5.xml
+
+**Captions, results and typed fractions everywhere.** draw fraction has a caption box (untick it to draw the picture only) and a show result box that adds the answer the way the picture shows it (3/4 × 2/3 = 6/12). Every fraction block takes a typed fraction such as 24/36; a list still works, and the reporters give back the kind they were given. write fraction writes 1/2 / 3/4 with its flip: 1/2 ÷ 3/4 = 1/2 × 4/3.
+
+## numbers_v4.xml
+
+**Fractions you can type.** draw fraction now reads text: a fraction (3/4), a mixed number (2 1/3), a sum or difference (1/2 + 1/4), a product (3/4 x 2/3) or a quotient (3/4 / 1/2), each with its own picture. A new reporter, next equivalent fraction, steps 3/4 to 6/8 to 9/12. See Library: Fractions.
+
+## Other fixes
+
+Captions wrap inside the stage, the labels on the decimal number lines no longer overlap, the Roman multiplication table fits its longest entry, the square and cube short cuts accept 10 and 99, and the label of an improper fraction sits under all its circles.

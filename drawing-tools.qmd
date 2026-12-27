@@ -1,0 +1,66 @@
+# Ruler-and-compass constructions {#sec-drawing-tools}
+
+`drawing tools [drawing] tool [line] entry [ ] direction [horizontal] scale [30] working [ ] at [ ] clear stage [✓]`
+draws constructions with a ruler (the same ruler as `show decimal`
+scale), one move per call, so a child can build the roots of 2, 3, 4… —
+the surd spiral. It reports the drawing: a list that remembers the scale,
+the named points and every line and arc as numbers. Leave `drawing` empty
+to start; put the drawing you got into `drawing` to go on.
+
+The points are O (the zero of the ruler), then A, B, C… in the order they
+are made, or a name you give with `as` at the end of the entry. `last`
+means the last point made. Names of points that sit on top of each other
+move out on thin leader lines.
+
+## The tools
+
+The dropdown tells you what each tool wants.
+
+- **line.** `entry` is a length (`10`: from the last point, horizontal or
+  vertical as `direction` says; a negative length goes left or down), a
+  point and a length (`B 5`: from that point), or two points (`O B`: a
+  line between them). With `entry` empty the learner moves the mouse
+  along the ruler, the length snaps to 0.1 cm, and a click fixes it.
+- **ninety.** `entry` is a length (`3`) or a point and a length (`B 3`):
+  a line at 90 degrees to the line that ended at that point, or to the
+  ruler if none did. A positive length turns anticlockwise (up), a
+  negative one clockwise (down), and the length is written beside it.
+- **arc.** `entry` is a point, or a centre and a point; a number is the
+  stop angle. It swings about O (or the centre) from that point (the last
+  point if none) down to −5 degrees, a little below the ruler, so the arc
+  crosses it. Two numbers are the start and the stop angle.
+- **intersect.** The arc meets the ruler line. The point is found by
+  calculation (a circle meets the line y = 0 at x = cx ± √(r² − cy²);
+  the one inside the arc is taken), named, and becomes the last point, so
+  the next `ninety` stands on it. Because the arc is kept as a centre, a
+  radius and two angles, nothing is searched for on the stage.
+- **command.** Type the whole move yourself, for example
+  `ninety 3 at B as C`.
+- **undo.** Takes the last move away.
+
+**working.** Tick it and every slanted line made from two points writes
+its working in the colour of the line, for example √(10² + 3²) = √(100 +
+9) = √109, then √(109 + 2²) = √113. The added length is written inside
+the triangle, left of its vertical line, and the root on the slanted
+line. A perfect square ends with its value (√4 = 2).
+
+`scale` is pixels per cm and `at` is where the zero of the ruler goes (a
+list x, y); both only matter for the first call. The ruler grows as the
+drawing does, and is cut short so that it stays on the stage.
+
+`drawing point [name] of [drawing]` reports list(x, y) in cm for a point,
+for example the point found by intersect after 10, 3: item 1 is 10.4403,
+√109.
+
+![](images/v40/v2image17.png){width="6.4in"}
+
+The pictures: the roots of 2, 3 and 4 (`number example [drawing tools]
+1`), 10, 3, 2 (example 2), 11, 4, 2, 1 (example 4) and typed commands
+(example 5). Example 3 is 8, 2, 1, example 6 shows undo and example 7
+sets the length with the mouse.
+
+**Limits.** The label of a slanted line is written at the top left (it
+cannot be turned along the line); points close together can overlap
+their names; working is only written when both sides are whole numbers
+or roots of whole numbers; the mouse length redraws at every move, so it
+is slower than the other calls.

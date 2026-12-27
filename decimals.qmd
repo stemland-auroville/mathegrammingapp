@@ -1,0 +1,66 @@
+# Decimals {#sec-decimals}
+
+`show decimal [number] as [mode] step [step] direction [dir] user input [ ] paper [ ] length [ ] size [20] at [ ] clear stage [✓]`
+shows a decimal in one of three ways. `mode` is `zoom3digits`, `scale` or
+`area`. `step` is `auto`, 0, 1, 2 or 3; `direction` is `horizontal` or
+`vertical`. `number example [natural number]` 20 to 30 shows these
+(scale 20 to 26, area 27 to 30). Decimals can also be shown as Dienes
+pieces (@sec-dienes) and multiplied on a number grid (@sec-number-grid).
+
+## Zooming in on three places
+
+With `zoom3digits`, a number with 3 digits after the decimal point is
+shown on three number lines, each a zoom into the one above. For 2.547:
+
+- split the length between 2 and 3 into 10 pieces: 2.5 is at the fifth
+  division;
+- zoom in and split the length between 2.5 and 2.6 into 10 pieces: 2.54
+  is at the fourth division;
+- zoom in and split the length between 2.54 and 2.55 into 10 pieces:
+  2.547 is at the seventh division.
+
+`length` and `size` set the width of the lines and the size of the
+numbers. The lines joining one number line to the next are grey.
+
+![](images/v40/image69.png){width="2.8in"}
+
+## A ruler: scale
+
+`scale` draws a ruler in cm with a tick every mm, a longer one every 5 mm
+and the longest every cm. The number (whole mm only, for example 3.6) is
+drawn as a blue line with its length written on top, then the ruler goes.
+Step 0 the scale, 1 the blue line, 2 the length, 3 the scale gone; `auto`
+plays them one second apart.
+
+A negative number runs the other way: left of 0 when horizontal,
+downwards when vertical, with the ruler marked −1, −2…. A number longer
+than 9.5 cm shows a break in the ruler (0 to 5, a gap, then the last
+5 cm); the blue line runs through the break. `paper` puts green graph
+paper behind the ruler.
+
+`user input`: tick it and the line follows the mouse, to the nearest mm,
+until you click; the scale then goes and the block reports the value
+drawn. The ruler for this runs from −2 to 8 cm and does not grow, and the
+stage is redrawn at every move.
+
+![](images/v40/v2image12.png){width="6.4in"}
+
+## Graph paper: area
+
+`area` shows the number as pieces on regular green graph paper, one cm
+box for each one: ones are orange boxes, tenths light-blue strips and
+hundredths light-green small squares (stacked, at most 9), the Dienes
+place colours. Every ten is a row of 10 boxes above the ones row. Step 0
+the paper only, 1 the loose pieces, 2 packed into the row, 3 merged into
+one blue bar with a dark outline and the number on top.
+
+A product with one decimal place each (1.6 x 1.4) is a rectangle split by
+place like the number grid; a sum (2.3 + 1.45, each under 10) puts the
+numbers one after the other with a dark outline round both and each
+labelled.
+
+The block reports the scale (pixels per cm); give `length` to use
+another scale and line two pictures up. `at` is the lower left corner of
+the paper.
+
+![](images/v40/v2image13.png){width="6.4in"}

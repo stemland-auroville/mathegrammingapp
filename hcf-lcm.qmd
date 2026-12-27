@@ -1,0 +1,37 @@
+# HCF and LCM {#sec-hcf-lcm}
+
+The highest common factor (HCF) and lowest common multiple (LCM) can be
+seen in several ways in the library:
+
+- as prime factor circles, with `show factor circles [HCF of 12, 18]`
+  (@sec-factors);
+- as rows of beads, with `show common multiples` (below);
+- as a box, with `show HCF and LCM cuboid` (below);
+- as a ladder of divisions, with `\sh{lcm 12 18 24}` in `write math`
+  (@sec-sh);
+- as plain numbers, with the reporters `HCF of` and `LCM of` in Operators
+  (@sec-operators).
+
+## Common multiples as beads
+
+`show common multiples [4, 6, 10] step [auto] pause [1] secs at [ ] clear stage [✓]`
+shows the multiples of two or more numbers as rows of beads, one row for
+each number and one bead for each 1. The beads come in groups of the
+number (4 beads for 4), in that number's own colour, dark and bright in
+turn, with the multiples written under the ends of the groups. A red line
+marks where all the rows first end together: the LCM. When the LCM is big
+the rows carry on below, so the beads stay big enough to see. Step 0 only
+reports; `auto` draws the rows one after another; 1, 2, 3 draws up to
+that row. It reports the number of steps and the LCM.
+
+![](images/v40/v2image53.png){width="3.6in"}
+
+## The HCF and LCM cuboid
+
+`show HCF and LCM cuboid [18] [12] size [20] at [ ] clear stage [✓]`
+draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with the same height, the
+HCF 6, and the smallest box with an 18 face and a 12 face, 3 × 2 × 6 =
+36: the LCM, each face times the other's missing side. It reports the HCF
+and the LCM.
+
+![](images/v40/v2image55.png){width="3.6in"}

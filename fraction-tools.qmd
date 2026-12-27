@@ -1,0 +1,39 @@
+# Equivalent and simplest fractions {#sec-fraction-tools}
+
+## Drawing equivalent fractions
+
+`draw equivalent fractions [3/4] how many [5]` draws the fraction and the
+fractions you get by multiplying the top and bottom by 2, 3, … side by
+side, `gap` pixels apart.
+
+![](images/v40/v2image68.png){width="3.6in"}
+
+## Writing fractions
+
+Fractions are written with `write math` (@sec-write-math): type 3/4 for a
+fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for a longer top.
+
+![](images/v40/v2image69.png){width="3.6in"}
+
+`write simplifying steps [24/36]` writes 24/36 = 12/18 = 6/9 = 2/3,
+dividing by the smallest common factor each time (tens first).
+
+`write equivalent fractions [7/23] how many [6]` writes the fraction =
+the fraction times 2 = times 3, and so on, starting where the sprite is.
+
+## Reporters
+
+`next equivalent fraction [3/4]` reports the next equivalent fraction: it
+finds the simplest form (the core) and multiplies it by one more. 3/4 →
+6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text
+(3/4) or a list (3, 4) and you get back the same kind.
+`number example [fractions] 12` draws 3/3 x 3/4 and then three next
+equivalent fractions.
+
+![](images/v40/v2image70.png){width="3.6in"}
+
+`simplify once` and `simplest form` report the next simpler fraction and
+the simplest one; tick `write` to write it too. Type the fraction (24/36
+gives 12/18 and 2/3) or give a list; you get back the same kind.
+
+`HCF of` and `LCM of` are in Operators (@sec-operators).
