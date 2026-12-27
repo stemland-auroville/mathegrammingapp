@@ -1,42 +1,53 @@
-# The Yuktibhasha proof and Baudhāyana triples {#sec-pythagoras}
+# The Yuktibhasha proof {#sec-pythagoras}
 
 ## show Yuktibhasha proof
 
-`show Yuktibhasha proof a [3] b [2] step [auto] pause [1] secs at [ ] clear stage [✓]`
-shows the Yuktibhasha proof that c² = a² + b² for a right triangle with
-sides a and b.
+![](images/blocks/yu-steps-script.png){width="535px" fig-alt="show Yuktibhasha proof with a = 3 and b = 2"}
 
-On top it draws the squares a² (blue), b² (green) and c² (yellow). Below,
-a² and b² stand side by side and are cut from the point b along the
-bottom. The triangle on the left (sides b and a) slides up and right; the
-triangle on the right (sides a and b) slides up and left. Their paths
-cross, and they land on top so that the shape is the tilted square c² on
-the two cuts. The small triangle on the right carries c = √(a² + b²) and
-c² = a² + b², written with `write math`. When the two formulas do not
-fit beside the figure, they move so that they stay on the stage.
+![](images/blocks/yu-steps.png){width="720px" fig-alt="The proof at steps 1, 2, 3 and 4"}
 
-Step 0 only reports; 1 draws the squares on top; 2 adds a² and b² with
-the two triangles; 3 slides the left triangle; 4 slides the right one and
-adds the labels; `auto` does them all. It reports c and the number of
-steps.
+In a right triangle, the squares on the two short sides are together as large
+as the square on the long side: c² = a² + b². This is the Baudhāyana-Pythagorean
+theorem. This is the Baudhāyana-Pythagorean theorem. This block shows why, by moving
+two triangles.
 
-The sliding triangles are copies made with pen trails and stamped where
-they land, so the finished picture is all on the stage: right-click the
-stage and choose **pic…** to save it for a book. Sliding needs `clear
-stage` ticked; without it the triangles are drawn in place.
+| Input | What to put in | At first |
+|---|---|---|
+| `a`, `b` | the two short sides | 3 and 2 |
+| `step` | `auto`, or 0 to 4 | `auto` |
+| `pause` | seconds between the steps | 1 |
+| `at` | the bottom left corner of a², a list x, y | empty: the bottom left of the stage |
+| `clear stage` | wipe the stage first; needed to see the triangles slide | on |
 
-![](images/v40/v2image23.png){width="3.6in"}
+| Step | What you see |
+|---|---|
+| 0 | nothing is drawn; it only reports |
+| 1 | the squares a² (blue), b² (green) and c² (yellow) |
+| 2 | a² and b² side by side, with two triangles marked on them |
+| 3 | the left triangle slides to its new place |
+| 4 | the right triangle slides too: together they are now the square c² |
+
+**It reports** a list: `item c` is the long side and `item number of steps` is
+4.
+
+Try a < b, a = b and a > b. What changes, and what stays the same?
 
 ## Baudhāyana triples
 
-`Baudhāyana triples [6]` reports the first n primitive Pythagorean
-triples as a list of lists (n from 1 to 200). Each item has 5 numbers:
-a = m² − n², b = 2mn, the hypotenuse c = m² + n², then m and n. m runs
-2, 3, 4, … and n from 1 up to m − 1, and only the pairs with no common
-factor where one of them is even are kept, so doubled triples such as 6,
-8, 10 do not appear. m is larger than n, so c is always the largest. The
-legs are not sorted: 15, 8, 17 comes as it is.
+![](images/blocks/yu-triples-script.png){width="157px" fig-alt="Baudhāyana triples 3"}
 
-`Baudhāyana triples 3` reports \[3, 4, 5, 2, 1\], \[5, 12, 13, 3, 2\],
-\[15, 8, 17, 4, 1\]. Use item 1 and item 2 of an item as a and b in
-`show Yuktibhasha proof`.
+Some right triangles have three whole sides, such as 3, 4, 5. `Baudhāyana
+triples` reports a list of them; you choose how many, from 1 to 200.
+`Baudhāyana triples 3` gives:
+
+| a | b | c | m | n |
+|---|---|---|---|---|
+| 3 | 4 | 5 | 2 | 1 |
+| 5 | 12 | 13 | 3 | 2 |
+| 15 | 8 | 17 | 4 | 1 |
+
+They are made from two numbers m and n: a = m² − n², b = 2mn and c = m² + n².
+Doubled triples such as 6, 8, 10 are left out.
+
+Use the first two numbers of a triple as `a` and `b` in the proof. Then c is
+always a whole number.

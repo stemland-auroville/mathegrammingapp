@@ -1,23 +1,40 @@
-# Operators {#sec-operators}
+# Checking answers: Operators {#sec-operators}
 
-These reporters are in Snap!'s Operators section. They answer a question
-without drawing anything, so a script can use them to check a learner's
-answer.
+These blocks are in the green group **Operators**. They draw nothing. They
+report an answer, so your script can check what a player types.
 
-`is [13] [prime ▾]` reports true or false. The menu has:
+## is
 
-- `prime`: a whole number from 2 whose only factors are 1 and itself;
-- `square`: a whole number times itself (49);
-- `cube`: a whole number times itself three times (27);
-- `recurring decimal`: a fraction such as 1/3 whose decimal never ends
-  (3/8 = 0.375 ends, so false: in lowest terms its bottom has only 2s and
-  5s), or a decimal such as 0.142857142857, judged by its repeating
-  digits.
+![](images/blocks/op-prime-script.png){width="113px" fig-alt="is 13 prime"}
 
-`HCF of [12] [18]` reports the highest common factor, also called the
-greatest common divisor. `LCM of` reports the lowest common multiple.
+`is` reports true or false. Choose what to test from the menu:
 
-`ruleof3 [a] [b] [c] direct [ ]` reports the answer of the rule of 3
-(a, b, c, ?): b × c ÷ a when `direct` is ticked, b × a ÷ c for inverse
-proportion. To write the working, use `\sh{ruleof3 …}` in `write math`
+| Menu | It is true for | For example |
+|---|---|---|
+| `prime` | whole numbers from 2 with no factors except 1 and itself | 13 |
+| `square` | a whole number times itself | 49 = 7 × 7 |
+| `cube` | a whole number times itself, times itself again | 27 = 3 × 3 × 3 |
+| `recurring decimal` | a fraction whose decimal never ends | 1/3, but not 3/8 = 0.375 |
+
+## HCF of and LCM of
+
+![](images/blocks/op-hcf-script.png){width="100px" fig-alt="HCF of 12 and 18"}
+
+![](images/blocks/op-lcm-script.png){width="102px" fig-alt="LCM of 12 and 18"}
+
+They report the highest common factor (6) and the lowest common multiple (36)
+of two numbers. To see why, use the blocks in @sec-hcf-lcm.
+
+## ruleof3
+
+![](images/blocks/op-r3-script.png){width="222px" fig-alt="ruleof3 5 40 8"}
+
+If 5 mangoes cost Rs 40, how much do 8 cost? `ruleof3 5 40 8` reports 64.
+
+| `direct` | When | How | `ruleof3 5 40 8` |
+|---|---|---|---|
+| on | more gives more | 8 × 40 ÷ 5 | 64 |
+| off | more gives less (inverse proportion) | 5 × 40 ÷ 8 | 25 |
+
+To write the working on the stage, use `\sh{ruleof3 5 40 8}` in `write math`
 (@sec-sh).

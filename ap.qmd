@@ -1,65 +1,75 @@
 # Arithmetic progressions {#sec-ap}
 
-An arithmetic progression (AP) starts at a number and adds the same
-difference each time: 2, 5, 8, 11, 14 starts at 2 with difference 3.
-Drawn as bars side by side it is a ladder, each step one difference
-higher. A copy of the ladder turned upside down fits on top of it, and
-the two together make a rectangle: as wide as the number of terms, n,
-and as high as first + last. The ladder is half of that rectangle, so the
-sum is n × (first + last) ÷ 2.
+In an **arithmetic progression** (AP) you add the same number each time: 2,
+5, 8, 11, 14 starts at 2 and adds 3.
 
-## Making an AP
+## AP
 
-`AP first [3] difference [1] terms [19] of [whole numbers]` reports the
-AP as a list of its terms. `of` is `whole numbers`, `integers` or
-`fractions`; a fraction is typed as 1/2 and its terms come back as text
-such as 3/2. Leave `first`, `difference` or `terms` empty and that one is
-chosen at random for the kind asked (terms from 5 to 12), so a class can
-practise with new ones. Up to 100 terms.
+![](images/blocks/ap-only-script.png){width="329px" fig-alt="AP with first 2, difference 3 and 5 terms"}
 
-## The ladder and its sum
+`AP` reports the progression as a list. It draws nothing.
 
-`show AP sum [list] step [auto] pause [1.5] secs at [ ] clear stage [✓]`
-draws the list as a ladder of bars on a floor line, each bar labelled
-with its term and the first step marked with the difference (+3), then
-works out the sum:
+| Input | What to put in | At first |
+|---|---|---|
+| `first` | the first number; a fraction such as `1/2` also works | 3 |
+| `difference` | what to add each time | 1 |
+| `terms` | how many numbers, up to 100 | 19 |
+| `of` | `whole numbers`, `integers` or `fractions` | `whole numbers` |
 
-0. the question: the ladder;
-1. a copy turned upside down beside it;
-2. the copy on top of the ladder makes the rectangle, with measurement
-   arrows for its width (n = 5) and its height (2 + 14 = 16);
-3. Sum = n × (first + last) ÷ 2;
-4. the numbers put in, over 2;
-5. the 2 cancels against n or first + last, struck through in red;
-6. the result.
+Leave `first`, `difference` or `terms` empty, and the block chooses a number
+by chance. So you get a new progression each time.
 
-`auto` shows the steps one after another, waiting `pause` seconds between
-them; 1 to 6 shows that step only. Negative terms hang below the floor,
-to scale. `at` is the top left of the picture as a list x, y; empty means
-the top left of the stage. The block reports `item number of steps of it`
-(6) and `item sum of it`. (The pictures below use an older numbering
-that counts the question as step 1.)
+## show AP sum
 
-![](images/v40/v2image25.png){width="6.2in"}
+![](images/blocks/ap-steps-script.png){width="531px" fig-alt="show AP sum with an AP inside"}
 
-![](images/v40/v2image26.png){width="3.4in"}
+![](images/blocks/ap-steps.png){width="720px" fig-alt="The sum of 2, 5, 8, 11, 14 at steps 0 to 6"}
 
-**Long and big APs.** With more than 12 terms the ladder shows the first
-5 terms, three dots and the last 5; n still counts all of them. Strips
-are at most 30 pixels wide, so a short AP is not stretched. When the
-terms are big compared with the difference (100, 103, …, 136) the bars
-are cut near the floor with a white zigzag, so the steps can still be
-seen and the working fits below.
+`show AP sum` shows how to add up all the numbers without adding them one by
+one.
 
-**Negative terms and fractions.** With negative terms the copy hangs from
-the top of the rectangle; where a positive and a negative part overlap
-they cancel, and those parts are hatched. For fractions the working keeps
-the denominator: 6 × 7/2 over 2 becomes 3 × 7/2 = 21/2.
+| Input | What to put in | At first |
+|---|---|---|
+| the list | an `AP` block, or a list of 2 to 100 numbers | empty |
+| `step` | `auto`, or 0 to 6 | `auto` |
+| `pause` | seconds between the steps | 1.5 |
+| `at` | the top left of the picture, a list x, y | empty: the top left of the stage |
+| `clear stage` | wipe the stage first | on |
 
-![](images/v40/v2image27.png){width="3.2in"}
-![](images/v40/v2image28.png){width="3.2in"}
+**Steps.**
 
-Messages: an AP needs 2 to 100 terms; a list whose differences are not
-all the same is not an AP; step is 0 to 6; terms must be a whole number;
-whole numbers or integers that a fraction or negative difference would
-break say which kind to use instead.
+| Step | What you see |
+|---|---|
+| 0 | the question: the numbers as a staircase of bars |
+| 1 | a copy of it, turned upside down |
+| 2 | both together make a rectangle, 5 wide and 2 + 14 = 16 high |
+| 3 | the sum is half of the rectangle: n × (first + last) ÷ 2 |
+| 4 | the numbers filled in |
+| 5 | the 2 cancels |
+| 6 | the answer: 40 |
+
+**It reports** a list: `item sum` and `item number of steps`.
+
+**Long lists.** With more than 12 numbers you see the first 5 and the last 5.
+When the numbers are big, the bars are cut at the bottom, so you can still
+see the steps.
+
+![](images/blocks/ap-long.png){width="359px" fig-alt="100, 103, … 136 with cut bars and dots in the middle"}
+
+**Negative numbers.** They hang below the line. Where a positive and a
+negative part lie over each other they cancel, and are drawn with stripes.
+
+![](images/blocks/ap-neg.png){width="322px" fig-alt="−4, −1, 2, 5, 8, 11 added up"}
+
+**Fractions** work in the same way.
+
+![](images/blocks/ap-frac.png){width="329px" fig-alt="1/2, 1, 3/2, 2, 5/2, 3 added up"}
+
+## Messages
+
+| Message is about | What to do |
+|---|---|
+| 2 to 100 terms | make the list longer or shorter |
+| not an AP | the numbers do not go up by the same amount each time |
+| step is 0 to 6 | choose another step |
+| which kind to use | choose `integers` or `fractions` in `of` |

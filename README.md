@@ -1,7 +1,7 @@
 # Mathegramming App: help
 
-Help for the Snap! maths library `numbers_v40.xml`: visual blocks for
-numbers, factors, fractions, decimals and percent, graphs and surds.
+Help for the Mathegramming App (<https://mathegramming.web.app/>): how to use
+the app, and what each of its 40 maths blocks does (library `numbers_v40.xml`).
 
 This repository holds the source of the help book, written with
 [Quarto](https://quarto.org/docs/books). It is published at
@@ -41,16 +41,19 @@ Run these from the book folder.
 | File | Purpose |
 |---|---|
 | `_quarto.yml` | Title, author, date, parts, chapter order and output formats |
-| `index.qmd` | Introduction: loading the library, its sections, the examples |
+| `index.qmd` | Welcome: where to start, how each block is explained |
+| `first-script.qmd`, `screen.qmd`, `projects.qmd`, `sprites.qmd`, `own-blocks.qmd`, `trouble.qmd` | Using the app |
+| `blocks.qmd` | All maths blocks at a glance, inputs they share, the list of examples |
 | `write-math.qmd`, `dienes.qmd`, `number-grid.qmd`, `integers.qmd`, `ap.qmd` | Numbers |
 | `factors.qmd`, `divisibility.qmd`, `hcf-lcm.qmd` | Factors |
 | `fractions.qmd`, `fraction-tools.qmd` | Fractions |
 | `decimals.qmd`, `fill-bar.qmd` | Decimals and percent |
 | `plot.qmd`, `drawing-tools.qmd`, `pythagoras.qmd` | Graphs and surds |
-| `operators.qmd`, `sensing.qmd`, `angles.qmd` | Blocks in Snap!'s own Operators, Sensing and Pen sections |
+| `operators.qmd`, `sensing.qmd` | Blocks in Snap!'s own Operators and Sensing groups |
 | `version-history.qmd` | Appendix: changes between library versions, newest first |
 | `references.qmd`, `references.bib` | Sources cited with `@key` |
-| `images/v40/` | Pictures, taken from the Word guide `SnapLibDocumentation_v40.docx` |
+| `images/app/` | Pictures of the app |
+| `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v40 |
 | `_book/` | Built output, not committed |
 
 ## Add or edit a chapter
@@ -64,19 +67,6 @@ Run these from the book folder.
 
 Write block names and what is typed into them as code, in backticks:
 `` `show dienes [444] step [auto]` ``.
-
-## Pictures from a new Word guide
-
-To pull the pictures out of a newer version of the Word guide:
-
-```bash
-quarto pandoc SnapLibDocumentation_v41.docx -t markdown --extract-media=new -o new.md
-```
-
-The pictures are saved in `new/media/`. Copy the ones you need into a new
-folder such as `images/v41/`, so pictures with the same name do not
-overwrite each other. Word files are ignored by Git (`.gitignore`), so
-they are not published by accident.
 
 ## Save your changes
 

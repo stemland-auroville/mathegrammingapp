@@ -1,39 +1,56 @@
-# Equivalent and simplest fractions {#sec-fraction-tools}
+# Equal and simplest fractions {#sec-fraction-tools}
 
-## Drawing equivalent fractions
+3/4, 6/8 and 9/12 are equal. These blocks draw, write or report such
+fractions. In all of them, you can type a fraction such as `24/36` or drop in
+a list with two numbers.
 
-`draw equivalent fractions [3/4] how many [5]` draws the fraction and the
-fractions you get by multiplying the top and bottom by 2, 3, … side by
-side, `gap` pixels apart.
+## draw equivalent fractions
 
-![](images/v40/v2image68.png){width="3.6in"}
+![](images/blocks/fr-equiv-script.png){width="532px" fig-alt="draw equivalent fractions of 3/4"}
 
-## Writing fractions
+![](images/blocks/fr-equiv.png){width="427px" fig-alt="3/4, 6/8, 9/12 and 12/16 side by side"}
 
-Fractions are written with `write math` (@sec-write-math): type 3/4 for a
-fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for a longer top.
+| Input | What to put in | At first |
+|---|---|---|
+| the fraction | the first one to draw | `3/4` |
+| `how many` | how many circles | 5 |
+| `unit pieces` | on: shows the cuts | on |
+| `radius` | the size of a circle | 40 |
+| `gap` | how far apart the circles are | 90 |
 
-![](images/v40/v2image69.png){width="3.6in"}
+It starts where the sprite is and goes to the right.
 
-`write simplifying steps [24/36]` writes 24/36 = 12/18 = 6/9 = 2/3,
-dividing by the smallest common factor each time (tens first).
+## write equivalent fractions
 
-`write equivalent fractions [7/23] how many [6]` writes the fraction =
-the fraction times 2 = times 3, and so on, starting where the sprite is.
+![](images/blocks/fr-wequiv-script.png){width="348px" fig-alt="write equivalent fractions of 3/4"}
 
-## Reporters
+![](images/blocks/fr-wequiv.png){width="314px" fig-alt="3/4 = 6/8 = 9/12 = 12/16 = 15/20"}
 
-`next equivalent fraction [3/4]` reports the next equivalent fraction: it
-finds the simplest form (the core) and multiplies it by one more. 3/4 →
-6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text
-(3/4) or a list (3, 4) and you get back the same kind.
-`number example [fractions] 12` draws 3/3 x 3/4 and then three next
-equivalent fractions.
+It writes the fraction, then the top and bottom times 2, times 3 and so on.
+`how many` and `size` work as above.
 
-![](images/v40/v2image70.png){width="3.6in"}
+## write simplifying steps
 
-`simplify once` and `simplest form` report the next simpler fraction and
-the simplest one; tick `write` to write it too. Type the fraction (24/36
-gives 12/18 and 2/3) or give a list; you get back the same kind.
+![](images/blocks/fr-simplify-script.png){width="251px" fig-alt="write simplifying steps for 24/36"}
 
-`HCF of` and `LCM of` are in Operators (@sec-operators).
+![](images/blocks/fr-simplify.png){width="242px" fig-alt="24/36 = 12/18 = 6/9 = 2/3"}
+
+It divides the top and bottom by the smallest number that divides both,
+again and again. If both end in 0, it starts with 10.
+
+## Three reporters
+
+These give back a fraction and draw nothing.
+
+| Block | What it reports | For example |
+|---|---|---|
+| `simplify once` | one step simpler | 24/36 → 12/18 |
+| `simplest form` | as simple as it gets | 24/36 → 2/3 |
+| `next equivalent fraction` | the next equal one | 3/4 → 6/8, and 6/8 → 9/12 |
+
+![](images/blocks/r-simplest-script.png){width="200px" fig-alt="simplest form of 24/36"}
+
+Turn on `write` in the first two to write the answer on the stage as well.
+
+`next equivalent fraction` starts from the simplest form. So 2/4 gives 3/6,
+because 2/4 is 1/2 times 2, and the next is 1/2 times 3.

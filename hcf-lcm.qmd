@@ -1,37 +1,52 @@
 # HCF and LCM {#sec-hcf-lcm}
 
-The highest common factor (HCF) and lowest common multiple (LCM) can be
-seen in several ways in the library:
+The **highest common factor** (HCF) is the largest number that divides two
+numbers. The **lowest common multiple** (LCM) is the smallest number that
+both of them divide. The app shows them in five ways:
 
-- as prime factor circles, with `show factor circles [HCF of 12, 18]`
-  (@sec-factors);
-- as rows of beads, with `show common multiples` (below);
-- as a box, with `show HCF and LCM cuboid` (below);
-- as a ladder of divisions, with `\sh{lcm 12 18 24}` in `write math`
-  (@sec-sh);
-- as plain numbers, with the reporters `HCF of` and `LCM of` in Operators
-  (@sec-operators).
+| Way | Block | Read |
+|---|---|---|
+| rows of beads | `show common multiples` | below |
+| a box | `show HCF and LCM cuboid` | below |
+| rings of prime factors | `show factor circles` | @sec-factors |
+| a ladder of divisions | `write math` with `\sh{lcm 12 18}` | @sec-sh |
+| just the number | `HCF of` and `LCM of` | @sec-operators |
 
-## Common multiples as beads
+## show common multiples
 
-`show common multiples [4, 6, 10] step [auto] pause [1] secs at [ ] clear stage [✓]`
-shows the multiples of two or more numbers as rows of beads, one row for
-each number and one bead for each 1. The beads come in groups of the
-number (4 beads for 4), in that number's own colour, dark and bright in
-turn, with the multiples written under the ends of the groups. A red line
-marks where all the rows first end together: the LCM. When the LCM is big
-the rows carry on below, so the beads stay big enough to see. Step 0 only
-reports; `auto` draws the rows one after another; 1, 2, 3 draws up to
-that row. It reports the number of steps and the LCM.
+![](images/blocks/cm-beads-script.png){width="518px" fig-alt="show common multiples of 4, 6 and 10"}
 
-![](images/v40/v2image53.png){width="3.6in"}
+![](images/blocks/cm-beads.png){width="453px" fig-alt="Rows of beads for 4, 6 and 10 end together at 60"}
 
-## The HCF and LCM cuboid
+Each number has a row of beads, in groups of that number. The red line is
+where all rows end together for the first time: the LCM. A long row goes on
+below.
 
-`show HCF and LCM cuboid [18] [12] size [20] at [ ] clear stage [✓]`
-draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with the same height, the
-HCF 6, and the smallest box with an 18 face and a 12 face, 3 × 2 × 6 =
-36: the LCM, each face times the other's missing side. It reports the HCF
-and the LCM.
+| Input | What to put in | At first |
+|---|---|---|
+| the numbers | two or more, with commas | `4, 6, 10` |
+| `step` | `auto`; 1, 2, 3… draws up to that row; 0 draws nothing and only reports | `auto` |
+| `pause` | seconds between the rows | 1 |
+| `at` | the top left of the beads, a list x, y | empty |
+| `clear stage` | wipe the stage first | on |
 
-![](images/v40/v2image55.png){width="3.6in"}
+**It reports** a list: `item LCM` and `item number of steps`.
+
+## show HCF and LCM cuboid
+
+![](images/blocks/cm-cuboid-script.png){width="447px" fig-alt="show HCF and LCM cuboid for 18 and 12"}
+
+![](images/blocks/cm-cuboid.png){width="446px" fig-alt="Two rectangles 6 high, and a box 3 × 2 × 6"}
+
+18 = 3 × 6 and 12 = 2 × 6 are drawn as rectangles of the same height. That
+height is the HCF: 6. The smallest box with these two faces is 3 × 2 × 6 =
+36. That is the LCM.
+
+| Input | What to put in | At first |
+|---|---|---|
+| the two numbers | whole numbers | 18 and 12 |
+| `size` | the size of one square | 20 |
+| `at` | the top left of the picture, a list x, y | empty |
+| `clear stage` | wipe the stage first | on |
+
+**It reports** a list: `item HCF` and `item LCM`.

@@ -1,138 +1,131 @@
-# Dienes blocks {#sec-dienes}
+# Place value with Dienes blocks {#sec-dienes}
 
-## Showing a number
+## show dienes
 
-`show dienes [444] step [auto] unit [20] at [ ] clear stage [ ]` shows a
-number as Dienes pieces, drawn all to one scale: a thousand is a purple
-cube, a hundred is a green flat layer of that cube, a ten is a blue rod
-lying flat and a one is an orange cube. The groups stand in one row in
-the order the number is written, and each digit is written under its
-group in the same colour. Hundreds stack up as layers and light grid
-lines show every cube, so the pieces can be counted.
+![](images/blocks/di-number-script.png){width="391px" fig-alt="show dienes with 1444"}
 
-The pieces are clones, so they are objects that a script can move,
-count or delete. The inputs are `unit` (the size of one cube; 0 makes the
-picture as big as fits), `at` (the left end of the first floor line, as a
-list x, y; empty means where the sprite is) and `clear stage`. If the
-picture does not fit, it is made smaller and a message gives the unit
-used for 2 seconds.
+![](images/blocks/di-number.png){width="438px" fig-alt="1444 as one purple cube, 4 green layers, 4 blue rods and 4 orange cubes"}
 
-![](images/v40/v2image1.png){width="4.2in"}
+`show dienes` shows a number as pieces, all drawn to one scale: a thousand
+is a purple cube, a hundred a green layer, a ten a blue rod and a one an
+orange cube. It also adds, takes away, shares and cubes.
 
-**What it reports.** A list of pairs. `item [result] of it` is the number
-(or, for an expression, the number in the answer row so far);
-`item [thousands]`, `[hundreds]`, `[tens]` or `[ones]` of it is the list
-of those blocks, so a script can count, check or move them.
+| Input | What to put in | At first |
+|---|---|---|
+| the number or sum | see the table below | `444 - 253` |
+| `step` | `auto`, or one step | `auto` |
+| `unit` | the size of one small cube; 0 makes it as big as fits | 20 |
+| `at` | the left end of the first row, a list x, y | empty: where the sprite is for a number, the top left for a sum |
+| `clear stage` | wipe the stage first | on |
+
+| You type | You see |
+|---|---|
+| `1444` | a number, up to 9999 |
+| `264 + 178` or `444 - 253` | adding or taking away in columns |
+| `264 + 178 = {14}2` | one state of the adding, which you type yourself |
+| `1210/12` | sharing among 12 people |
+| `47^3` | a cube, opened up |
+| `2.35`, `2.35 + 1.78` | decimals |
+
+**It reports** a list. `item answer` is the answer, `item result` is the
+answer so far, and `item number of steps` is the number of steps. `item
+thousands`, `hundreds`, `tens` and `ones` are the pieces themselves. They
+are clones, so a script can count, move or delete them. For a cube it
+reports only the answer.
+
+::: {.callout-tip}
+## Save first
+In a project with changes that are not saved, the pieces of the answer can
+disappear after a few seconds. Click **Save**, then run the block again.
+:::
 
 ## Adding and taking away
 
-Type two whole numbers into `show dienes`: a + b, or a − b where the
-first is the bigger one (up to 9999). The working is shown in three rows,
-as on paper: the first number, the second number and the answer. The
-written working stands on the right in the same colours.
+![](images/blocks/di-subtract.png){width="691px" fig-alt="444 − 253 at steps 0, 1, 2 and 3"}
 
-**Column by column.** The answer is built from the ones. In taking away,
-when a column has too few pieces, a piece of the next column lifts off,
-moves over and becomes ten (cascading through zeros, as in 3000 − 444);
-the old digits are struck through in red and the new ones written above.
-The pieces left after taking away move down into the answer row. In
-adding, the pieces of both rows move down; ten of a kind bundle into one
-of the next size, which waits on top of the next column as a carry (+1).
-Pieces already used stay as faint outlines, so the working can be read.
+Type two whole numbers with `+` or `-`. Put the bigger number first when you
+take away. There are three rows, as on paper: the first number, the second
+number and the answer.
 
-**Steps.** Step 0 shows the question: the two numbers, with the answer
-row empty; it reports the number of steps (columns) and the answer.
-`auto` does every column. Step 1, 2, 3 or 4 does that column only, ones
-first: calling it again with the same two numbers and the next step
-carries on from where it was, so a script can step through (444 − 253 has
-three steps). A column whose earlier columns are not on the stage yet is
-drawn up to the column before first. The sets are kept in the global
-variable `dienes sets`; a set whose blocks were deleted, for example by
-the red stop sign, is dropped, so `show dienes` starts again cleanly.
+**Steps.** 0 shows the question. 1 does the ones, 2 the tens, 3 the hundreds
+and 4 the thousands. `auto` does them all. If you skip a step, it is done
+for you first.
 
-![](images/v40/v2image2.png){width="6.2in"}
+- **When there are too few pieces** (as with the tens here), a hundred moves
+  over and becomes 10 tens. The old digits are struck out and the new ones
+  written above.
+- **When there are ten or more**, ten pieces become one of the next size. It
+  waits on top of the next column as **+1**.
+- Pieces that are used leave a grey outline, so you can still read what
+  happened.
 
-**The estimate way.** Take away the parts yourself, each time from the
-answer: 444 − 200 gives 244, then 244 − 50, then 194 − 3.
+**Go on with the answer.** After 444 − 253 = 191, type `191 + 20`. The
+pieces of 191 move up and become the first number. This works when the new
+sum starts with the old answer.
 
-**Several sets and reuse.** Each call draws at its own position, so two
-numbers can stand side by side. `clear stage` clears drawings and old
-blocks, except a set whose answer is the first number of the new
-expression: that set is reused, and its answer moves up to become the
-first row. 191 + 20 after 444 − 253 carries on with the same blocks.
+**Take away in parts.** 444 − 200 = 244, then 244 − 50 = 194, then
+194 − 3 = 191.
 
-![](images/v40/v2image3.png){width="4.6in"}
+**Two numbers side by side.** Untick `clear stage` and give each number its
+own `at`.
 
-Messages: two numbers only, with + or −; whole numbers from 0 to 9999;
-the first number must be the bigger one to take away; the answer must be
-9999 or less.
+## One state at a time
 
-## Typing the states after =
+![](images/blocks/di-states.png){width="691px" fig-alt="264 + 178 after {12}, after {14}2 and after 442"}
 
-Children can show an addition one move at a time by typing what the
-blocks look like after each move. A brace round a single digit is a
-bundled piece arriving; a brace of 10 or more is an overfull count.
+You can type what the pieces look like after each move. A number of 10 or
+more in one place goes in braces: `{12}` is 12 ones that are not bundled
+yet. A bundled piece that arrives is `{1}`.
 
-- Ones first, for 264 + 178: `= {12}`, `= {1}2`, `= {14}2`, `= {1}42`,
+- **Ones first**, for 264 + 178: `= {12}`, `= {1}2`, `= {14}2`, `= {1}42`,
   `= 442`.
-- Hundreds first (an estimate): `= 300`, `= 3{13}0`, `= {3+1}30`,
-  `= 43{12}`, `= 4{3+1}2`.
-- Unbundling and bundling: `1234 = 11{13}4`, `123{14} = 12{3+1}4`.
+- **Hundreds first**: `= 300`, `= 3{13}0`, `= {3+1}30`, `= 43{12}`,
+  `= 4{3+1}2`.
 
-The picture shows the three rows; a bundled piece (+1) stands on top of
-the first number, in the place colour of the column it moves to. The
-block checks that the value matches a partial sum; if not, a message
-shows for 2 seconds and nothing is drawn (264 + 178 = 8). If a state is
-skipped, the missing ones are played, one picture a second. The moves
-are successive pictures, not gliding pieces. 264 + 178 with step `auto`
-still goes one column at a time.
+The block checks that what you typed is possible. If it is not, as in
+`264 + 178 = 8`, a message tells you. If you leave out a state, it plays the
+missing ones.
 
-![](images/v40/v2image5.png){width="6.4in"}
+## Sharing
 
-## Sharing: division
+![](images/blocks/di-divide.png){width="469px" fig-alt="1210 shared among 12 people: each gets 100 and 10 are left"}
 
-Type a / b (or a ÷ b) into `show dienes`: a is a whole number up to 9999
-and b is the number of people, from 1 to 99. The blocks of a are shared
-place by place from the largest. A place that cannot be shared by b is
-unbundled into the next smaller place (1 thousand becomes 10 hundreds).
-Each person gets the same number of blocks; what is left is unbundled
-again, and the last leftover stays as the remainder. Only one person's
-share is drawn, in the box below, with a row of dots for the people.
+Type `/` or `÷`: a number up to 9999 shared by 1 to 99 people. The largest
+pieces are shared first. Pieces that are too few to share are turned into
+the next smaller size: 1 thousand becomes 10 hundreds. The box shows what
+**one** person gets. The long division is written beside it (@sec-sh).
 
-The written side on the right is `\sh{a/b}{step}`, the same long division
-as in `write math` (@sec-sh); its rows build up, nothing is hidden. Step 0
-shows the question; 1, 2, 3 and 4 show that step (one for each digit of
-a); `auto` goes through them with a 1-second pause. The stage is cleared
-before each step; `at` is the top left of the picture. It reports the
-answer, the remainder and the number of steps.
-
-![](images/v40/v2image6.png){width="6.2in"}
+**Steps.** 0 is the question. After that there is one step for each digit of
+the number. **It reports** `answer`, `remainder` and `number of steps`.
 
 ## Cubes
 
-`show dienes [47^3]` opens the cube of a two-digit number from 11 to 99
-whose ones digit is not 0, as the cube of a + b with a = tens and b =
-ones:
+![](images/blocks/di-cube.png){width="345px" fig-alt="47 cubed, put together from the parts of 40 + 7"}
 
-1. the a × a × a cube (purple, at the back corner);
-2. three slabs of a × a × b (green, in front of its faces);
-3. three bars of a × b × b (blue);
-4. the b × b × b corner (orange, nearest to you), all pulled apart;
-5. the pieces slide together and the working is written term by term.
+`47^3` shows (40 + 7)³. Any number from 11 to 99 works, if it does not end in
+0. With a = 40 and b = 7, the steps are:
 
-`auto` plays all five. Small cubes show every unit line; big ones show
-lines at every ten. The working is always written at the bottom.
-
-![](images/v40/v2image9.png){width="6.4in"}
+1. the cube a × a × a, purple;
+2. three slabs a × a × b, green;
+3. three bars a × b × b, blue;
+4. the small cube b × b × b, orange;
+5. everything slides together, and the working is written.
 
 ## Decimals
 
-`show dienes` also takes decimals to 2 places and up to 99.99: `[2.35]`,
-`[2.35 + 1.78]` and `[4.2 - 1.75]`, zoomed in. The ones are orange cubes,
-a tenth is a thin slice (lighter blue) and a hundredth a bar (lighter
-green). Steps: 1 the first number; 2 the pieces of both numbers (or the
-first number unbundled for taking away); 3 the bundled answer. Typed
-states after = and multiplication or division of decimals are not
-available.
+![](images/blocks/di-decimal.png){width="720px" fig-alt="2.35 + 1.78 at steps 1, 2 and 3"}
 
-![](images/v40/v2image10.png){width="6.4in"}
+Numbers up to 99.99, with one or two places. A one is an orange cube, a tenth
+a thin blue slice and a hundredth a green bar.
+
+**Steps.** 1 shows the first number. 2 shows the pieces of both numbers, or
+the first number unbundled when you take away. 3 shows the answer. You
+cannot multiply, share or type states with decimals here.
+
+## Messages
+
+| Message is about | What to do |
+|---|---|
+| two numbers only | type one `+` or `-` |
+| whole numbers from 0 to 9999 | use smaller numbers; the answer must also be 9999 or less |
+| the first number must be the bigger one | swap them, or use `show integers` |

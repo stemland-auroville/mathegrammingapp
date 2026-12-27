@@ -1,66 +1,75 @@
 # Integers {#sec-integers}
 
-## Integers step by step
+## show integers
 
-`show integers [2 - (3 - 5)] step [auto] pause [1.5] secs subtract by [take away] show [tokens] size [24] at [ ] clear stage [✓]`
-shows an integer expression as red tokens (+) and black tokens (−), as
-arrows on a number line, or both, and works it out one step at a time.
-The tokens look like Othello pieces: red with + for positive, black with
-− for negative, and a faded red-on-black pair with 0 for a zero pair.
+![](images/blocks/in-takeaway-script.png){width="537px" fig-alt="show integers with 3 − 5"}
 
-Brackets are worked out first, innermost first. A bracket around a single
-number, such as (−2), is just that number; other brackets are drawn as a
-brown box. The whole expression stays on the stage; tokens that go fade
-first, then vanish. Whole numbers up to 50.
+![](images/blocks/in-takeaway.png){width="666px" fig-alt="3 − 5 by taking away, at steps 0, 1 and 2"}
 
-**subtract by.** `take away` reads every minus as *remove*. When there are
-not enough tokens to remove, zero pairs are added first: a red and a
-black, worth 0, drawn faded with 0 on them. Then the tokens are removed;
-each zero pair that was used leaves its other colour behind. `flip` turns
-the tokens after a minus over, red to black and black to red, and the
-minus becomes a plus; then red and black tokens pair off as zero pairs
-and go.
+`show integers` works out a sum with positive and negative numbers, one step
+at a time. Red tokens (+) are positive and black tokens (−) are negative.
+One red and one black together are a **zero pair**: they are worth 0.
 
-![](images/v40/v2image21.png){width="3.4in"}
+| Input | What to put in | At first |
+|---|---|---|
+| the sum | whole numbers up to 50 with `+`, `-` and brackets | `2 - (3 - 5)` |
+| `step` | `auto`, or one step | `auto` |
+| `pause` | seconds between the steps | 1.5 |
+| `subtract by` | `take away` or `flip` | `take away` |
+| `show` | `tokens`, `number line` or `both` | `tokens` |
+| `size` | the size of a token | 24 |
+| `at` | the top left of the picture, a list x, y | empty |
+| `clear stage` | wipe the stage first | on |
 
-**show.** `tokens`, `number line` or `both`. On the number line a red
-arrow walks right and a black arrow walks back; a new row starts when the
-direction changes, and a thin line joins the rows. *Remove* walks back
-along what it removes, so a box marked remove is walked turned round and
-the walk always ends at the answer, the dot: red for an answer of 0 or
-more, black for a negative answer. The question puts the dot at 0. Zero
-pairs are not drawn on the line, so the line changes only when the
-expression does. Below: the start, step 2 and step 4 of 2 − (3 − 5).
+**Steps.** 0 shows the question. The number of steps depends on the sum.
+Brackets come first, starting with the innermost. A bracket around one
+number, such as (−2), is just that number.
 
-![](images/v40/v2image22.png){width="6.2in"}
+**It reports** a list. `item result` is the answer, `item number of steps` is
+how many steps there are, and `item steps` is what each step says.
 
-**step and what it reports.** Step 0 shows the question: the expression
-as tokens, nothing worked out. `auto` plays every step, waiting `pause`
-seconds between them; 1, 2, 3… plays that step only, from the picture of
-the step before. The block reports a list of pairs: `item steps of it` is
-the list of step captions, `item number of steps of it` is how many there
-are, and `item result of it` is the answer. A script can loop over the
-steps and show one at a time. A step number past the end shows the
-answer and says how many steps there are.
+### Two ways to subtract
 
-## Multiplying integers: the staircase
+**take away** removes tokens. For 3 − 5 there are not 5 red tokens to remove.
+So 2 zero pairs are added, which changes nothing. Now 5 red tokens can go,
+and 2 black ones are left: −2.
 
-Multiplying integers can be shown on the number line, but a more
-interesting picture is a staircase going up or down, for the first
-number, and walking forward or back on it, for the second.
+**flip** turns the tokens after a minus over, and the minus becomes a plus.
+3 − 5 is then 3 + (−5). Then the zero pairs go.
 
-`show staircase [3 * 5] on stair [0] at [ ] clear stage [✓]` draws a
-wooden staircase in 3D for a product. The first number is the step: 3
-goes up 3 on every stair going forward; −4 goes down 4 going forward, so
-going backward it goes up. The second number says how many stairs there
-are at least on each side of the centre, stair 0, a broad landing; each
-stair shows its value.
+![](images/blocks/in-flip.png){width="720px" fig-alt="3 − 5 by flipping, at steps 0, 1 and 2"}
 
-`on stair` puts the sprite that runs the block on a stair, in its own
-costume: 0 the centre, 1, 2, 3 forward, −1, −2 backward. The value there
-is the stair times the step (stair 5 of 3 \* 5 is 15), and the block
-reports it. With `clear stage` off and the same product it only moves the
-sprite, so a game can call it again and again, for example with the
-arrow keys changing the stair.
+### On the number line
 
-![](images/v40/v2image24.png){width="3.6in"}
+![](images/blocks/in-line.png){width="237px" fig-alt="3 − 5 on the number line ends at −2"}
+
+A red arrow goes to the right and a black arrow to the left. The dot is where
+you are now. At the last step it is the answer. With `both`, you see the
+tokens and the number line together.
+
+## show staircase
+
+![](images/blocks/in-stairs-script.png){width="349px" fig-alt="show staircase with 3 * 5 on stair 5"}
+
+![](images/blocks/in-stairs.png){width="457px" fig-alt="A staircase where each stair is 3 higher"}
+
+The staircase shows what multiplying with negative numbers means. In
+`3 * 5`, the first number says how high a stair is. The second says how many
+stairs there are on each side of 0.
+
+| Input | What to put in | At first |
+|---|---|---|
+| the product | two whole numbers, such as `3 * 5` or `-4 * 3` | `3 * 5` |
+| `on stair` | where the sprite stands: 0 is the middle, 1, 2, 3 go forward and −1, −2 go back | 0 |
+| `at` | where to draw, a list x, y | empty |
+| `clear stage` | off: with the same product, only the sprite moves | on |
+
+**It reports** the value of the stair: stair 5 of `3 * 5` is 15.
+
+With `-4 * 3` the stairs go **down** when you walk forward. So they go **up**
+when you walk back: stair −2 is at +8. That is −4 × −2.
+
+![](images/blocks/in-stairs-neg.png){width="457px" fig-alt="A staircase where each stair forward is 4 lower"}
+
+**Make a game of it.** Keep the number of the stair in a variable, change it
+with the arrow keys, and run the block again with `clear stage` off.

@@ -3,12 +3,23 @@ project:
 
 book:
   title: "Mathegramming App"
-  subtitle: "Help for the Snap! maths library numbers_v40.xml"
+  subtitle: "Help: every button and every maths block"
   author: "Sanjeev Ranganathan"
   date: "2026-12-27"
   date-format: "D MMMM YYYY"
   chapters:
     - index.qmd
+    - part: "Using the app"
+      chapters:
+        - first-script.qmd
+        - screen.qmd
+        - projects.qmd
+        - sprites.qmd
+        - own-blocks.qmd
+        - trouble.qmd
+    - part: "Finding a maths block"
+      chapters:
+        - blocks.qmd
     - part: "Numbers"
       chapters:
         - write-math.qmd
@@ -34,11 +45,10 @@ book:
         - plot.qmd
         - drawing-tools.qmd
         - pythagoras.qmd
-    - part: "Operators, Sensing and Pen"
+    - part: "Checking and playing"
       chapters:
         - operators.qmd
         - sensing.qmd
-        - angles.qmd
     - references.qmd
   appendices:
     - version-history.qmd

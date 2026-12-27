@@ -1,66 +1,90 @@
 # Decimals {#sec-decimals}
 
-`show decimal [number] as [mode] step [step] direction [dir] user input [ ] paper [ ] length [ ] size [20] at [ ] clear stage [✓]`
-shows a decimal in one of three ways. `mode` is `zoom3digits`, `scale` or
-`area`. `step` is `auto`, 0, 1, 2 or 3; `direction` is `horizontal` or
-`vertical`. `number example [natural number]` 20 to 30 shows these
-(scale 20 to 26, area 27 to 30). Decimals can also be shown as Dienes
-pieces (@sec-dienes) and multiplied on a number grid (@sec-number-grid).
+## show decimal
 
-## Zooming in on three places
+![](images/blocks/de-scale-script.png){width="519px" fig-alt="show decimal 3.6 as a scale"}
 
-With `zoom3digits`, a number with 3 digits after the decimal point is
-shown on three number lines, each a zoom into the one above. For 2.547:
+![](images/blocks/de-scale.png){width="667px" fig-alt="3.6 on a ruler at steps 0, 1, 2 and 3"}
 
-- split the length between 2 and 3 into 10 pieces: 2.5 is at the fifth
-  division;
-- zoom in and split the length between 2.5 and 2.6 into 10 pieces: 2.54
-  is at the fourth division;
-- zoom in and split the length between 2.54 and 2.55 into 10 pieces:
-  2.547 is at the seventh division.
+`show decimal` shows a decimal in one of three ways:
 
-`length` and `size` set the width of the lines and the size of the
-numbers. The lines joining one number line to the next are grey.
+| `as` | What you see |
+|---|---|
+| `scale` | the length on a ruler |
+| `area` | pieces on graph paper |
+| `zoom3digits` | number lines that zoom in |
 
-![](images/v40/image69.png){width="2.8in"}
+| Input | What to put in | For | At first |
+|---|---|---|---|
+| the number | see each way below | all | `3.6` |
+| `as` | the way to show it | all | `scale` |
+| `step` | `auto`, or 0 to 3 | `scale`, `area` | `auto` |
+| `direction` | `horizontal` or `vertical` | `scale` | `horizontal` |
+| `user input` | on: you draw the length with the mouse | `scale` | off |
+| `paper` | on: graph paper behind the ruler | `scale` | off |
+| `length` | the length of the lines, or how many pixels one cm is | all | empty: a length that fits |
+| `size` | the size of the numbers | all | 20 |
+| `at` | where 0 is, or the lower left corner of the graph paper | `scale`, `area` | empty |
+| `clear stage` | wipe the stage first | all | on |
+
+You can also show decimals with Dienes blocks (@sec-dienes) and multiply them
+on a grid (@sec-number-grid).
 
 ## A ruler: scale
 
-`scale` draws a ruler in cm with a tick every mm, a longer one every 5 mm
-and the longest every cm. The number (whole mm only, for example 3.6) is
-drawn as a blue line with its length written on top, then the ruler goes.
-Step 0 the scale, 1 the blue line, 2 the length, 3 the scale gone; `auto`
-plays them one second apart.
+The ruler is in cm, with a mark for each mm. Use numbers with one decimal
+place, such as 3.6.
 
-A negative number runs the other way: left of 0 when horizontal,
-downwards when vertical, with the ruler marked −1, −2…. A number longer
-than 9.5 cm shows a break in the ruler (0 to 5, a gap, then the last
-5 cm); the blue line runs through the break. `paper` puts green graph
-paper behind the ruler.
+**Steps.** 0 the ruler, 1 the blue line, 2 its length, 3 the ruler goes away.
 
-`user input`: tick it and the line follows the mouse, to the nearest mm,
-until you click; the scale then goes and the block reports the value
-drawn. The ruler for this runs from −2 to 8 cm and does not grow, and the
-stage is redrawn at every move.
+- **Negative numbers** go the other way: to the left, or down.
+- **Long numbers**, above 9.5 cm, show a ruler with a piece left out in the
+  middle.
 
-![](images/v40/v2image12.png){width="6.4in"}
+With `paper` on:
+
+![](images/blocks/de-paper.png){width="343px" fig-alt="3.6 on a ruler with graph paper behind it"}
+
+**Draw it yourself.** Turn on `user input` and run the block. The line follows
+your mouse, mm by mm, until you click. The block then reports the length you
+drew. This makes a good game: *draw 4.7 cm*.
 
 ## Graph paper: area
 
-`area` shows the number as pieces on regular green graph paper, one cm
-box for each one: ones are orange boxes, tenths light-blue strips and
-hundredths light-green small squares (stacked, at most 9), the Dienes
-place colours. Every ten is a row of 10 boxes above the ones row. Step 0
-the paper only, 1 the loose pieces, 2 packed into the row, 3 merged into
-one blue bar with a dark outline and the number on top.
+![](images/blocks/de-area-script.png){width="522px" fig-alt="show decimal 2.35 as an area"}
 
-A product with one decimal place each (1.6 x 1.4) is a rectangle split by
-place like the number grid; a sum (2.3 + 1.45, each under 10) puts the
-numbers one after the other with a dark outline round both and each
-labelled.
+![](images/blocks/de-area.png){width="720px" fig-alt="2.35 on graph paper at steps 0, 1, 2 and 3"}
 
-The block reports the scale (pixels per cm); give `length` to use
-another scale and line two pictures up. `at` is the lower left corner of
-the paper.
+One big box is 1. Ones are orange boxes, tenths blue strips and hundredths
+small green squares.
 
-![](images/v40/v2image13.png){width="6.4in"}
+**Steps.** 0 the paper, 1 the loose pieces, 2 the pieces put together, 3 one
+bar with the number.
+
+You can also type a sum or a product:
+
+![](images/blocks/de-sum.png){width="364px" fig-alt="2.3 + 1.45 = 3.75"}
+
+![](images/blocks/x-prod.png){width="537px" fig-alt="1.6 × 1.4: its two sides at step 1 and its parts at step 2"}
+
+- **A sum**, such as `2.3 + 1.45`: each number under 10.
+- **A product**, such as `1.6 x 1.4`: one decimal place each.
+
+The block reports how many pixels one cm is. Put that number in `length` of
+another `show decimal` to draw both in the same size.
+
+## Zooming in: zoom3digits
+
+![](images/blocks/de-zoom-script.png){width="547px" fig-alt="show decimal 2.547 as zoom3digits"}
+
+![](images/blocks/de-zoom.png){width="360px" fig-alt="2.547 on three number lines"}
+
+This is for a number with three decimal places. Each line is a small piece of
+the line above, made ten times larger:
+
+1. 2.547 lies between 2.5 and 2.6;
+2. closer, between 2.54 and 2.55;
+3. closer still, exactly at 2.547.
+
+It draws to the right of the sprite. So put the sprite on the left first, for
+example with `go to x: -200 y: 90`.

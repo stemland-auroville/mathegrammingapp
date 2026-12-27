@@ -1,86 +1,113 @@
 # Factors {#sec-factors}
 
-## Factors as rectangles
+## show factors
 
-`show factors [12] unique [✓] labels [ ] as [rectangles] size [12] at [ ] clear stage [✓]`
-draws the factors of a whole number from 1 to 100 as tokens in rectangles
-of rows and columns, one rectangle for each way of making the number: 12
-gives 1 × 12, 2 × 6 and 3 × 4. Tick `unique` to show each pair once;
-untick it to also show 4 × 3, 6 × 2 and 12 × 1. It reports the list of
-pairs, rows then columns.
+![](images/blocks/fa-12-script.png){width="538px" fig-alt="show factors of 12"}
 
-Small gaps between the tokens show the prime factors, and a coloured
-bracket under the columns and beside the rows shows the first split (2
-orange, 3 blue, 5 green, 7 purple, larger primes red); a side that is a
-prime has one bracket. Each rectangle has its rows × columns written
-under it. Tick `labels` to write how each side is made (6 = 3 groups of
-2). A side longer than 20 tokens shows the first 8 tokens, three dots and
-the last 8.
+![](images/blocks/fa-12.png){width="432px" fig-alt="12 as 1 × 12, 2 × 6 and 3 × 4"}
 
-`size` is the size of a token (12); if the rectangles do not fit, they
-are made smaller and a message gives the size used for 2 seconds. `at` is
-the top left of the picture; empty means the top left of the stage. Other
-numbers give the message *give a whole number from 1 to 100*. The sprite
-is hidden after drawing.
+`show factors` shows every way to put a number of tokens in a rectangle. The
+sides of the rectangles are the factors.
 
-![](images/v40/v2image51.png){width="3.6in"}
-![](images/v40/v2image52.png){width="3.6in"}
+| Input | What to put in | At first |
+|---|---|---|
+| the number | a whole number from 1 to 100 | 12 |
+| `unique` | on: 3 × 4 only; off: also 4 × 3 | on |
+| `labels` | on: writes how each side is made, such as 6 = 3 groups of 2 | off |
+| `as` | `rectangles` or `prime circles` | `rectangles` |
+| `size` | the size of a token | 12 |
+| `at` | the top left of the picture, a list x, y | empty: the top left of the stage |
+| `clear stage` | wipe the stage first | on |
 
-**As prime circles.** `as` chooses `rectangles` (the pictures above) or
-`prime circles`: the number and each pair of factors are drawn as prime
-factor circles (below), so you can see that the parts of the two circles
-of a pair together are the parts of the number. `labels` is not used for
-circles; size 12 gives circles about 60 wide.
+**It reports** the pairs of factors as a list.
 
-## Prime factor circles
+The brackets show how a side is split into groups. Their colours are the
+colours of the primes below. A side longer than 20 shows only the first 8 and
+the last 8 tokens.
 
-A prime factor circle is a ring cut into equal parts, one part for each
-prime factor: 12 = 2 × 2 × 3 has three parts. 2 is gold, 3 teal, 5
-indigo, 7 rose and every bigger prime grey; a prime is a whole ring. The
-parts are equal because they count the factors; they do not show their
-sizes. Multiplying puts parts together and dividing takes them away, so
-the circles show common factors, HCF, LCM and cancelling at a glance.
-(The idea comes from the prime factor circles of Polypad; these blocks
-have their own colours and drawing.)
+With `labels` on:
 
-`show factor circles [HCF of 12, 18] size [70] show primes [✓] at [ ] clear stage [✓]`
-draws a question about factors, written the way it is said. `*` and `x`
-also mean ×; `/` and `:` also mean ÷. Whole numbers from 1 to 9999. Type
-a single number, such as `13`, to draw one circle, its parts in prime
-order clockwise from 12 o'clock. Tick `show primes` to write each part's
-prime on it.
+![](images/blocks/fa-36.png){width="457px" fig-alt="The factors of 36 with labels"}
 
-**HCF of 12, 18 and LCM of 16, 24.** Each number is drawn with its
-primes written under it. For HCF the parts every number has are marked
-with a dark arc, and the HCF is drawn from them (6). For LCM every prime
-is taken as many times as the number that has the most of it, and those
-parts are marked (four 2s from 16, one 3 from 24: 48). Two or more
-numbers.
+With `as` set to `prime circles` each number is a ring, as explained in the
+next section. (`labels` does nothing here.)
 
-![](images/v40/v2image32.png){width="6.2in"}
+![](images/blocks/fa-circles.png){width="455px" fig-alt="The factors of 12 as rings"}
 
-**× and ÷ with brackets.** The expression is drawn as circles, then line
-by line: the innermost bracket is worked out first, then all the parts
-come together. (3 × 4) × 5 and 3 × (4 × 5) end in the same circle. With ÷
-the answer is drawn as a fraction, a top circle over a bottom circle,
-with the parts they share faded because they cancel; if the bottom has
-parts left the answer stays a fraction (30 ÷ 4 = 15/2).
+**Message:** *give a whole number from 1 to 100*.
 
-![](images/v40/v2image33.png){width="6.2in"}
+## show factor circles
 
-**A common factor in a sum.** For a sum of products such as 3 × 5 + 3 ×
-4, the first line marks the parts all the terms share. The second line
-takes them out: 3 × (5 + 4) = 3 × 9 = 27. The bracket is added as
-numbers first, because adding does not keep factors: 5 and 4 share no
-part, but 5 + 4 = 9 = 3 × 3. Below on the right: `show factors 36` as
-prime circles.
+![](images/blocks/fc-13-script.png){width="459px" fig-alt="show factor circles of 12"}
 
-![](images/v40/v2image34.png){width="6.2in"}
+![](images/blocks/fc-13.png){width="87px" fig-alt="12 as a ring with the parts 2, 2 and 3"}
 
-**What it reports.** A list of pairs: `item result of it` is the answer
-(a fraction as text, such as 15/2) and `item primes of it` is its prime
+A **prime factor circle** has one part for each prime factor. 12 = 2 × 2 × 3,
+so its ring has three parts. A prime number is one whole ring. The parts are
+all the same size: they count the factors, and do not show how big they are.
+
+| Prime | 2 | 3 | 5 | 7 | 11 and more |
+|---|---|---|---|---|---|
+| Colour | orange | blue | green | purple | red |
+
+| Input | What to put in | At first |
+|---|---|---|
+| the question | see the table below; whole numbers from 1 to 9999 | `13` |
+| `size` | how wide a ring is | 70 |
+| `show primes` | on: writes the prime on each part | on |
+| `at` | the top left of the picture, a list x, y | empty: the top left of the stage |
+| `clear stage` | wipe the stage first | on |
+
+| You type | You see |
+|---|---|
+| `12` | one ring |
+| `HCF of 12, 18` | the parts that all numbers have |
+| `LCM of 16, 24` | the parts you need to make both numbers |
+| `(3 × 4) × 5` | multiplying puts parts together |
+| `30 ÷ 4` | dividing takes parts away |
+| `3 × 5 + 3 × 4` | taking out a common factor |
+
+You can type `*` or `x` for ×, and `/` or `:` for ÷.
+
+**It reports** a list: `item result` is the answer and `item primes` its prime
 factors.
 
-Messages: HCF and LCM need two or more numbers; whole numbers from 1 to
-9999; a sum must be a sum of products (no ÷ or brackets in it); brackets
-must match; any other character is named so it can be fixed.
+### HCF and LCM
+
+![](images/blocks/fc-hcf.png){width="308px" fig-alt="The HCF of 12 and 18 is 6"}
+
+For the **HCF**, a dark arc marks the parts that all numbers have. They make
+the HCF.
+
+![](images/blocks/fc-lcm.png){width="433px" fig-alt="The LCM of 16 and 24 is 48"}
+
+For the **LCM**, take each prime as often as the number that has the most of
+it: four 2s from 16 and one 3 from 24.
+
+### Multiplying and dividing
+
+![](images/blocks/fc-times.png){width="320px" fig-alt="(3 × 4) × 5 = 60, line by line"}
+
+What is inside brackets comes first. Try 3 × (4 × 5): you get the same ring.
+
+![](images/blocks/fc-divide.png){width="232px" fig-alt="30 ÷ 4 = 15/2"}
+
+When you divide, the parts that are on the top and the bottom cancel, and
+fade. If parts are left at the bottom, the answer is a fraction.
+
+### Taking out a common factor
+
+![](images/blocks/fc-common.png){width="456px" fig-alt="3 × 5 + 3 × 4 = 3 × 9 = 27"}
+
+Both products have a 3, so you can take it out: 3 × (5 + 4). The bracket is
+added as numbers, because adding does not keep the parts: 5 and 4 share
+nothing, but 5 + 4 = 9 = 3 × 3.
+
+### Messages
+
+| Message is about | What to do |
+|---|---|
+| two or more numbers | HCF and LCM need at least two, with a comma between them |
+| whole numbers from 1 to 9999 | use smaller numbers |
+| a sum of products | in a sum, use only × and +, without brackets or ÷ |
+| brackets | every ( needs a ) |
