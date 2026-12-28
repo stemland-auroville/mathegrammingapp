@@ -440,13 +440,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><code>scale</code></td>
-<td>makes the grid bigger or smaller; 1 fits it beside the working</td>
+<td>the size of the grid: 1 is the normal size, 0.5 is half</td>
 <td>1</td>
 </tr>
 <tr class="odd">
 <td><code>at</code></td>
 <td>the top left corner of the grid, a list x, y</td>
-<td>empty: beside the working</td>
+<td>empty: the usual place, beside the working</td>
 </tr>
 <tr class="even">
 <td><code>clear stage</code></td>
@@ -497,12 +497,14 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="images/blocks/ng-steps.png" class="img-fluid" alt="The grid at steps 0, h, ht and hto" width="358"></p>
 <p>Each digit has the colour of its place. In 120, the 12 is blue because it is 12 tens.</p>
 <p><strong>Message:</strong> <em>type two numbers from 1 to 99, like 23 x 46</em>. It could not read what you typed.</p>
-<p><strong>Only the grid.</strong> If you fill in <code>at</code>, the grid is drawn at that place, without the working beside it. With decimals and divisions, <code>scale</code> and <code>at</code> change nothing: the picture always has the same size and place.</p>
+<p><strong>Only the grid.</strong> If you fill in <code>at</code>, the grid is drawn at that place, without the working beside it. With decimals and divisions the working stays and moves along with the grid, so leave room for it on the right.</p>
 </section>
 <section id="decimals" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="decimals"><span class="header-section-number">10.2</span> Decimals</h2>
-<p><img src="images/blocks/ng-decimal.png" class="img-fluid" alt="The grid for 1.6 × 1.4" width="469"></p>
+<p><img src="images/blocks/ng-decimal.png" class="img-fluid" alt="The grid for 1.6 × 1.4" width="475"></p>
 <p>Type <code>1.6 x 1.4</code>. Each side is split into ones and tenths, and each part has the colour of its place. Parts that are too small for a label are listed on the right.</p>
+<p><code>scale</code> 0.5 draws the same grid at half the size. The working stays as large as before, so you can still read it:</p>
+<p><img src="images/blocks/ng-small.png" class="img-fluid" alt="The grid for 1.6 × 1.4 with scale 0.5" width="379"></p>
 </section>
 <section id="division" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="division"><span class="header-section-number">10.3</span> Division</h2>
