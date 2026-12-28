@@ -1,0 +1,14 @@
+{
+  "name": "Mathegramming Helper",
+  "short_name": "Maths Helper",
+  "description": "Ask how to use the Mathegramming App. Works without internet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f2",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathegramming Helper</title>
+<meta name="description" content="Ask how to use the Mathegramming App. Works without internet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="40" height="40">
+  <h1>Mathegramming Helper</h1>
+  <button id="contents" type="button">All topics</button>
+  <button id="hide" type="button" hidden>Close</button>
+</header>
+<main id="chat" role="log" aria-label="Questions and answers"></main>
+<form id="ask" autocomplete="off">
+  <div class="bar">
+    <input id="q" type="text" maxlength="300" enterkeyhint="send" aria-label="Your question" placeholder="Ask about a block or a button">
+    <button type="submit">Ask</button>
+  </div>
+  <p id="offline" hidden>Saved on this device. It now works without internet.</p>
+</form>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-top"><h2 id="reader-title"></h2><button id="close" type="button">Close</button></div>
+  <div id="reader-body"></div>
+</dialog>
+<noscript>This helper needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="suggestions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Questions to suggest on each page of the help book. A page that is not listed gets the names of its sections.
+   tests/test-suggestions.js checks that each one is answered from its own page. */
+globalThis.HELP_SUGGESTIONS = {
+  "first-script.html": ["How do I draw a number?", "Where are the ready-made examples?", "How do I start with the green flag?"],
+  "screen.html": ["What is in the bar on top?", "What is the menu of a block?", "How do I use it on a phone?"],
+  "projects.html": ["How do I save my project?", "How do I open a file?", "How do I share with a friend?"],
+  "sprites.html": ["How do I add a sprite?", "How do I change the costume and background?", "The arrow is in the way"],
+  "own-blocks.html": ["How do I make my own block?", "How do I add an input?", "Can I look inside the maths blocks?"],
+  "trouble.html": ["My script is gone", "Nothing happens when I click the flag", "The old picture is still there"],
+  "blocks.html": ["What blocks are there?", "What inputs do many blocks share?", "Show all the examples"],
+  "write-math.html": ["How do I write fractions and brackets?", "Show long division", "How do I write powers and roots?"],
+  "dienes.html": ["How do I show a number with Dienes blocks?", "How do I share with Dienes blocks?", "What about cubes?"],
+  "number-grid.html": ["How do I multiply on a number grid?", "How do I divide on a number grid?", "Can the number grid use decimals?"],
+  "integers.html": ["How do I show integers?", "What are the two ways to subtract integers?", "What does show staircase do?"],
+  "ap.html": ["What is an arithmetic progression?", "How do I show the AP sum?", "What do the AP messages mean?"],
+  "factors.html": ["How do I show the factors of a number?", "What are factor circles?", "How do I take out a common factor?"],
+  "divisibility.html": ["What are the divisibility rules?", "How do I check divisibility by 7?", "What do the divisibility messages mean?"],
+  "hcf-lcm.html": ["How do I show common multiples?", "What is the HCF and LCM cuboid?", "What are HCF and LCM?"],
+  "fractions.html": ["How do I multiply two fractions?", "What is the idli plate?", "How do I draw a fraction number line?"],
+  "fraction-tools.html": ["How do I draw equivalent fractions?", "How do I write simplifying steps?", "What do the three reporters do?"],
+  "decimals.html": ["How do I show a decimal?", "How do I use the ruler scale?", "How do I zoom in on a decimal?"],
+  "fill-bar.html": ["How do I use fill bar?", "What are the five looks?", "What does bar value report?"],
+  "plot.html": ["How do I draw a graph?", "How do I put two lines in one graph?", "How do I zoom the plot?"],
+  "drawing-tools.html": ["How do I use the drawing tools?", "How do I get from √2 to √3?", "What does drawing point report?"],
+  "pythagoras.html": ["What is the Yuktibhasha proof?", "What are Baudhāyana triples?"],
+  "operators.html": ["How do I check if a number is prime?", "How do I get the HCF of two numbers?", "What does ruleof3 do?"],
+  "sensing.html": ["How do I ask until the answer is right?", "How do I pick up and place a shape?", "How do I make a game?"],
+};

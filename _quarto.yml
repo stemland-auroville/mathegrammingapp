@@ -1,5 +1,7 @@
 project:
   type: book
+  # Builds the help chatbox from the finished pages
+  post-render: chatbox/build.py
 
 book:
   title: "Mathegramming App"
@@ -74,6 +76,9 @@ bibliography: references.bib
 format:
   html:
     css: styles.css
+    include-after-body:
+      text: |
+        <script src="chatbox/widget.js" data-under="#quarto-margin-sidebar" defer></script>
     theme:
       - cosmo
       - brand
