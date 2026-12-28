@@ -14,8 +14,8 @@ Hundreds are green, tens blue and ones orange.
 | the multiplication | `23 x 46`; `×` and `*` also work; numbers from 1 to 99 | `23 x 46` |
 | `labels` | on: writes how much is in each part | on |
 | `step` | how much of the working to show; see below | `all` |
-| `scale` | makes the grid bigger or smaller; 1 fits it beside the working | 1 |
-| `at` | the top left corner of the grid, a list x, y | empty: beside the working |
+| `scale` | the size of the grid: 1 is the normal size, 0.5 is half | 1 |
+| `at` | the top left corner of the grid, a list x, y | empty: the usual place, beside the working |
 | `clear stage` | wipe the stage first | on |
 
 **Steps.**
@@ -38,16 +38,21 @@ Each digit has the colour of its place. In 120, the 12 is blue because it is
 read what you typed.
 
 **Only the grid.** If you fill in `at`, the grid is drawn at that place,
-without the working beside it. With decimals and divisions, `scale` and `at`
-change nothing: the picture always has the same size and place.
+without the working beside it. With decimals and divisions the working stays
+and moves along with the grid, so leave room for it on the right.
 
 ## Decimals
 
-![](images/blocks/ng-decimal.png){width="469px" fig-alt="The grid for 1.6 × 1.4"}
+![](images/blocks/ng-decimal.png){width="475px" fig-alt="The grid for 1.6 × 1.4"}
 
 Type `1.6 x 1.4`. Each side is split into ones and tenths, and each part has
 the colour of its place. Parts that are too small for a label are listed on
 the right.
+
+`scale` 0.5 draws the same grid at half the size. The working stays as large
+as before, so you can still read it:
+
+![](images/blocks/ng-small.png){width="379px" fig-alt="The grid for 1.6 × 1.4 with scale 0.5"}
 
 ## Division
 

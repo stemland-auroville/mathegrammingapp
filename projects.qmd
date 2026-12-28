@@ -69,7 +69,7 @@ version.
 ## Using the maths blocks in Snap!
 
 You can also use the blocks in [Snap!](https://snap.berkeley.edu/) itself.
-They are in the library file `numbers_v40.xml`. Open Snap!, choose **Import…** in
+They are in the library file `numbers_v41.xml`. Open Snap!, choose **Import…** in
 the file menu and pick the file, or drag it onto the page. (**Open** would
 replace your project.)
 

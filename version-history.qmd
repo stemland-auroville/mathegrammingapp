@@ -2,6 +2,10 @@
 
 Changes to the maths blocks, newest first. You do not need this to use the app. Older entries name blocks and colours as they were then.
 
+## numbers_v41.xml
+
+**New lines, HCF and the number grid.** (28 December 2026) In write math, \\n followed by a letter is no longer a new line, so \\notin and \\N now write their signs; \\\\ is always a new line. \\sh{lcm 12 18} writes HCF = 6, and no longer HCF = 6 = 6. draw number grid with decimals or a division now obeys scale and at, and the labels on the left no longer touch the edge of the stage.
+
 ## numbers_v40.xml
 
 **Baudhāyana triples.** Baudhāyana triples \[n\] (Graphs and surds, next to show Yuktibhasha proof; added in v39 as pythagorean triples \[n\]) reports the first n primitive Pythagorean triples as lists of 5: a = m² − n², b = 2mn, c = m² + n², m, n.

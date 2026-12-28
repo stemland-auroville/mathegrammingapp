@@ -51,7 +51,7 @@ Every maths block has its own section, always in the same order:
 5. **messages** it can show, and what they mean.
 
 To try one, copy the block from the picture and click it. All the
-pictures were made in the app, with version 40 of the blocks.
+pictures were made in the app, with version 41 of the blocks.
 
 ## Why program your pictures?
 

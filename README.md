@@ -1,7 +1,7 @@
 # Mathegramming App: help
 
 Help for the Mathegramming App (<https://mathegramming.web.app/>): how to use
-the app, and what each of its 40 maths blocks does (library `numbers_v40.xml`).
+the app, and what each of its 40 maths blocks does (library `numbers_v41.xml`).
 
 This repository holds the source of the help book, written with
 [Quarto](https://quarto.org/docs/books). It is published at
@@ -53,7 +53,7 @@ Run these from the book folder.
 | `version-history.qmd` | Appendix: changes between library versions, newest first |
 | `references.qmd`, `references.bib` | Sources cited with `@key` |
 | `images/app/` | Pictures of the app |
-| `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v40. `block-….png` are the blocks shown inside a sentence or a table (`-full`: with all inputs), and `write-….png` are the results in the tables of `write-math.qmd` |
+| `images/blocks/` | Pictures of the blocks (`…-script.png`) and what they draw, made in the app with library v41. `block-….png` are the blocks shown inside a sentence or a table (`-full`: with all inputs), and `write-….png` are the results in the tables of `write-math.qmd` |
 | `images/logo/` | The Mathegramming logo: long (front page), square (menu), `favicon.png` (browser tab) and `link-preview.png` (the picture that messaging apps show with a link) |
 | `styles.css` | Lines up the block pictures with the text, and sets the size of the logo in the menu |
 | `_book/` | Built output, not committed |

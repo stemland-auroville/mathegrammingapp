@@ -114,7 +114,7 @@ in both places.
 | `\union \intersection \symmetric` | ![result of \\union \\intersection \\symmetric](images/blocks/write-union-intersection-symmetric.png){.block-name width="69px"} | union, intersection, symmetric difference | both |
 | `\in \subset \empty` | ![result of \\in \\subset \\empty](images/blocks/write-in-subset-empty.png){.block-name width="68px"} | is in, is a part of, the empty set | both |
 | `\Z \Q \R` | ![result of \\Z \\Q \\R](images/blocks/write-z-q-r.png){.block-name width="70px"} | integers, rational numbers, real numbers | both |
-| `3 ∉ ℕ` | ![result of 3 ∉ ℕ](images/blocks/write-3.png){.block-name width="64px"} | *not in* and *natural numbers*: copy these two signs from here, because `\n` starts a new line and `\notin` and `\N` are read as that | both |
+| `3 \notin \N` | ![result of 3 \\notin \\N](images/blocks/write-3-notin-n.png){.block-name width="67px"} | is not in, natural numbers | both |
 | `\therefore \because` | ![result of \\therefore \\because](images/blocks/write-therefore-because.png){.block-name width="41px"} | therefore, because | both |
 | `\alpha \beta \theta` | ![result of \\alpha \\beta \\theta](images/blocks/write-alpha-beta-theta.png){.block-name width="69px"} | Greek letters alpha, beta, theta | both |
 
@@ -127,10 +127,14 @@ in both places.
 | `the sum is 7` | ![result of the sum is 7](images/blocks/write-the-sum-is-7.png){.block-name width="148px"} | plain text | outside `$` (the default) |
 | `\$5 \^ \~ \/ \[` | ![result of \\\$5 \\\^ \\\~ \\/ \\\[](images/blocks/write-5-to-over.png){.block-name width="121px"} | the mark itself: $5, ^, ~, /, [ | both |
 | `it costs $5` | ![result of it costs \$5](images/blocks/write-it-costs-5.png){.block-name width="135px"} | a single `$` with no partner is written as it is | outside `$` |
-| `first\\second` | ![result of first\\\\second](images/blocks/write-first-second.png){.block-name width="75px"} | a new line; `\n` does the same | both |
+| `first\\second`<br>`12\n34` | ![result of first\\\\second](images/blocks/write-first-second.png){.block-name width="75px"}<br>![result of 12\\n34](images/blocks/write-12-n34.png){.block-name width="28px"} | a new line: `\\` works everywhere, `\n` only when no letter follows it | both |
 | `\t{\sqrt}` | ![result of \\t\{\\sqrt\}](images/blocks/write-t-sqrt.png){.block-name width="63px"} | \\sqrt: `\t{ }` writes anything exactly as typed | both |
 
 : {tbl-colwidths="[27,24,34,15]"}
+
+Use `\\` for a new line before a word. If a letter follows `\n`, the app
+reads both together as the name of a sign, like `\notin`. It does not know
+a sign called `\nsecond`, so that word is not written.
 
 ## Worked methods with \\sh {#sec-sh}
 
@@ -242,6 +246,14 @@ To check an answer in a script, use the reporter ![ruleof3](images/blocks/block-
 All the numbers are divided by a factor they share. The numbers on the left,
 multiplied, are the HCF. When no two numbers at the bottom share a factor,
 the left side times the bottom row is the LCM: 6 × 2 × 3 = 36.
+
+With three numbers, two of them may still share a factor when all three do
+not. The ladder then stops, and the last step is yours:
+
+![](images/blocks/sh-lcm3.png){width="434px" fig-alt="The ladder for 12, 18 and 24 stops at 2, 3 and 4"}
+
+2 and 4 still share the factor 2. Divide those two by it and keep the 3: the
+bottom row becomes 1, 3, 2. So the LCM is 6 × 2 × 1 × 3 × 2 = 72.
 
 You can choose the factors yourself: `\sh{lcm 12 18 24 factors=2,3}`. If
 you do not, it first divides by 100 or 10 when all numbers end in zeros, and
